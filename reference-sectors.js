@@ -126,6 +126,9 @@ const VOICED=[
  ['が','ぎ','ぐ','げ','ご'],['ざ','じ','ず','ぜ','ぞ'],['だ','ぢ','づ','で','ど'],['ば','び','ぶ','べ','ぼ'],['ぱ','ぴ','ぷ','ぺ','ぽ'],
  ['ガ','ギ','グ','ゲ','ゴ'],['ザ','ジ','ズ','ゼ','ゾ'],['ダ','ヂ','ヅ','デ','ド'],['バ','ビ','ブ','ベ','ボ'],['パ','ピ','プ','ペ','ポ']
 ];
+const YOON_BASE=['き','し','ち','に','ひ','み','り','ぎ','じ','び','ぴ'];
+const YOON_HIRA=YOON_BASE.map(x=>[x+'ゃ',x+'ゅ',x+'ょ']);
+const YOON_KATA=YOON_BASE.map(x=>toHira(x).replace(/[ぁ-ん]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60))).map(x=>[x+'ャ',x+'ュ',x+'ョ']);
 const PHRASES=[
  ['おはようございます','Ohayou gozaimasu','Good morning','সুপ্রভাত','Greetings'],
  ['こんにちは','Konnichiwa','Good afternoon / Hello','শুভ অপরাহ্ণ / হ্যালো','Greetings'],
@@ -274,7 +277,7 @@ function render6(){
   }
   h+='</section>';
  }
- h+='</div><section class="ref-subsection"><h4>💠 Dakuten & Handakuten（濁音・半濁音）</h4><div class="ref-kana-extra">'+VOICED.map((r,i)=>'<div><b>'+(['G','Z','D','B','P'][i%5])+' row</b>'+r.map(x=>'<span>'+x+'</span>').join('')+'</div>').join('')+'</div></section><div class="ref-tip">💡 Hiragana সাধারণত Japanese native words ও grammar endings-এ, Katakana foreign loanwords, বিদেশি নাম ও sound effects-এ ব্যবহৃত হয়।</div>';
+ h+='</div><section class="ref-subsection"><h4>💠 Dakuten & Handakuten（濁音・半濁音）</h4><div class="ref-kana-extra">'+VOICED.map((r,i)=>'<div><b>'+(['G','Z','D','B','P'][i%5])+' row</b>'+r.map(x=>'<span>'+x+'</span>').join('')+'</div>').join('')+'</div></section><section class="ref-subsection"><h4>🔗 Yōon — Combined Sounds（拗音）</h4><div class="ref-kana-panels"><div class="ref-kana-panel"><h4>Hiragana</h4>'+YOON_HIRA.map(r=>'<div class="ref-kana-extra">'+r.map(x=>'<span>'+x+'</span>').join('')+'</div>').join('')+'</div><div class="ref-kana-panel"><h4>Katakana</h4>'+YOON_KATA.map(r=>'<div class="ref-kana-extra">'+r.map(x=>'<span>'+x+'</span>').join('')+'</div>').join('')+'</div></div></section><div class="ref-tip">💡 Hiragana সাধারণত Japanese native words ও grammar endings-এ, Katakana foreign loanwords, বিদেশি নাম ও sound effects-এ ব্যবহৃত হয়। を / ヲ চার্টে “wo” লেখা হলেও particle হিসেবে সাধারণত “o” উচ্চারিত হয়।</div>';
  return h;
 }
 function render7(){

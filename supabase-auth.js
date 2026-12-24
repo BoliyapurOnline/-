@@ -109,7 +109,7 @@
           <p class="academy-auth-foot">Google Login চালাতে Supabase Dashboard-এ Google Provider ও OAuth credentials চালু করতে হবে। Email Login/Signup আলাদাভাবে কাজ করবে।</p>
         </div>
         <div id="academyAuthSignedIn" hidden>
-          <div class="academy-auth-account"><strong id="academyUserEmail"></strong><small>ব্যক্তিগত অ্যাকাউন্ট · Cloud sync enabled</small></div>
+          <div class="academy-auth-account"><strong>My Academy Account</strong><small>ব্যক্তিগত অ্যাকাউন্ট · Cloud sync enabled</small></div>
           <p class="academy-auth-foot">এই অ্যাকাউন্টের Notes ও Learning Progress অন্য ব্যবহারকারীর অ্যাকাউন্ট থেকে আলাদা থাকবে।</p>
           <div class="academy-auth-actions"><button class="academy-auth-primary" type="button" id="academySyncNow">↻ Sync now</button><button class="academy-auth-google" type="button" id="academySignOut">Log out</button></div>
         </div>
@@ -200,7 +200,7 @@
   }
   function renderAccountButton(){
     const b=$('academyAccountBtn');if(!b)return;
-    b.textContent=currentUser?'👤 '+(currentUser.email||'My Account'):'👤 Login / Sign up';
+    b.textContent=currentUser?'👤 My Account':'👤 Login / Sign up';
     b.title=currentUser?'Account settings and cloud sync':'Login to save private learning data';
   }
   async function signOut(){

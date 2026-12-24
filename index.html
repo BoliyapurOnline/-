@@ -388,7 +388,7 @@ function clearKanjiPractice(i){initKanjiPracticeCanvas(kanjiData[i].char);const 
 function completeKanjiPractice(i){const k=kanjiData[i],p=getKanjiProgress();p[k.char]={done:true,level:k.jlpt,date:new Date().toISOString()};try{localStorage.setItem('jls_kanji_practice_v1',JSON.stringify(p))}catch(e){}const f=document.getElementById('kanjiPracticeFeedback');if(f)f.textContent='🎉 '+k.char+' practice complete! Progress save হয়েছে।';renderKanji()}
 
 // Kanji question bank: generated from the complete structured Kanji dataset.
-let quizBank=[],quizRun=[],quizIndex=0,quizScore=0,quizAnswers=[],quizLocked=false;
+let quizBank=[],quizRun=[],quizIndex=0,quizScore=0,quizAnswers=[],quizLocked=false,quizOptionsForCurrent=[];
 const shuffleQuiz=a=>{const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
 function buildKanjiQuizBank(){
  const bank=[],ks=kanjiData.filter(k=>k.char&&k.meaningBn&&k.meaningEn);
@@ -427,14 +427,19 @@ function startQuiz(){
 function showQuestion(){
  const area=document.getElementById('quizArea');
  if(quizIndex>=quizRun.length){finishQuiz();return}
- const q=quizRun[quizIndex],opts=quizOptions(q);
- area.innerHTML=`<div class="quiz-progress-row"><span>প্রশ্ন ${quizIndex+1} / ${quizRun.length}</span><span>স্কোর: ${quizScore}</span></div><div class="quiz-progress"><i style="width:${quizIndex/quizRun.length*100}%"></i></div><div class="quiz-card"><div class="quiz-meta">${q.kind==='vocab'?'VOCABULARY':q.level+' · KANJI'} · ${q.kind.toUpperCase()}</div><div class="quiz-question jp">${esc(q.char||q.kanji)}</div><h3 class="quiz-prompt">${esc(q.q)}</h3><div class="quiz-options">${opts.map((o,i)=>`<button class="option quiz-option" onclick="answerQuiz(${JSON.stringify(o).replace(/</g,'\\u003c')},${JSON.stringify(q.answer).replace(/</g,'\\u003c')},this)"><span>${String.fromCharCode(65+i)}</span>${esc(o)}</button>`).join('')}</div><div id="quizFeedback"></div></div>`;
+ const q=quizRun[quizIndex],opts=quizOptions(q);quizOptionsForCurrent=opts;
+ area.innerHTML=`<div class="quiz-progress-row"><span>প্রশ্ন ${quizIndex+1} / ${quizRun.length}</span><span>স্কোর: ${quizScore}</span></div><div class="quiz-progress"><i style="width:${quizIndex/quizRun.length*100}%"></i></div><div class="quiz-card"><div class="quiz-meta">${q.kind==='vocab'?'VOCABULARY':q.level+' · KANJI'} · ${q.kind.toUpperCase()}</div><div class="quiz-question jp">${esc(q.char||q.kanji)}</div><h3 class="quiz-prompt">${esc(q.q)}</h3><div class="quiz-options">${opts.map((o,i)=>`<button type="button" class="option quiz-option" data-quiz-option="${i}" onclick="answerQuizByIndex(${i},this)"><span>${String.fromCharCode(65+i)}</span>${esc(o)}</button>`).join('')}</div><div id="quizFeedback"></div></div>`;
 }
-function answerQuiz(choice,correct,btn){
- if(quizLocked)return;quizLocked=true;const ok=choice===correct;if(ok)quizScore++;
- quizAnswers.push({q:quizRun[quizIndex],choice,correct,ok});
- document.querySelectorAll('.quiz-option').forEach(b=>{b.disabled=true;const v=b.textContent.slice(1).trim();if(v===correct)b.classList.add('quiz-correct');else if(b===btn&&!ok)b.classList.add('quiz-wrong')});
- document.getElementById('quizFeedback').innerHTML=`<div class="quiz-feedback ${ok?'good':'bad'}">${ok?'✅ সঠিক উত্তর!':'❌ সঠিক উত্তর: '+esc(correct)}</div><button class="btn quiz-next" onclick="quizIndex++;quizLocked=false;showQuestion()">${quizIndex===quizRun.length-1?'ফলাফল দেখো':'পরের প্রশ্ন →'}</button>`;
+function answerQuizByIndex(optionIndex,btn){
+ if(quizLocked)return;
+ const q=quizRun[quizIndex],opts=quizOptionsForCurrent;
+ const choice=opts[optionIndex],correct=q.answer;
+ if(choice===undefined)return;
+ quizLocked=true;
+ const ok=choice===correct;if(ok)quizScore++;
+ quizAnswers.push({q,choice,correct,ok});
+ document.querySelectorAll('.quiz-option').forEach((b,i)=>{b.disabled=true;if(opts[i]===correct)b.classList.add('quiz-correct');else if(b===btn&&!ok)b.classList.add('quiz-wrong')});
+ document.getElementById('quizFeedback').innerHTML=`<div class="quiz-feedback ${ok?'good':'bad'}">${ok?'✅ সঠিক উত্তর!':'❌ সঠিক উত্তর: '+esc(correct)}</div><button type="button" class="btn quiz-next" onclick="quizIndex++;quizLocked=false;showQuestion()">${quizIndex===quizRun.length-1?'ফলাফল দেখো':'পরের প্রশ্ন →'}</button>`;
 }
 function finishQuiz(){
  const total=quizRun.length,pct=total?Math.round(quizScore/total*100):0,wrong=quizAnswers.filter(a=>!a.ok);

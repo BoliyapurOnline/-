@@ -278,3 +278,26 @@ body.dark-mode .settings-card .notes-backup-box{background:transparent}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+.dashboard-exam-performance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.exam-performance-item{display:grid;gap:4px;min-width:0;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--surface-raised)}
+.exam-performance-item span{font-size:11px;color:var(--muted);line-height:1.4}
+.exam-performance-item b{font-size:18px;color:var(--gold-deep);font-variant-numeric:tabular-nums}
+body.dark-mode .exam-performance-item{background:#20232a;border-color:#414246}
+body.dark-mode .exam-performance-item b{color:#e2c98e}
+/* Keep the Listening video visible on phones while answers scroll. */
+@media(max-width:850px){
+ body>.listening-video-pane[data-listening-dock]{position:fixed!important;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));top:auto!important;width:auto;max-width:620px;margin:0 auto;z-index:99999;box-sizing:border-box;padding:8px;background:var(--card,#fffdf8);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px rgba(18,38,30,.24);isolation:isolate}
+ body>.listening-video-pane[data-listening-dock] h3{font-size:14px;line-height:1.3;margin:1px 0 3px}
+ body>.listening-video-pane[data-listening-dock] .listening-frame{width:100%;height:clamp(112px,34vw,155px);max-height:none;aspect-ratio:auto}
+ body>.listening-video-pane[data-listening-dock] .listening-frame iframe{width:100%;height:100%}
+ body>.listening-video-pane[data-listening-dock]>p{margin:3px 0 0}
+ body>.listening-video-pane[data-listening-dock] .btn{margin:2px 0;padding:6px 9px;font-size:12px}
+ #listeningPlayer .listening-answer-pane,#listeningN4Player .listening-answer-pane{padding-bottom:250px!important}
+}
+@media(max-width:380px){
+ body>.listening-video-pane[data-listening-dock]{left:7px;right:7px;bottom:calc(7px + env(safe-area-inset-bottom));padding:6px}
+ body>.listening-video-pane[data-listening-dock] .listening-frame{height:112px}
+ #listeningPlayer .listening-answer-pane,#listeningN4Player .listening-answer-pane{padding-bottom:225px!important}
+}
+body.dark-mode>.listening-video-pane[data-listening-dock]{background:#191b20;border-color:#5c523d;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+@media(max-width:600px){.dashboard-exam-performance{grid-template-columns:repeat(2,minmax(0,1fr))}}

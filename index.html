@@ -266,6 +266,49 @@ body.dark-mode{
  body.dark-mode .kanji-group h3,body.dark-mode .radical-group h3{border-color:#405273}
  body.dark-mode .line,body.dark-mode .word-card{color:#e8edfa}
  body.dark-mode footer{color:#aab7d1}
+
+/* Soft botanical green accent, balanced with the original navy identity */
+:root{--bg:#f3f7f2;--ink:#1b2d2a;--muted:#60736b;--line:#dce7dc;--blue:#315f53}
+body{background:linear-gradient(180deg,#f5f8f3 0%,#edf4ed 100%);color:#1b2d2a}
+.hero{background:radial-gradient(circle at 83% 12%,#6e9b83 0,transparent 32%),linear-gradient(120deg,#102b2b 0%,#1c4650 58%,#315f68 100%)}
+.sidebar,.panel{border-color:#dce7dc;box-shadow:0 8px 28px rgba(27,61,45,.055)}
+.sidebar h3{color:#294d40}
+.nav:hover,.nav.active{background:#e8f2e9;border-color:#cfe2d1;color:#245744}
+.stat{border-color:#d8e8d8;background:linear-gradient(145deg,#f1f8f0,#e7f1e7)}
+.stat strong{color:#28634b}
+.stat span{color:#607568}
+.toolbar input,.toolbar select,.radical-tools input,.radical-tools select,.quiz-controls select{border-color:#d4e2d5}
+.usage{background:#edf5ed;border-left-color:#78a98a}
+.remember{background:#f7f6e9;border-color:#e8e4c8;color:#6c602e}
+.kanji-intro,.radical-hero{background:linear-gradient(125deg,#173a3b,#2d665d);box-shadow:0 10px 25px rgba(25,72,57,.12)}
+.kanji-card{background:linear-gradient(155deg,#fff,#f1f7f0);border-color:#dce8dc}
+.kanji-char{color:#285b49}
+.radical-card{background:#fbfdf9;border-color:#dce7dc}
+.radical-glyph{color:#285b49}
+.radical-card .radical-kana{color:#477c65}
+.radical-reading{background:#edf5ed;border-color:#d8e8d8}
+.radical-reading b{color:#285b49}
+.radical-meaning>div{background:#f1f7f0;border-color:#dce8dc}
+.quiz-hero{background:linear-gradient(125deg,#173a3b,#2d665d)}
+.quiz-progress i{background:#4d9271}
+.btn.secondary{background:#edf4ed;color:#315b48;border-color:#d8e5d8}
+body.dark-mode{--navy:#e2eee7;--blue:#9bcbb0;--ink:#e5eee8;--muted:#afc2b5;--bg:#111f1c;--line:#344b40;--green:#8ec6a7;background:#111f1c;color:#e5eee8}
+body.dark-mode{background:linear-gradient(180deg,#111f1c 0%,#172923 100%)!important}
+body.dark-mode .hero{background:radial-gradient(circle at 83% 12%,#477c67 0,transparent 32%),linear-gradient(120deg,#102523 0%,#19443e 58%,#285b50 100%)}
+body.dark-mode .sidebar,body.dark-mode .panel,body.dark-mode .kanji-card,body.dark-mode .radical-card,body.dark-mode .kanji-detail,body.dark-mode .radical-detail,body.dark-mode .radical-reading,body.dark-mode .meaning-box,body.dark-mode .quiz-card,body.dark-mode .quiz-result,body.dark-mode .quiz-setup,body.dark-mode .quiz-review-item,body.dark-mode .lesson-card,body.dark-mode .word-card,body.dark-mode .detail-card{background:#1d3029!important;color:#e5eee8!important;border-color:#385448!important}
+body.dark-mode .kanji-card{background:linear-gradient(155deg,#254137,#1d3029)!important}
+body.dark-mode .kanji-detail,body.dark-mode .radical-reading{background:#254137!important}
+body.dark-mode .kanji-char,body.dark-mode .kanji-detail-char,body.dark-mode .radical-glyph,body.dark-mode .radical-reading b{color:#a9d4b6!important}
+body.dark-mode .kanji-meaning-en,body.dark-mode .kanji-meaning-bn,body.dark-mode .kanji-readings,body.dark-mode .radical-card strong,body.dark-mode .radical-card small,body.dark-mode .radical-card .radical-kana,body.dark-mode .radical-reading small,body.dark-mode .kanji-count{color:#d5e5d9!important}
+body.dark-mode .stat{background:linear-gradient(145deg,#254438,#20382f)!important;border-color:#3b5d4c!important}
+body.dark-mode .stat strong,body.dark-mode .lesson-title h2,body.dark-mode .sidebar h3,body.dark-mode .kanji-group h3,body.dark-mode .radical-group h3{color:#d9eee0!important}
+body.dark-mode .usage,body.dark-mode .kanji-learning-rule,body.dark-mode .notice,body.dark-mode .remember{background:#294438!important;color:#dcebe0!important;border-color:#466653!important}
+body.dark-mode .radical-chip{background:#263d32;color:#e0eee4;border-color:#466653}
+body.dark-mode .radical-chip.active{background:#477b5e;color:#fff;border-color:#78a98a}
+body.dark-mode .quiz-option{background:#294438;color:#e5eee8;border-color:#466653}
+body.dark-mode .btn.secondary,body.dark-mode .btn.ghost{background:#294438;color:#e5eee8;border-color:#466653}
+body.dark-mode .sidebar .nav:hover,body.dark-mode .sidebar .nav.active{background:#315343;color:#f1f7f2;border-color:#527b61}
+
 </style></head><body>
 <header class="hero"><div class="head"><div><div class="logo">🇯🇵 Japanese Learning Studio</div><div class="small">বাংলায় জাপানি শেখার স্টাডি প্ল্যাটফর্ম · N5 + N4</div></div><div class="head-actions"><button type="button" class="btn ghost theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="ডার্ক মোড চালু বা বন্ধ">🌙 Dark mode</button><button class="btn ghost" onclick="adminInfo()">Admin / Edit Info</button></div></div>
 <h1>জাপানি শিখুন নিজের গতিতে</h1><p>Vocabulary, বাংলা ব্যাখ্যা, উদাহরণ, আলাদা Kanji কার্ড এবং জাপানি উচ্চারণ শোনার সুবিধা—সব এক জায়গায়।</p><div class="reader-tools" role="group" aria-label="পড়ার সুবিধা"><span>📱 পড়ার সুবিধা</span><button type="button" onclick="changeReaderSize(-1)" aria-label="লেখা ছোট করুন">A−</button><button type="button" onclick="changeReaderSize(1)" aria-label="লেখা বড় করুন">A+</button><button type="button" onclick="resetReaderSize()">↺ Reset</button><span id="readerSizeLabel" aria-live="polite">100%</span></div></header>

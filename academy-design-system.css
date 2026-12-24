@@ -2,7 +2,7 @@
    Japanese minimalism · academic clarity · restrained champagne-gold luxury */
 :root{
  --bg:#f5f1e8;--card:#fffdf8;--surface:#f0ece3;--surface-raised:#fffefa;
- --ink:#252722;--muted:#72736d;--line:#e5dfd2;--navy:#191b20;
+ --ink:#252722;--text:#252722;--muted:#72736d;--line:#e5dfd2;--navy:#191b20;
  --blue:#8c713d;--green:#294b3b;--gold:#c5a15b;--gold-soft:#e2c98e;
  --gold-deep:#8c713d;--lux-shadow:0 8px 24px rgba(32,29,22,.055);
  --lux-radius:17px;--lux-radius-sm:12px;--card-bg:var(--card);
@@ -174,7 +174,7 @@ footer{color:var(--muted)}
 .site-credit{color:var(--gold-deep)}
 body.dark-mode{
  --bg:#101113;--card:#191b20;--surface:#20232a;--surface-raised:#1c1f23;
- --ink:#eaeaea;--muted:#a8a8a8;--line:#34363b;--navy:#eaeaea;
+ --ink:#eaeaea;--text:#eaeaea;--muted:#a8a8a8;--line:#34363b;--navy:#eaeaea;
  --blue:#e2c98e;--green:#b8d0be;--gold:#c5a15b;--gold-soft:#e2c98e;
  --gold-deep:#e2c98e;--card-bg:var(--card);
  --brand-forest:#b8d0be;--brand-gold:#e2c98e;--brand-leaf:#9eb89e;

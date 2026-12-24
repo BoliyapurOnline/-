@@ -583,11 +583,45 @@ function applyReaderSize(s){document.documentElement.style.setProperty("--reader
 (function restoreReaderSize(){let s=1;try{s=Number(localStorage.getItem("jls_reader_scale")||1)}catch(e){}if(!Number.isFinite(s)||s<.9||s>1.35)s=1;applyReaderSize(s)})();
 
 function getStudyNotes(){try{return JSON.parse(localStorage.getItem('jls_study_notes_v1')||'[]')}catch(e){return []}}
-function saveStudyNote(){const title=document.getElementById('noteTitle').value.trim()||'Japanese Study Note',body=document.getElementById('noteBody').value.trim();if(!body){alert('আগে নোট লিখো।');return}const notes=getStudyNotes(),id=window.editingStudyNoteId||String(Date.now()),item={id,title,body,updatedAt:new Date().toISOString()},i=notes.findIndex(n=>n.id===id);if(i>=0)notes[i]=item;else notes.unshift(item);try{localStorage.setItem('jls_study_notes_v1',JSON.stringify(notes));window.editingStudyNoteId=null;renderStudyNotes();alert('নোট Save হয়েছে!')}catch(e){alert('Browser storage পূর্ণ।')}}
-function renderStudyNotes(){const notes=getStudyNotes(),list=document.getElementById('savedNotesList');if(!list)return;document.getElementById('savedNoteCount').textContent='('+notes.length+')';list.innerHTML=notes.map(n=>'<div class="saved-note"><b>'+esc(n.title)+'</b><span><button onclick="loadStudyNote('+JSON.stringify(n.id)+')">Edit</button> <button onclick="downloadSavedNotePDF('+JSON.stringify(n.id)+')">PDF</button> <button onclick="deleteStudyNote('+JSON.stringify(n.id)+')">Delete</button></span></div>').join('')||'<p class="notice">এখনো কোনো নোট নেই।</p>'}
-function loadStudyNote(id){const n=getStudyNotes().find(x=>x.id===id);if(n){document.getElementById('noteTitle').value=n.title;document.getElementById('noteBody').value=n.body;window.editingStudyNoteId=id;document.getElementById('noteTitle').scrollIntoView({behavior:'smooth',block:'center'})}}
-function deleteStudyNote(id){if(!confirm('নোট মুছে ফেলবে?'))return;localStorage.setItem('jls_study_notes_v1',JSON.stringify(getStudyNotes().filter(n=>n.id!==id)));renderStudyNotes()}
-function clearStudyNoteEditor(){document.getElementById('noteTitle').value='';document.getElementById('noteBody').value='';window.editingStudyNoteId=null}
+function saveStudyNote(){
+ const title=document.getElementById('noteTitle').value.trim()||'Japanese Study Note',body=document.getElementById('noteBody').value.trim();
+ if(!body){alert('আগে নোট লিখো।');return}
+ const notes=getStudyNotes(),id=window.editingStudyNoteId||String(Date.now()),item={id,title,body,updatedAt:new Date().toISOString()},i=notes.findIndex(n=>String(n.id)===String(id));
+ if(i>=0)notes[i]=item;else notes.unshift(item);
+ try{localStorage.setItem('jls_study_notes_v1',JSON.stringify(notes));window.editingStudyNoteId=null;clearStudyNoteEditor();renderStudyNotes();alert(i>=0?'নোট Update হয়েছে!':'নোট Save হয়েছে!')}
+ catch(e){alert('Browser storage পূর্ণ বা বন্ধ আছে।')}
+}
+function renderStudyNotes(){
+ const notes=getStudyNotes(),list=document.getElementById('savedNotesList'),count=document.getElementById('savedNoteCount');
+ if(!list)return;if(count)count.textContent='('+notes.length+')';list.replaceChildren();
+ if(!notes.length){const empty=document.createElement('p');empty.className='notice';empty.textContent='এখনো কোনো নোট নেই।';list.appendChild(empty);return}
+ notes.forEach(n=>{
+  const card=document.createElement('div');card.className='saved-note';
+  const title=document.createElement('b');title.textContent=n.title||'Japanese Study Note';
+  const actions=document.createElement('span');
+  [['✏️ Edit',()=>loadStudyNote(n.id)],['📄 PDF',()=>downloadSavedNotePDF(n.id)],['🗑️ Delete',()=>deleteStudyNote(n.id)]].forEach(([label,fn])=>{
+   const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);actions.appendChild(b);
+  });
+  card.append(title,actions);list.appendChild(card);
+ });
+}
+function loadStudyNote(id){
+ const n=getStudyNotes().find(x=>String(x.id)===String(id));if(!n){alert('নোটটি পাওয়া যায়নি।');return}
+ document.getElementById('noteTitle').value=n.title||'';document.getElementById('noteBody').value=n.body||'';window.editingStudyNoteId=n.id;
+ const saveBtn=document.querySelector('#notesView .notes-actions .btn');
+ if(saveBtn)saveBtn.textContent='💾 Update Note';
+ document.getElementById('noteTitle').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function deleteStudyNote(id){
+ const notes=getStudyNotes(),target=notes.find(n=>String(n.id)===String(id));if(!target){renderStudyNotes();return}
+ if(!confirm('“'+(target.title||'এই নোট')+'” স্থায়ীভাবে মুছে ফেলবে?'))return;
+ try{
+  localStorage.setItem('jls_study_notes_v1',JSON.stringify(notes.filter(n=>String(n.id)!==String(id))));
+  if(String(window.editingStudyNoteId)===String(id))clearStudyNoteEditor();
+  renderStudyNotes();
+ }catch(e){alert('নোট মুছতে সমস্যা হয়েছে। Browser storage access পরীক্ষা করো।')}
+}
+function clearStudyNoteEditor(){document.getElementById('noteTitle').value='';document.getElementById('noteBody').value='';window.editingStudyNoteId=null;const b=document.querySelector('#notesView .notes-actions .btn');if(b)b.textContent='💾 Save Note'}
 function printStudyNote(title,body){const w=window.open('','_blank');if(!w){alert('Browser popup allow করো।');return}const safeBody=esc(body).split(String.fromCharCode(10)).join('<br>');w.document.write('<!doctype html><html lang="bn"><meta charset="utf-8"><title>'+esc(title)+'</title><style>body{font-family:Arial,sans-serif;max-width:800px;margin:40px auto;padding:0 24px;line-height:1.9;color:#172033}h1{border-bottom:2px solid #ddd;padding-bottom:12px}@page{margin:18mm}</style><h1>'+esc(title)+'</h1><main>'+safeBody+'</main><script>window.onload=function(){window.print()}<\/script></html>');w.document.close()}
 function downloadStudyNotePDF(){const title=document.getElementById('noteTitle').value.trim()||'Japanese Study Note',body=document.getElementById('noteBody').value.trim();if(body)printStudyNote(title,body);else alert('আগে নোট লিখো।')}
 function downloadSavedNotePDF(id){const n=getStudyNotes().find(x=>x.id===id);if(n)printStudyNote(n.title,n.body)}

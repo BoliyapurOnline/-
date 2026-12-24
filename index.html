@@ -312,7 +312,147 @@ body.dark-mode .sidebar .nav:hover,body.dark-mode .sidebar .nav.active{backgroun
 
 /* Radical tracing canvas */
 #radicalPracticeCanvas{display:block;width:100%;height:auto;aspect-ratio:1;touch-action:none;cursor:crosshair;background:#fff}
-.kanji-full-word{padding:14px 16px}.kanji-full-word-title{font-family:'Noto Sans JP',sans-serif;font-size:25px!important;font-weight:800;color:var(--ink);line-height:1.5}.kanji-word-reading{font-size:15px;color:var(--accent);font-weight:700;margin:3px 0 7px}.kanji-word-reading span{font-weight:500;color:var(--muted)}.stat-link{font:inherit;text-align:left;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s}.stat-link:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 20px #173a7918}.stat-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.stat-link span small{display:block;font-size:11px;color:var(--accent);font-weight:700;margin-top:3px}.notes-hero{padding:20px;border-radius:16px;background:linear-gradient(130deg,#173d38,#477c67);color:white;margin-bottom:16px}.notes-hero h2{margin:0 0 5px}.note-input{display:block;width:100%;padding:12px;margin:8px 0 14px;border:1px solid var(--line);border-radius:10px;font:16px "Hind Siliguri";background:#fff;color:#172033}.notes-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}.ai-note-box{padding:15px;border:1px solid var(--line);border-radius:13px;margin:16px 0}.saved-note{padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.saved-note button{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#eef1f7;cursor:pointer}</style></head><body>
+.kanji-full-word{padding:14px 16px}.kanji-full-word-title{font-family:'Noto Sans JP',sans-serif;font-size:25px!important;font-weight:800;color:var(--ink);line-height:1.5}.kanji-word-reading{font-size:15px;color:var(--accent);font-weight:700;margin:3px 0 7px}.kanji-word-reading span{font-weight:500;color:var(--muted)}.stat-link{font:inherit;text-align:left;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s}.stat-link:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 20px #173a7918}.stat-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.stat-link span small{display:block;font-size:11px;color:var(--accent);font-weight:700;margin-top:3px}.notes-hero{padding:20px;border-radius:16px;background:linear-gradient(130deg,#173d38,#477c67);color:white;margin-bottom:16px}.notes-hero h2{margin:0 0 5px}.note-input{display:block;width:100%;padding:12px;margin:8px 0 14px;border:1px solid var(--line);border-radius:10px;font:16px "Hind Siliguri";background:#fff;color:#172033}.notes-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}.ai-note-box{padding:15px;border:1px solid var(--line);border-radius:13px;margin:16px 0}.saved-note{padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.saved-note button{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#eef1f7;cursor:pointer}
+/* PREMIUM EXPERIENCE REFRESH — Japanese Learning Studio */
+:root{
+ --bg:#f4f7f2;--ink:#172b27;--muted:#687a70;--line:#dce6dd;
+ --blue:#2e7059;--green:#2e7059;--accent:#b89555;--card:#ffffff;
+ --surface:#fbfdf9;--shadow:0 14px 38px rgba(25,55,43,.075);
+ --radius:22px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{background:radial-gradient(ellipse at 8% 0%,rgba(193,215,190,.32),transparent 32%),linear-gradient(180deg,#f6f8f3 0%,#eef3ed 100%);color:var(--ink);letter-spacing:.005em}
+button,input,select,textarea{font-family:'Hind Siliguri',sans-serif}
+button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(184,149,85,.45);outline-offset:2px}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:30px max(22px,calc((100vw - 1320px)/2)) 38px;background:radial-gradient(circle at 82% 8%,rgba(142,184,151,.34),transparent 27%),radial-gradient(circle at 4% 100%,rgba(184,149,85,.16),transparent 28%),linear-gradient(118deg,#102a27 0%,#173c35 52%,#285d4d 100%);box-shadow:0 18px 45px rgba(15,43,35,.16)}
+.hero:before{content:"";position:absolute;z-index:-1;inset:0;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(110deg,black,transparent 78%)}
+.hero:after{content:"学";position:absolute;z-index:-1;right:8%;top:5%;font:220px 'Noto Sans JP';color:#fff;opacity:.055;transform:rotate(-9deg);pointer-events:none}
+.head{max-width:1320px;margin:auto;align-items:center}
+.logo{font-size:25px;letter-spacing:-.02em;color:#fff}
+.small{color:#d1e2d7;letter-spacing:.04em}
+.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:700;letter-spacing:-.025em;max-width:760px;margin:34px 0 12px;text-shadow:0 3px 18px rgba(0,0,0,.12)}
+.hero>p{font-size:17px;line-height:1.85;color:#e0ebe3;max-width:700px}
+.head-actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border-radius:12px;background:linear-gradient(135deg,#347a60,#28644f);box-shadow:0 5px 14px rgba(31,91,68,.15);padding:11px 17px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(31,91,68,.2)}
+.btn.secondary{background:#edf4ed;color:#285b48;border:1px solid #d8e6d9;box-shadow:none}
+.btn.ghost{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.24);color:#fff;box-shadow:none;backdrop-filter:blur(10px)}
+.reader-tools{max-width:1320px;margin:25px auto 0;padding:13px 0 0;border-top:1px solid rgba(255,255,255,.16)}
+.reader-tools span:first-child{color:#e7f0e9}
+.reader-tools button{border-radius:12px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
+#readerSizeLabel{background:rgba(255,255,255,.12)}
+.wrap{max-width:1320px;grid-template-columns:268px minmax(0,1fr);gap:22px;margin:28px auto 38px;padding:0 22px}
+.sidebar,.panel{border:1px solid rgba(211,225,214,.9);border-radius:21px;background:rgba(255,255,255,.91);box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+.sidebar{padding:17px;top:18px}
+.sidebar h3{font-size:15px;letter-spacing:.04em;color:#416453;margin:6px 0 12px}
+.nav{display:flex;align-items:center;gap:8px;border-radius:12px;padding:11px 12px;margin:4px 0;color:#40564b;font-weight:600}
+.nav:hover,.nav.active{background:linear-gradient(100deg,#e7f1e7,#f1f6ef);border-color:#d3e5d5;color:#205b43;box-shadow:inset 3px 0 #b89555}
+.main{min-width:0}
+.stats{gap:13px;margin-bottom:18px}
+.stat{position:relative;overflow:hidden;text-align:left;border:1px solid #dce8dc;border-radius:18px;padding:17px 18px;background:linear-gradient(145deg,#fff 0%,#f1f7f0 100%);box-shadow:0 8px 22px rgba(29,73,52,.045)}
+.stat:after{content:"";position:absolute;width:78px;height:78px;border:1px solid rgba(72,133,96,.12);border-radius:50%;right:-23px;top:-28px}
+.stat strong{font-size:29px;color:#28674d;letter-spacing:-.03em}
+.stat span{font-size:14px;color:#62776a}
+.stat-link:hover{transform:translateY(-3px);border-color:#a8c8ad;box-shadow:0 13px 26px rgba(29,73,52,.1)}
+.panel{padding:25px;min-height:300px}
+.toolbar{gap:10px;margin-bottom:18px}
+.toolbar input,.toolbar select,.radical-tools input,.radical-tools select{border:1px solid #d7e3d8;border-radius:13px;background:#fbfdf9;color:#243b30;padding:12px 14px;min-height:46px}
+.toolbar input:focus,.toolbar select:focus,.radical-tools input:focus{border-color:#7ca98a;box-shadow:0 0 0 4px rgba(85,139,101,.1);outline:0}
+.lesson-title h2{color:#1c4938;font-weight:700}
+.word-card{border:1px solid #e0e9df;border-radius:17px;padding:18px 19px;margin:13px 0;background:linear-gradient(145deg,#fff,#fcfefb);box-shadow:0 5px 16px rgba(34,70,48,.035);transition:transform .18s,border-color .18s,box-shadow .18s}
+.word-card:hover{transform:translateY(-2px);border-color:#c5dbc8;box-shadow:0 10px 24px rgba(34,70,48,.07)}
+.word-head{color:#235a43;font-size:22px}
+.line{line-height:1.85;color:#405449}
+.explain{color:#566b5e}
+.usage{background:#eff6ef;border-left:3px solid #80aa88;border-radius:0 12px 12px 0}
+.remember{background:#f8f4e8;border:1px solid #eee5ce;color:#766239;border-radius:12px}
+.tag,.pill{background:#edf5ed;color:#386a4d;border:1px solid #dceadd}
+.kanji-intro,.radical-hero,.quiz-hero,.notes-hero{position:relative;overflow:hidden;border-radius:20px;background:radial-gradient(circle at 90% 5%,rgba(172,207,169,.25),transparent 28%),linear-gradient(125deg,#153b32,#28624e);box-shadow:0 12px 28px rgba(25,72,57,.13);padding:24px}
+.kanji-intro:after,.radical-hero:after,.quiz-hero:after,.notes-hero:after{content:"日本語";position:absolute;right:20px;bottom:-24px;font:68px 'Noto Sans JP';font-weight:700;color:#fff;opacity:.07;pointer-events:none}
+.kanji-intro h2,.radical-hero h2,.quiz-hero h2{font-size:30px!important;letter-spacing:-.02em}
+.kanji-grid{gap:14px}
+.kanji-card{border:1px solid #dfe9df;border-radius:18px;background:linear-gradient(155deg,#fff,#f1f7f0);box-shadow:0 7px 18px rgba(25,67,47,.045);padding:16px;min-height:175px}
+.kanji-card:hover{border-color:#9fc3a5;box-shadow:0 14px 28px rgba(38,99,68,.12)}
+.kanji-char,.kanji-detail-char,.radical-glyph{color:#28624b}
+.kanji-detail{border:1px solid #dce8dd;border-radius:19px;background:linear-gradient(150deg,#f8fbf6,#fff);box-shadow:0 9px 24px rgba(29,73,52,.055)}
+.meaning-box,.word-chip{border-color:#e0e9df;border-radius:13px}
+.kanji-level-chip,.radical-chip{border-radius:11px;border-color:#dce7dc;padding:8px 13px}
+.kanji-level-chip.active,.radical-chip.active{background:#28684f;border-color:#28684f}
+.radical-grid{gap:12px}
+.radical-card{border:1px solid #dfe9df;border-radius:16px;background:linear-gradient(145deg,#fff,#f6faf4);padding:15px;min-height:130px}
+.radical-card:hover{border-color:#a5c9ab;box-shadow:0 8px 20px rgba(31,84,53,.08)}
+.radical-detail{border-radius:18px;background:#fbfdf9}
+.quiz-setup,.quiz-card,.quiz-result{border:1px solid #dce8dd;border-radius:18px;background:linear-gradient(145deg,#fff,#fbfdf9);box-shadow:0 7px 22px rgba(28,70,47,.045)}
+.quiz-stats div{border-radius:13px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+.quiz-option{border:1px solid #dce7dc;border-radius:13px;padding:14px;background:#fff;transition:.18s}
+.quiz-option:hover{border-color:#8db79a;background:#f5faf4;transform:translateY(-1px)}
+.quiz-progress{height:9px;background:#e8eee7}
+.quiz-progress i{background:linear-gradient(90deg,#4e956e,#b89555)}
+.quiz-timer{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:10px;background:#edf6ee;color:#28674d}
+.quiz-timer.timer-warning{background:#fff0ed;color:#bd463b}
+.quiz-result{padding:30px}
+.score-ring{border-color:#4b906b}
+.notes-hero{margin-bottom:18px}
+.note-input{border:1px solid #dce7dc;border-radius:13px;padding:14px}
+.ai-note-box{border:1px solid #dce8dd;border-radius:16px;background:#f8fbf6}
+.saved-note{border:1px solid #dce7dc;border-radius:13px;background:#fff}
+footer{color:#718176;line-height:1.8}
+.empty{border:1px dashed #d5e3d6;border-radius:16px;background:#fafcf9}
+body.dark-mode{--bg:#0d1915;--ink:#e6eee8;--muted:#afc2b5;--line:#354b3f;--card:#192a22;--surface:#192a22;--blue:#8fc6a4;--accent:#c7a76a;background:linear-gradient(180deg,#0d1915,#14251d)!important;color:#e6eee8}
+body.dark-mode .hero{background:radial-gradient(circle at 82% 8%,rgba(112,158,125,.2),transparent 27%),linear-gradient(118deg,#0b1d19,#12372c 58%,#1b4b3b)}
+body.dark-mode .sidebar,body.dark-mode .panel{background:rgba(24,42,33,.96)!important;border-color:#344e40!important;box-shadow:0 14px 38px rgba(0,0,0,.18)}
+body.dark-mode .nav{color:#d4e4d8}
+body.dark-mode .nav:hover,body.dark-mode .nav.active{background:#294537;color:#f3f8f3;border-color:#426b50}
+body.dark-mode .stat,body.dark-mode .word-card,body.dark-mode .quiz-setup,body.dark-mode .quiz-card,body.dark-mode .quiz-result,body.dark-mode .saved-note{background:linear-gradient(145deg,#1d3428,#192b22)!important;border-color:#385544!important;color:#e6eee8}
+body.dark-mode .stat strong,body.dark-mode .word-head,body.dark-mode .lesson-title h2{color:#b5d9bd}
+body.dark-mode .stat span,body.dark-mode .line,body.dark-mode .explain{color:#c0d0c5}
+body.dark-mode .toolbar input,body.dark-mode .toolbar select,body.dark-mode .radical-tools input,body.dark-mode .radical-tools select,body.dark-mode .note-input{background:#17281f;color:#e6eee8;border-color:#3a5545}
+body.dark-mode .usage,body.dark-mode .ai-note-box{background:#263e30;color:#dcebe0;border-color:#466653}
+body.dark-mode .remember{background:#3a3524;color:#eadbb2;border-color:#665b38}
+body.dark-mode .kanji-card,body.dark-mode .radical-card{background:linear-gradient(155deg,#20392b,#192b22)!important;border-color:#385544}
+body.dark-mode .quiz-option{background:#22392b;color:#e6eee8;border-color:#3c5947}
+body.dark-mode .quiz-option:hover{background:#2a4935;border-color:#79a98a}
+body.dark-mode .kanji-intro,body.dark-mode .radical-hero,body.dark-mode .quiz-hero,body.dark-mode .notes-hero{background:linear-gradient(125deg,#102b23,#20513d)}
+body.dark-mode .kanji-detail,body.dark-mode .radical-detail{background:#1c3025;border-color:#385544}
+body.dark-mode .meaning-box,body.dark-mode .word-chip{background:#22392b;border-color:#3b5746;color:#e6eee8}
+body.dark-mode .radical-reading,body.dark-mode .kanji-learning-rule{background:#294536;color:#dcebe0;border-color:#45644f}
+body.dark-mode footer{color:#9eb3a4}
+@media(max-width:800px){
+ .hero{padding:20px 16px 23px}
+ .hero h1{font-size:clamp(29px,7vw,39px);margin:25px 0 9px}
+ .hero>p{font-size:15px}
+ .wrap{padding:0 12px;margin:15px auto 25px;gap:13px}
+ .sidebar,.panel{border-radius:17px}
+ .sidebar{padding:12px}
+ .panel{padding:16px}
+ .stats{gap:8px}
+ .stat{padding:12px 9px;border-radius:14px}
+ .stat strong{font-size:22px}
+ .stat span{font-size:11px}
+ .word-card{padding:14px}
+ .quiz-controls{grid-template-columns:1fr 1fr}
+ .kanji-grid,.radical-grid{gap:9px}
+}
+@media(max-width:480px){
+ .hero:after{font-size:145px;right:-4%;top:22%}
+ .logo{font-size:19px}
+ .head-actions{width:100%}
+ .head-actions .btn{flex:1}
+ .reader-tools{margin-top:18px}
+ .reader-tools button{flex:1}
+ .stats{gap:6px}
+ .stat{padding:10px 5px}
+ .stat strong{font-size:18px}
+ .stat span{font-size:10px}
+ .panel{padding:13px}
+ .quiz-controls{grid-template-columns:1fr}
+ .quiz-options{grid-template-columns:1fr}
+ .kanji-intro h2,.radical-hero h2,.quiz-hero h2{font-size:24px!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+</style></head><body>
 <header class="hero"><div class="head"><div><div class="logo">🇯🇵 Japanese Learning Studio</div><div class="small">বাংলায় জাপানি শেখার স্টাডি প্ল্যাটফর্ম · N5 + N4</div></div><div class="head-actions"><button type="button" class="btn ghost theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="ডার্ক মোড চালু বা বন্ধ">🌙 Dark mode</button><button class="btn ghost" onclick="adminInfo()">Admin / Edit Info</button></div></div>
 <h1>জাপানি শিখুন নিজের গতিতে</h1><p>Vocabulary, বাংলা ব্যাখ্যা, উদাহরণ, আলাদা Kanji কার্ড এবং জাপানি উচ্চারণ শোনার সুবিধা—সব এক জায়গায়।</p><div class="reader-tools" role="group" aria-label="পড়ার সুবিধা"><span>📱 পড়ার সুবিধা</span><button type="button" onclick="changeReaderSize(-1)" aria-label="লেখা ছোট করুন">A−</button><button type="button" onclick="changeReaderSize(1)" aria-label="লেখা বড় করুন">A+</button><button type="button" onclick="resetReaderSize()">↺ Reset</button><span id="readerSizeLabel" aria-live="polite">100%</span></div></header>
 <div class="wrap"><aside class="sidebar"><h3>📚 Learning Menu</h3>

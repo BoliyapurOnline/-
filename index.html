@@ -955,7 +955,23 @@ function updateLessonNavActive(){document.querySelectorAll('#lessonNav .nav').fo
 function goToLesson(index){if(index<0||index>=lessons.length)return;activeIndex=index;document.getElementById('search').value='';document.getElementById('levelFilter').value='all';renderLessons();const target=document.getElementById('lessonsView');if(target)target.scrollIntoView({behavior:'smooth',block:'start'})}
 function getVocabStudyStatus(){try{return JSON.parse(localStorage.getItem("jls_vocab_study_status_v1")||"{}")}catch(e){return {}}}
 function toggleVocabStatus(key,kind){const data=getVocabStudyStatus();data[key]=data[key]||{};data[key][kind]=!data[key][kind];localStorage.setItem("jls_vocab_study_status_v1",JSON.stringify(data));renderLessons()}
-function cardHtml(entry,l){let lines=entry.lines,head=lines[0]||"",rest=lines.slice(1),explain=rest.filter(x=>x.startsWith("🔹 ব্যাখ্যা:")),use=rest.filter(x=>x.startsWith("🔹 ব্যবহার:")),remember=rest.filter(x=>x.startsWith("💡")),used=new Set([...explain,...use,...remember]),examples=rest.filter(x=>!used.has(x)),speakText=head.replace(/^\d+[\.\)]\s*/,"").split("—")[0].trim(),key=l.level+"|"+l.title+"|"+head,st=getVocabStudyStatus()[key]||{};let out="<article class=\"word-card\"><div class=\"word-head\">"+esc(head)+"</div>";explain.forEach(x=>out+="<p class=\"line explain\">"+esc(x)+"</p>");if(use.length||examples.length){out+="<div class=\"usage\">";use.forEach(x=>out+="<div class=\"line\">"+esc(x)+"</div>");examples.forEach(x=>out+="<div class=\"line japanese jp\">"+esc(x)+"</div>");out+="</div>"}remember.forEach(x=>out+="<div class=\"remember\">"+esc(x)+"</div>");out+="<div class=\"actions\"><button class=\"btn secondary mini\" onclick='speakJapanese("+JSON.stringify(speakText)+")'>🔊 উচ্চারণ শুনুন</button><button class=\"btn mini\" onclick='toggleVocabStatus("+JSON.stringify(key)+",\"bookmarked\")'>"+(st.bookmarked?"⭐ Bookmarked":"☆ Bookmark")+"</button><button class=\"btn mini\" onclick='toggleVocabStatus("+JSON.stringify(key)+",\"learned\")'>"+(st.learned?"✓ পড়েছি":"○ পড়েছি")+"</button><button class=\"btn secondary mini\" onclick='copyText("+JSON.stringify(lines.join("\n"))+")'>কপি</button></div>"+(st.learned?"<small class=\"notice\">✓ এই শব্দটি পড়া হয়েছে</small>":"")+"</article>";return out}
+function cardHtml(entry,l){
+ let lines=entry.lines||[],head=lines[0]||"",rest=lines.slice(1),v=entry.vocab||{};
+ let explain=rest.filter(x=>x.startsWith("🔹 ব্যাখ্যা:")),use=rest.filter(x=>x.startsWith("🔹 ব্যবহার:")),remember=rest.filter(x=>x.startsWith("💡")),used=new Set([...explain,...use,...remember]),examples=rest.filter(x=>!used.has(x));
+ let speakText=(v.japanese||head.replace(/^\d+[\.\)]\s*/,"").split("—")[0]).trim(),key=l.level+"|"+l.title+"|"+head,st=getVocabStudyStatus()[key]||{};
+ let number=(head.match(/^\d+/)||[])[0]||"";
+ let japanese=v.japanese||speakText,reading=v.reading||"",romaji=v.romaji||"",english=v.english||"",bangla=v.bangla||"";
+ let out='<article class="word-card premium-vocab-card"><div class="vocab-card-top"><span class="vocab-index">'+(number?'VOCAB '+number:'VOCABULARY')+'</span><span class="vocab-level">'+esc(l.level||'JLPT')+' · '+esc(l.title||'Lesson')+'</span></div>';
+ out+='<div class="vocab-main"><div class="vocab-japanese jp">'+esc(japanese)+'</div>';
+ if(reading||romaji)out+='<div class="vocab-reading">'+(reading?'<span class="jp">'+esc(reading)+'</span>':'')+(romaji?'<span class="vocab-romaji">'+esc(romaji)+'</span>':'')+'</div>';
+ out+='<div class="vocab-meaning-grid"><div class="vocab-meaning"><small>ENGLISH MEANING</small><strong>'+esc(english||head)+'</strong></div><div class="vocab-meaning bengali"><small>বাংলা অর্থ</small><strong>'+esc(bangla||'অর্থ দেখুন')+'</strong></div></div></div>';
+ if(explain.length){out+='<div class="vocab-section vocab-explanation"><div class="vocab-section-label">✦ সহজ ব্যাখ্যা</div>';explain.forEach(x=>out+='<p class="line explain">'+esc(x.replace(/^🔹 ব্যাখ্যা:\s*/,""))+'</p>');out+='</div>'}
+ if(use.length||examples.length){out+='<div class="vocab-section vocab-example"><div class="vocab-section-label">✦ ব্যবহার ও উদাহরণ</div>';use.forEach(x=>out+='<div class="line vocab-use-label">'+esc(x.replace(/^🔹 ব্যবহার:\s*/,"ব্যবহার"))+'</div>');examples.forEach(x=>{let isJapanese=/[ぁ-んァ-ン一-龯]/.test(x)&&!x.startsWith("—");out+='<div class="'+(isJapanese?'vocab-example-jp jp':'vocab-example-bn')+'">'+esc(x)+'</div>'});out+='</div>'}
+ remember.forEach(x=>out+='<div class="vocab-remember"><span>💡 মনে রাখো</span><p>'+esc(x.replace(/^💡 মনে রাখো:\s*/,""))+'</p></div>');
+ out+='<div class="actions vocab-actions"><button class="btn secondary mini" onclick=\'speakJapanese('+JSON.stringify(speakText)+')\'>🔊 উচ্চারণ শুনুন</button><button class="btn mini" onclick=\'toggleVocabStatus('+JSON.stringify(key)+',"bookmarked")\'>'+(st.bookmarked?'⭐ Saved':'☆ Save Word')+'</button><button class="btn mini" onclick=\'toggleVocabStatus('+JSON.stringify(key)+',"learned")\'>'+(st.learned?'✓ Learned':'○ পড়েছি')+'</button><button class="btn secondary mini" onclick=\'copyText('+JSON.stringify(lines.join("\\n"))+')\'>কপি</button></div>';
+ if(st.learned)out+='<small class="vocab-learned-status">✓ এই শব্দটি শেখা হয়েছে</small>';
+ out+='</article>';return out
+}
 function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('কপি হয়েছে')).catch(()=>alert(t));else alert(t)}
 
 function getKanjiProgress(){try{return JSON.parse(localStorage.getItem('jls_kanji_practice_v1')||'{}')}catch(e){return {}}}
@@ -1290,4 +1306,55 @@ body.dark-mode .kanji-level-chip.active,body.dark-mode .radical-chip.active{back
 body.dark-mode .listening-options .btn{background:linear-gradient(145deg,#293e32,#203328);border-color:#45634e;color:#e5efe7}
 @media(max-width:600px){button{min-height:42px}.btn{padding:9px 13px;font-size:14px}.kanji-level-chip,.radical-chip{padding:7px 12px;font-size:13px}.nav{min-height:42px}}
 @media(prefers-reduced-motion:reduce){button,.btn,.nav{transition:none!important}}
+</style>
+
+
+<style id="premium-lesson-vocabulary">
+/* PREMIUM VOCABULARY EXPERIENCE — lesson word cards */
+.premium-vocab-card{position:relative;isolation:isolate;overflow:hidden;margin:16px 0;padding:0;border:1px solid #dce7df;border-radius:21px;background:linear-gradient(155deg,#fff 0%,#fbfdf9 62%,#f3f8f2 100%);box-shadow:0 9px 26px rgba(27,65,48,.075),inset 0 1px #fff;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.premium-vocab-card:before{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#285d46,#c5a66a 52%,#dce8d9)}
+.premium-vocab-card:hover{transform:translateY(-2px);border-color:#b9d0bd;box-shadow:0 15px 34px rgba(27,65,48,.12),inset 0 1px #fff}
+.vocab-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 18px 0}
+.vocab-index{font:800 10px/1.4 Arial,sans-serif;letter-spacing:1.4px;color:#8b7040;background:#f6f0e3;border:1px solid #eadbb9;border-radius:99px;padding:5px 10px}
+.vocab-level{font-size:11px;font-weight:700;color:#66806c;background:#edf4ed;border:1px solid #dce9dc;border-radius:99px;padding:5px 10px}
+.vocab-main{padding:14px 18px 17px;background:radial-gradient(ellipse at 50% 0%,rgba(218,233,216,.46),transparent 68%)}
+.vocab-japanese{font-size:clamp(30px,4vw,42px);font-weight:700;line-height:1.35;letter-spacing:.3px;text-align:center;color:#1c4b38;overflow-wrap:anywhere}
+.vocab-reading{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:5px 0 16px;color:#577765}
+.vocab-reading .jp{font-size:15px;font-weight:600}
+.vocab-romaji{font-size:12px;font-weight:700;letter-spacing:.35px;color:#8b7040;background:#fffaf0;border:1px solid #eee1c5;border-radius:99px;padding:4px 10px}
+.vocab-meaning-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:680px;margin:0 auto}
+.vocab-meaning{min-width:0;padding:11px 13px;border:1px solid #e1e9e1;border-radius:13px;background:rgba(255,255,255,.86);box-shadow:0 3px 10px rgba(35,75,53,.035)}
+.vocab-meaning small{display:block;font:800 9px/1.5 Arial,sans-serif;letter-spacing:1.1px;color:#8a967f}
+.vocab-meaning strong{display:block;margin-top:3px;color:#304d3b;font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+.vocab-meaning.bengali{background:linear-gradient(145deg,#f3f8f0,#fff);border-color:#d8e6d7}
+.vocab-meaning.bengali strong{color:#1e694a}
+.vocab-section{margin:0 17px 12px;padding:12px 14px;border:1px solid #e6ece5;border-radius:14px;background:rgba(255,255,255,.8)}
+.vocab-section-label{margin-bottom:6px;color:#55745e;font-size:13px;font-weight:800}
+.vocab-section .line{margin:4px 0;font-size:14px;line-height:1.8}
+.vocab-section .explain{color:#455c4b}
+.vocab-example{background:linear-gradient(145deg,#f6faf5,#fff);border-color:#dfe9df}
+.vocab-use-label{color:#54705b;font-weight:700}
+.vocab-example-jp{font-size:19px;line-height:1.8;color:#1e4b38;overflow-wrap:anywhere}
+.vocab-example-bn{font-size:14px;line-height:1.7;color:#667467}
+.vocab-remember{display:flex;gap:10px;align-items:flex-start;margin:0 17px 13px;padding:11px 13px;border:1px solid #eddfbd;border-radius:13px;background:linear-gradient(120deg,#fff9eb,#fffdf7);color:#765b2d}
+.vocab-remember>span{flex:0 0 auto;font-size:12px;font-weight:800;white-space:nowrap}
+.vocab-remember p{margin:0;font-size:13px;line-height:1.7}
+.vocab-actions{justify-content:flex-end;padding:0 17px 15px;margin:0}
+.vocab-actions .btn{min-height:38px}
+.vocab-learned-status{display:block;margin:-7px 18px 13px;color:#28764f;font-weight:700}
+body.dark-mode .premium-vocab-card{background:linear-gradient(155deg,#1c2c25,#1a2922 70%,#203329);border-color:#3b5744;box-shadow:0 10px 28px rgba(0,0,0,.2)}
+body.dark-mode .vocab-main{background:radial-gradient(ellipse at 50% 0%,rgba(65,103,73,.22),transparent 68%)}
+body.dark-mode .vocab-japanese,body.dark-mode .vocab-example-jp{color:#d7ead9}
+body.dark-mode .vocab-reading{color:#b4cdb8}
+body.dark-mode .vocab-meaning{background:#25382d;border-color:#405847}
+body.dark-mode .vocab-meaning strong{color:#e3eee3}
+body.dark-mode .vocab-meaning.bengali{background:#20392c;border-color:#42644b}
+body.dark-mode .vocab-meaning.bengali strong{color:#a9e0ba}
+body.dark-mode .vocab-section{background:#22342a;border-color:#3b5140}
+body.dark-mode .vocab-section-label,body.dark-mode .vocab-section .explain,body.dark-mode .vocab-example-bn{color:#c4d6c5}
+body.dark-mode .vocab-remember{background:linear-gradient(120deg,#403722,#342f21);border-color:#695a35;color:#f0dba7}
+body.dark-mode .vocab-index{background:#403722;border-color:#685b39;color:#f0dba7}
+body.dark-mode .vocab-level{background:#263d2e;border-color:#45614a;color:#c8dfc9}
+@media(max-width:600px){.premium-vocab-card{border-radius:17px;margin:12px 0}.vocab-card-top{padding:12px 13px 0}.vocab-main{padding:12px 13px 14px}.vocab-japanese{font-size:30px}.vocab-meaning-grid{gap:7px}.vocab-meaning{padding:9px}.vocab-meaning strong{font-size:15px}.vocab-section{margin:0 12px 9px;padding:10px}.vocab-remember{margin:0 12px 10px;display:block}.vocab-remember p{margin-top:4px}.vocab-actions{padding:0 12px 12px;justify-content:flex-start}.vocab-actions .btn{flex:1 1 calc(50% - 6px);font-size:12px;padding:8px 7px}}
+@media(prefers-reduced-motion:reduce){.premium-vocab-card{transition:none}}
 </style>

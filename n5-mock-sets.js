@@ -187,7 +187,7 @@ function render(){
 }
 function start(){
  done=false;elapsed=0;if(timer)clearInterval(timer);
- const host=document.getElementById('n5fsRunner'),data=[...V[set].map(q=>['Vocabulary · 語彙',...q]),...G[set].map(q=>['Grammar · 文法',...q]),...L[set].map(q=>['Listening · 聴解',...q])];
+ const host=document.getElementById('n5fsRunner'),data=[...V[set].map(q=>['Vocabulary · 語彙',...q]),...G[set].map(q=>['Grammar · 文法',...q]),...L[set].map(q=>['Listening · 聴解',q[1],q[2],q[3],q[4],q[0]])];
  const vid=videos.slice(set*2,set*2+2);
  host.innerHTML='<div class="n5fs-testbar"><b>SET 0'+(set+1)+' · N5</b><span id="n5fsClock">00:00</span></div><div class="n5fs-listen-guide"><div><b>🎧 Website Listening videos</b><p>এই Set-এর Listening অনুশীলনের জন্য তোমার ওয়েবসাইটের নিজস্ব N5 Listening playlist থেকে ভিডিও:</p></div><div class="n5fs-video-links">'+vid.map((id,i)=>'<a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">▶ N5 Listening Video '+(set*2+i+1)+' ↗</a>').join('')+'</div><small>ভিডিওর উত্তর অনুমান করে auto-check করা হবে না। নিচের ১০টি Listening প্রশ্নের নির্দিষ্ট জাপানি অডিও শুনে উত্তর দাও।</small></div>'+['Vocabulary · 語彙','Grammar · 文法','Listening · 聴解'].map((sec,k)=>'<div class="n5fs-section"><div class="n5fs-section-head"><span>'+(k===0?'01':k===1?'02':'03')+'</span><div><h3>'+sec+'</h3><small>১০টি প্রশ্ন</small></div><b>'+['文字・語彙','文法','聴解'][k]+'</b></div>'+data.slice(k*10,k*10+10).map((q,j)=>question(q,k*10+j)).join('')+'</div>').join('')+'<button class="n5fs-submit" id="n5fsSubmit">Submit Answers & View Result</button><div id="n5fsResult"></div>';
  host.scrollIntoView({behavior:'smooth',block:'start'});

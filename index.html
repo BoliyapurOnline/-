@@ -916,6 +916,7 @@ body.dark-mode .ref-intro,body.dark-mode .ref-voice-bar{background:#253a2a;borde
 <button class="nav" id="navNotes" data-view="notes" onclick="switchView('notes',this)">📝 Personal Notes</button>
 <div class="nav-section-label">JAPAN CULTURE & HISTORY</div>
 <button class="nav" id="navJapanHistory" data-view="japanHistory" onclick="switchView('japanHistory',this)">🏯 Japan History · 日本の歴史</button>
+<button class="nav" id="navJapanNews" data-view="japanNews" onclick="switchView('japanNews',this)">📰 Japan Student Visa & News</button>
 <div class="nav-section-label">REFERENCE LIBRARY</div>
 <button class="nav" id="navReference" data-view="reference" onclick="switchView('reference',this)">📚 Japanese Reference · 7 Sectors</button>
 <div class="nav-section-label">SETTINGS &amp; DATA</div>
@@ -1165,6 +1166,82 @@ body.dark-mode .ref-intro,body.dark-mode .ref-voice-bar{background:#253a2a;borde
  <div class="jhist-summary"><span>🧭</span><div><b>এক লাইনে জাপানের ইতিহাস</b><p>শিকারি-সংগ্রাহক সমাজ → ধানচাষ ও প্রাচীন রাজ্য → সম্রাটের দরবার → সামুরাই ও শোগুন → তোকুগাওয়া শান্তিকাল → মেইজি আধুনিকায়ন → যুদ্ধ ও পুনর্গঠন → আজকের প্রযুক্তিনির্ভর জাপান।</p></div></div>
  <div class="jhist-sources"><b>আরও পড়ার নির্ভরযোগ্য সূত্র</b><a href="https://web-japan.org/Kidsweb/explore/history/index.html" target="_blank" rel="noopener noreferrer">Web Japan · History Timeline ↗</a><a href="https://www.japan.travel/en/responsible-travel-guide/features/overview-japanese-history/" target="_blank" rel="noopener noreferrer">Japan National Tourism Organization · Overview ↗</a><a href="https://afe.easia.columbia.edu/timelines/japan_timeline.htm" target="_blank" rel="noopener noreferrer">Columbia University · Japan Timeline ↗</a><a href="https://japanculturalexpo.ntj.jac.go.jp/en/article/feature/202509_index/" target="_blank" rel="noopener noreferrer">Japan Cultural Expo · Historical Periods ↗</a></div>
 </section>
+
+<section class="panel hidden" id="japanNewsView">
+ <div class="jnews-hero">
+  <div class="jnews-kicker">日本留学 · VISA & IMMIGRATION DESK</div>
+  <h2>📰 Japan Student Visa & Rules Portal</h2>
+  <p>বাংলাদেশি শিক্ষার্থী ও জাপানে পড়তে আগ্রহীদের জন্য Student Visa, COE, VFS, প্রয়োজনীয় কাগজপত্র, পার্ট-টাইম কাজ এবং জাপানের Immigration Rules—যাচাই করা তথ্য এক জায়গায়।</p>
+  <div class="jnews-meta"><span>🇧🇩 Bangladesh-focused</span><span>🔎 Official-source first</span><span>🗂️ News archive</span></div>
+ </div>
+ <div class="jnews-alert"><b>সর্বশেষ যাচাই: ২৫ ডিসেম্বর ২০২৬</b><p>এই পোর্টালে নিচের তথ্যগুলো সরকারি/প্রাতিষ্ঠানিক উৎস থেকে যাচাই করা হয়েছে। সব তথ্যকে নতুন ঘোষণা মনে করবে না—প্রতিটি কার্ডে নিয়মের উৎস ও প্রযোজ্যতার ধরন দেওয়া আছে। আবেদন করার আগে VFS ও Embassy-এর সর্বশেষ নির্দেশনা আবার মিলিয়ে নেবে।</p></div>
+ <div class="jnews-stats"><div><strong>৬+</strong><span>গুরুত্বপূর্ণ নিয়ম</span></div><div><strong>Official</strong><span>প্রাথমিক তথ্যসূত্র</span></div><div><strong>Archive</strong><span>পুরোনো তথ্য সংরক্ষণ</span></div></div>
+ <div class="jnews-tools">
+  <input id="jnewsSearch" type="search" placeholder="Visa, COE, VFS, part-time বা নিয়ম খুঁজুন…" oninput="filterJapanNews()" aria-label="Japan visa news search">
+  <select id="jnewsCategory" onchange="filterJapanNews()" aria-label="খবরের বিভাগ">
+   <option value="">সব বিভাগ</option><option value="visa">Student Visa</option><option value="coe">COE</option><option value="documents">Documents</option><option value="work">Part-time Work</option><option value="immigration">Immigration Rules</option>
+  </select>
+ </div>
+ <div class="jnews-section-head"><div><span>VERIFIED INFORMATION</span><h3>বাংলাদেশি শিক্ষার্থীদের জন্য জরুরি আপডেট</h3></div><small>যাচাই করা তথ্য · ২৫-১২-২০২৬</small></div>
+ <div class="jnews-list" id="jnewsList">
+  <article class="jnews-card" data-category="visa" data-search="bangladesh japan student visa vfs global 3 november 2024 appointment embassy dhaka">
+   <div class="jnews-card-top"><span class="jnews-category">STUDENT VISA · BANGLADESH</span><time>কার্যকর: ৩ নভেম্বর ২০২৪ থেকে</time></div>
+   <h4>জাপানের ভিসা আবেদন বাংলাদেশে VFS Global-এর মাধ্যমে</h4>
+   <p>জাপান দূতাবাসের নির্দেশনা অনুযায়ী ৩ নভেম্বর ২০২৪ থেকে বাংলাদেশে সাধারণ ভিসা আবেদন VFS Global-এর মাধ্যমে জমা দিতে হয়; দূতাবাস সরাসরি সাধারণ আবেদন গ্রহণ করে না। VFS appointment আগে বুক করতে হয়। দূতাবাসের পেজে ব্যস্ত মৌসুমে appointment পেতে এক মাসের বেশি অপেক্ষার সম্ভাবনার কথাও বলা আছে।</p>
+   <div class="jnews-fact"><b>মনে রাখবে:</b> COE হাতে পেলেই ভিসা নিশ্চিত হয় না। VFS-এ আলাদা visa application ও Embassy examination সম্পন্ন হয়।</div>
+   <a href="https://www.bd.emb-japan.go.jp/itpr_en/visa.html" target="_blank" rel="noopener noreferrer">Embassy of Japan in Bangladesh · Visa ↗</a>
+  </article>
+  <article class="jnews-card" data-category="visa" data-search="visa fee free bangladeshi vfs service charge 1900 bdt">
+   <div class="jnews-card-top"><span class="jnews-category">VISA FEES & SERVICE CHARGE</span><time>যাচাই: ২৫ ডিসেম্বর ২০২৬</time></div>
+   <h4>বাংলাদেশি নাগরিকদের জাপান ভিসা ফি ও VFS চার্জ আলাদা</h4>
+   <p>জাপান দূতাবাসের ভিসা পেজে বাংলাদেশি নাগরিকদের জন্য visa fee বিনামূল্যে বলা আছে। তবে VFS service fee প্রযোজ্য। VFS-এর প্রকাশিত বাংলাদেশ পেজে প্রতি আবেদনে BDT 1,900 service charge দেখানো হয়েছে; চার্জ পরিবর্তিত হতে পারে, তাই টাকা জমা দেওয়ার আগে VFS-এর লাইভ fee তালিকা মিলিয়ে নেবে।</p>
+   <div class="jnews-fact"><b>গুরুত্বপূর্ণ:</b> “Visa fee free” মানে VFS service charge বা ঐচ্ছিক সার্ভিসও ফ্রি নয়।</div>
+   <a href="https://www.bd.emb-japan.go.jp/itpr_en/visa.html" target="_blank" rel="noopener noreferrer">Embassy visa information ↗</a> · <a href="https://www.vfsglobal.com/one-pager/japan/bangladesh/english/index.html" target="_blank" rel="noopener noreferrer">VFS Bangladesh fee & study visa ↗</a>
+  </article>
+  <article class="jnews-card" data-category="coe" data-search="certificate of eligibility coe school proxy immigration bureau sponsor financial evidence income savings source funds">
+   <div class="jnews-card-top"><span class="jnews-category">COE · JAPAN IMMIGRATION</span><time>চলতি সরকারি প্রক্রিয়া · যাচাই: ২৫-১২-২০২৬</time></div>
+   <h4>COE সাধারণত জাপানের স্কুল/প্রতিষ্ঠান শিক্ষার্থীর পক্ষে আবেদন করে</h4>
+   <p>Study in Japan-এর সরকারি নির্দেশনা অনুযায়ী, শিক্ষার্থী বা তার প্রতিনিধি জাপানের Regional Immigration Services Bureau-তে COE আবেদন করেন; অধিকাংশ ক্ষেত্রে গ্রহণকারী স্কুলই proxy হিসেবে আবেদন করে। COE/visa পর্যায়ে sponsor-এর savings balance, গত বছরের income certificate এবং অর্থের উৎস বোঝায় এমন কাগজ চাইতে পারে।</p>
+   <div class="jnews-fact"><b>মনে রাখবে:</b> স্কুলের COE checklist-ই আগে অনুসরণ করবে। ব্যাংক ব্যালেন্স দেখালেই সব আর্থিক যাচাই শেষ—এমন নয়।</div>
+   <a href="https://www.studyinjapan.go.jp/en/planning/immigration-procedures/" target="_blank" rel="noopener noreferrer">Study in Japan · COE & financial proof ↗</a>
+  </article>
+  <article class="jnews-card" data-category="documents" data-search="japanese language school visa documents passport photo coe admission tuition receipt jlpt n5 academic certificate bank statement tax certificate">
+   <div class="jnews-card-top"><span class="jnews-category">DOCUMENT CHECKLIST</span><time>Embassy published checklist · পুনরায় যাচাই প্রয়োজন</time></div>
+   <h4>Japanese Language School-এর ভিসায় যেসব নথি Embassy তালিকায় আছে</h4>
+   <p>দূতাবাসের প্রকাশিত তালিকায় application form, passport ও photo, COE, language school admission certificate, tuition/admission fee receipt, থাকলে Japanese proficiency certificate, বাংলাদেশে Japanese language school-এর certificate, SSC/HSC academic documents, sponsor-এর ৬ মাসের bank statement এবং ৩ বছরের tax certificate/paid receipt উল্লেখ আছে।</p>
+   <div class="jnews-fact"><b>সতর্কতা:</b> এটি Embassy ওয়েবসাইটে থাকা প্রকাশিত তালিকা; তোমার intake, VFS-এর বর্তমান checklist বা অতিরিক্ত document request অনুযায়ী কাগজ বদলাতে পারে। জমার আগে সর্বশেষ তালিকা মিলিয়ে নেবে।</div>
+   <a href="https://www.bd.emb-japan.go.jp/itpr_en/visadocuments.html" target="_blank" rel="noopener noreferrer">Embassy · Documents Required for Study ↗</a> · <a href="https://visa.vfsglobal.com/bgd/en/jpn" target="_blank" rel="noopener noreferrer">VFS Japan Bangladesh ↗</a>
+  </article>
+  <article class="jnews-card" data-category="work" data-search="part time baito 28 hours per week 8 hours school holidays permission outside status student visa">
+   <div class="jnews-card-top"><span class="jnews-category">PART-TIME WORK · 資格外活動許可</span><time>চলতি Immigration guidance · যাচাই: ২৫-১২-২০২৬</time></div>
+   <h4>Student status-এ baito করতে আলাদা permission লাগে</h4>
+   <p>জাপানের Immigration Services Agency জানায়, শিক্ষার্থীর residence status নিজে থেকে কাজের অনুমতি দেয় না। Permission to Engage in Activity Other Than That Permitted by the Status of Residence নিতে হয়। সাধারণ blanket permission থাকলে সপ্তাহে সর্বোচ্চ ২৮ ঘণ্টা কাজ করা যায়; স্কুলের নির্ধারিত দীর্ঘ ছুটিতে দিনে সর্বোচ্চ ৮ ঘণ্টা পর্যন্ত কাজের অনুমতি থাকে।</p>
+   <div class="jnews-fact"><b>সতর্কতা:</b> অনুমতির সীমা ছাড়ালে stay extension/renewal-এ সমস্যা হতে পারে। স্কুলের নিয়ম, কাজের ধরন ও Immigration-এর শর্ত মেনে চলবে।</div>
+   <a href="https://www.moj.go.jp/isa/support/guidance/" target="_blank" rel="noopener noreferrer">Immigration Services Agency · Guidance for foreigners ↗</a> · <a href="https://www.moj.go.jp/isa/applications/procedures/shikakugai_00001.html" target="_blank" rel="noopener noreferrer">Permission procedure ↗</a>
+  </article>
+  <article class="jnews-card" data-category="immigration" data-search="student residence status period stay 4 years 3 months translation documents latest forms additional documents">
+   <div class="jnews-card-top"><span class="jnews-category">IMMIGRATION RULES</span><time>চলতি সরকারি নির্দেশনা · যাচাই: ২৫-১২-২০২৬</time></div>
+   <h4>Student residence status, stay period ও document translation</h4>
+   <p>Student residence status-এর মেয়াদ প্রত্যেক আবেদনকারীর ক্ষেত্রে আলাদাভাবে নির্ধারিত হয়; সর্বোচ্চ ৪ বছর ৩ মাস হতে পারে। Immigration-এর নির্দেশনায় বিদেশি ভাষায় লেখা নথির সঙ্গে Japanese translation দিতে বলা হয়েছে। আবেদন জমার পর অতিরিক্ত নথিও চাওয়া হতে পারে; সংশ্লিষ্ট আবেদনের সর্বশেষ form ও school-prepared confirmation document ব্যবহার করতে হবে।</p>
+   <div class="jnews-fact"><b>মনে রাখবে:</b> Student visa/residence status-এর মেয়াদ সবার জন্য এক নয়; নিজের COE ও residence card-এ দেওয়া মেয়াদই অনুসরণ করবে।</div>
+   <a href="https://www.moj.go.jp/isa/applications/status/student.html?hl=en&amp;lang=en" target="_blank" rel="noopener noreferrer">Immigration Services Agency · Student status ↗</a>
+  </article>
+ </div>
+ <div class="jnews-empty hidden" id="jnewsEmpty">এই বিভাগে কোনো মিল পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজে দেখো।</div>
+ <details class="jnews-archive">
+  <summary>🗂️ পুরোনো খবর ও পরিবর্তিত নিয়মের আর্কাইভ</summary>
+  <p>পুরোনো নিয়ম বা ঘোষণা ভবিষ্যতে তুলনা করার জন্য সংরক্ষণ করা হবে। নতুন আপডেট এলে পুরোনো তথ্য মুছে না দিয়ে এখানে সরানো হবে এবং সেটি “পুরোনো/পরিবর্তিত” হিসেবে চিহ্নিত করা হবে।</p>
+  <div class="jnews-archive-note">এখনো কোনো পুরোনো পোস্ট আর্কাইভ করা হয়নি।</div>
+ </details>
+ <div class="jnews-disclaimer"><b>তথ্য ব্যবহারের সতর্কতা:</b> এই পোর্টাল শিক্ষামূলক তথ্যের জন্য; এটি Embassy, VFS, Immigration বা কোনো immigration lawyer-এর বিকল্প নয়। এজেন্সি/ফেসবুক পোস্টের দাবি সরকারি উৎসে না মিললে সেটিকে নিশ্চিত নিয়ম হিসেবে প্রকাশ করা হবে না।</div>
+ <div class="jnews-sources"><b>অফিসিয়াল তথ্যসূত্র</b>
+  <a href="https://www.bd.emb-japan.go.jp/itpr_en/visa.html" target="_blank" rel="noopener noreferrer">Embassy of Japan in Bangladesh ↗</a>
+  <a href="https://visa.vfsglobal.com/bgd/en/jpn" target="_blank" rel="noopener noreferrer">VFS Global Bangladesh ↗</a>
+  <a href="https://www.moj.go.jp/isa/" target="_blank" rel="noopener noreferrer">Immigration Services Agency of Japan ↗</a>
+  <a href="https://www.studyinjapan.go.jp/en/" target="_blank" rel="noopener noreferrer">Study in Japan official portal ↗</a>
+  <a href="https://www.mofa.go.jp/" target="_blank" rel="noopener noreferrer">Ministry of Foreign Affairs of Japan ↗</a>
+ </div>
+</section>
 <section class="panel hidden" id="referenceView">
   <div class="ref-module-hero"><div><small>JAPANESE REFERENCE LIBRARY · N5 + N4</small><h2>🇯🇵 Japanese Reference Library</h2><p>সংখ্যা, সময়, কাউন্টার, Verb Forms, বর্ণমালা ও দৈনন্দিন কথোপকথন—৭টি Reference Sector এক জায়গায়।</p></div><div class="ref-module-stat"><strong id="sectorCount">7 / 7</strong><span>SECTORS</span></div></div>
   <div class="toolbar ref-sector-toolbar"><input id="sectorSearch" type="search" placeholder="জাপানি / English / Romaji দিয়ে Sector খুঁজুন..." oninput="renderReferenceSectors()"><span class="notice">যে Sector খুলতে চাও, সেটিতে চাপ দাও।</span></div>
@@ -1263,17 +1340,18 @@ function playN5Audio(id){const q=N5_MOCK_SET_01.find(x=>x.id===id);if(!q||!q.aud
 function submitN5Mock(){if(n5MockSubmitted)return;n5MockSubmitted=true;if(n5MockTimer)clearInterval(n5MockTimer);let score=0,answered=0;N5_MOCK_SET_01.forEach(q=>{const chosen=document.querySelector('input[name="n5q'+q.id+'"]:checked');if(chosen){answered++;if(Number(chosen.value)===q.a)score++}});document.querySelectorAll('#n5MockRunner input').forEach(x=>x.disabled=true);const out=document.getElementById('n5MockResult');out.innerHTML='<div class="n5-result"><h3>তোমার ফলাফল: '+score+'/10</h3><p>উত্তর দিয়েছ: '+answered+'/10 · সময়: '+String(Math.floor(n5MockSeconds/60)).padStart(2,'0')+':'+String(n5MockSeconds%60).padStart(2,'0')+'</p><b>'+(score>=8?'দারুণ! ভালো প্রস্তুতি।':score>=5?'ভালো চেষ্টা—ভুলগুলো আবার দেখো।':'আরও অনুশীলন প্রয়োজন।')+'</b></div>'+N5_MOCK_SET_01.map(q=>{const chosen=document.querySelector('input[name="n5q'+q.id+'"]:checked');const ok=chosen&&Number(chosen.value)===q.a;return '<div class="n5-feedback"><b class="'+(ok?'n5-review-correct':'n5-review-wrong')+'">Q'+q.id+' · '+(ok?'✓ সঠিক':'✗ ভুল / উত্তর দেওয়া হয়নি')+' — সঠিক উত্তর: '+q.o[q.a]+'</b><span>'+q.why+'</span></div>'}).join('')+'<button class="btn" type="button" onclick="startN5Mock()">Retake Test</button>';out.scrollIntoView({behavior:'smooth',block:'start'})}
 function renderMockCenter(){const root=document.getElementById('mockExamStructure');if(!root)return;document.querySelectorAll('[data-mock-level]').forEach(b=>b.classList.toggle('active',b.dataset.mockLevel===activeMockLevel));root.innerHTML=JLPT_MOCK_STRUCTURE[activeMockLevel].map((m,i)=>'<article class="mock-module-card"><div class="module-icon">'+m.icon+'</div><div class="module-jp">'+m.jp+'</div><h3>'+m.title+'</h3><div class="module-time">'+m.time+'</div><p>'+m.desc+'</p><span class="module-state">✓ JLPT Official Section</span></article>').join('')}
 
+function filterJapanNews(){const q=String(document.getElementById('jnewsSearch')?.value||'').trim().toLocaleLowerCase();const cat=String(document.getElementById('jnewsCategory')?.value||'');let visible=0;document.querySelectorAll('#jnewsList .jnews-card').forEach(card=>{const matchText=!q||(card.innerText+' '+(card.dataset.search||'')).toLocaleLowerCase().includes(q);const matchCat=!cat||card.dataset.category===cat;const show=matchText&&matchCat;card.classList.toggle('jnews-filter-hidden',!show);if(show)visible++});const empty=document.getElementById('jnewsEmpty');if(empty)empty.classList.toggle('hidden',visible>0)}
 function filterJapanHistory(query){const q=String(query||'').trim().toLocaleLowerCase();document.querySelectorAll('#jhistTimeline .jhist-era').forEach(card=>{const text=(card.innerText+' '+(card.dataset.search||'')).toLocaleLowerCase();card.classList.toggle('jhist-filter-hidden',!!q&&!text.includes(q))})}
 function switchView(view,btn){
  if(view!=='lessons')stopLessonVideoPlayback();
  if(view!=='listeningN4')stopN4ListeningPlayback();
  if(view!=='listening')stopN5ListeningPlayback();
- const views=['lessons','kanji','radical','quiz','mockCenter','review','progress','notes','savedWords','settings','listening','listeningN4','reference','japanHistory'];
+ const views=['lessons','kanji','radical','quiz','mockCenter','review','progress','notes','savedWords','settings','listening','listeningN4','reference','japanHistory','japanNews'];
  views.forEach(v=>{const el=document.getElementById(v+'View');if(el)el.classList.toggle('hidden',v!==view)});
  document.querySelectorAll('.sidebar>.nav').forEach(x=>x.classList.remove('active'));
  if(!btn)btn=document.querySelector('.sidebar>.nav[data-view="'+view+'"]');
  if(btn)btn.classList.add('active');
- const labels={progress:'Learning Dashboard',lessons:'Lessons & Vocabulary',kanji:'Kanji Master N5–N1',radical:'Radical Guide',listening:'N5 Listening Center',listeningN4:'N4 Listening Center',mockCenter:'JLPT Mock Test Center',quiz:'Quiz Arena',review:'Smart Vocabulary Review',savedWords:'Saved Vocabulary',notes:'Personal Study Notes',reference:'Japanese Reference Library',japanHistory:'Japan History · 日本の歴史',settings:'Settings & Data'};
+ const labels={progress:'Learning Dashboard',lessons:'Lessons & Vocabulary',kanji:'Kanji Master N5–N1',radical:'Radical Guide',listening:'N5 Listening Center',listeningN4:'N4 Listening Center',mockCenter:'JLPT Mock Test Center',quiz:'Quiz Arena',review:'Smart Vocabulary Review',savedWords:'Saved Vocabulary',notes:'Personal Study Notes',reference:'Japanese Reference Library',japanHistory:'Japan History · 日本の歴史',japanNews:'Japan Student Visa & News',settings:'Settings & Data'};
  const crumb=document.getElementById('pageBreadcrumb');if(crumb)crumb.textContent=labels[view]||'Academy';
  if(view==='reference'&&!window.__referenceSectorsRendered){renderReferenceSectors();window.__referenceSectorsRendered=true}
  if(view==='mockCenter')renderMockCenter();

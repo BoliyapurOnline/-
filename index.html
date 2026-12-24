@@ -1354,8 +1354,8 @@ let currentSrsEntry=null,currentSrsKey=null,currentSrsRevealed=false;
 function srsPool(){return lessons.flatMap(l=>l.entries.map((e,i)=>{
  const lines=e.lines||[],v=e.vocab||{},head=lines[0]||'',sep=head.indexOf('—');let parsed={};
  if(sep>0){
-  const left=head.slice(0,sep).replace(/^\\s*[0-9০-৯]+\\s*[.)।]\\s*/,'').trim(),readingMatch=left.match(/[（(]([^）)]+)[）)]/);
-  const japanese=left.replace(/\\s*[（(].*?[）)]\\s*/g,'').trim(),meaningText=head.slice(sep+1).trim(),parts=meaningText.split(/\\s+—\\s+/);
+  const left=head.slice(0,sep).replace(/^\s*[0-9০-৯]+\s*[.)।]\s*/,'').trim(),readingMatch=left.match(/[（(]([^）)]+)[）)]/);
+  const japanese=left.replace(/\s*[（(].*?[）)]\s*/g,'').trim(),meaningText=head.slice(sep+1).trim(),parts=meaningText.split(/\s+—\s+/);
   parsed={japanese,reading:readingMatch?(readingMatch[1].split('/')[0]||'').trim():'',romaji:readingMatch?readingMatch[1].split('/').slice(1).join('/').trim():'',english:parts.length>1?parts[0].trim():'',bangla:parts.length>1?parts.slice(1).join(' — ').trim():meaningText};
  }
  return {key:l.number+'-'+i,level:l.level,lesson:l.number,japanese:v.japanese||parsed.japanese||'',reading:v.reading||parsed.reading||'',romaji:v.romaji||parsed.romaji||'',english:v.english||parsed.english||'',bangla:v.bangla||parsed.bangla||'',lines};

@@ -60,7 +60,7 @@ jobs:
           duplicates = sorted({item for item in audit.ids if audit.ids.count(item) > 1})
           if duplicates:
               raise SystemExit("Duplicate HTML IDs: " + ", ".join(duplicates))
-          required = ["progressView", "lessonsView", "savedWordsView", "settingsView", "kanjiView", "radicalView", "reviewView", "listeningView", "listeningN4View", "mockCenterView", "quizView", "notesView", "referenceView"]
+          required = ["progressView", "lessonsView", "savedWordsView", "settingsView", "kanjiView", "radicalView", "reviewView", "listeningView", "listeningN4View", "mockCenterView", "quizView", "notesView", "referenceView", "japanHistoryView", "japanNewsView"]
           missing = [item for item in required if item not in audit.ids]
           if missing:
               raise SystemExit("Missing required learning views: " + ", ".join(missing))

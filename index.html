@@ -320,8 +320,8 @@ function buildKanjiQuizBank(){
  const bank=[],ks=kanjiData.filter(k=>k.char&&k.meaningBn&&k.meaningEn);
  const bn=ks.map(k=>({kind:'bn',kanji:k,char:k.char,level:k.jlpt,q:`「${k.char}」Kanji-এর বাংলা অর্থ কী?`,answer:k.meaningBn,choices:ks.map(x=>x.meaningBn)}));
  const en=ks.map(k=>({kind:'en',kanji:k,char:k.char,level:k.jlpt,q:`What is the English meaning of 「${k.char}」?`,answer:k.meaningEn,choices:ks.map(x=>x.meaningEn)}));
- const on=ks.filter(k=>k.onyomi&&k.onyomi.length).map(k=>({kind:'on',kanji:k,char:k.char,level:k.jlpt,q:`「${k.char}」এর Onyomi কোনটি?`,answer:k.onyomi.join('・'),choices:ks.flatMap(x=>x.onyomi||[])}));
- const kun=ks.filter(k=>k.kunyomi&&k.kunyomi.length).map(k=>({kind:'kun',kanji:k,char:k.char,level:k.jlpt,q:`「${k.char}」এর Kunyomi কোনটি?`,answer:k.kunyomi.join('・'),choices:ks.flatMap(x=>x.kunyomi||[])}));
+ const on=ks.filter(k=>k.onyomi&&k.onyomi.length).map(k=>({kind:'on',kanji:k,char:k.char,level:k.jlpt,q:`「${k.char}」এর Onyomi কোনটি?`,answer:k.onyomi[0],choices:ks.flatMap(x=>x.onyomi||[])}));
+ const kun=ks.filter(k=>k.kunyomi&&k.kunyomi.length).map(k=>({kind:'kun',kanji:k,char:k.char,level:k.jlpt,q:`「${k.char}」এর Kunyomi কোনটি?`,answer:k.kunyomi[0],choices:ks.flatMap(x=>x.kunyomi||[])}));
  // Round-robin across question types so the bank covers many different Kanji.
  const pools=[bn,en,on,kun],max=Math.max(...pools.map(p=>p.length));
  for(let i=0;i<max;i++)for(const p of pools)if(p[i])bank.push(p[i]);

@@ -1185,7 +1185,23 @@ function openSavedNoteAI(provider,id){
  else if(status)status.textContent='AI tab খুলেছে; clipboard permission নেই।';
 }
 function openNoteAI(provider){const title=document.getElementById('noteTitle').value.trim()||'Japanese Study Note',body=document.getElementById('noteBody').value.trim();if(!body){alert('আগে নোট লিখো বা Saved Note Edit করো।');return}const prompt='আমি Japanese N5/N4 শিখছি। এই নোট সহজ বাংলায় বুঝিয়ে দাও, ভুল থাকলে চিহ্নিত করো, উদাহরণ ও ছোট কুইজ দাও.\n\n'+title+'\n\n'+body,url=provider==='gemini'?'https://gemini.google.com/app':'https://chatgpt.com/';const w=window.open(url,'_blank','noopener');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(prompt).then(()=>document.getElementById('noteAIStatus').textContent='নোট কপি হয়েছে—AI tab-এ Ctrl+V চাপো।').catch(()=>document.getElementById('noteAIStatus').textContent='AI tab খুলেছে; নোটটি নিজে copy/paste করো।');else document.getElementById('noteAIStatus').textContent='AI tab খুলেছে; নোটটি নিজে copy/paste করো।'}
-function adminInfo(){alert('GitHub Pages static hosting হওয়ায় এখানে secure admin login বা database-এ live editing করা যায় না। Admin panel নিরাপদে চালাতে Supabase/Firebase Authentication + Database যুক্ত করতে হবে। Password কখনো HTML/JS ফাইলে রাখা উচিত নয়।')}
+function adminInfo(){
+ const existing=document.getElementById('ownerPortalOverlay');if(existing){existing.remove();return}
+ const overlay=document.createElement('div');overlay.id='ownerPortalOverlay';overlay.className='owner-portal-backdrop';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','MD Tusher Admin Portal');
+ overlay.innerHTML=`<section class="owner-portal-card">
+  <button class="owner-portal-close" type="button" aria-label="Close" onclick="document.getElementById('ownerPortalOverlay')?.remove()">×</button>
+  <img class="owner-portal-avatar" src="assets/md-tusher-owner.webp" alt="MD Tusher — website owner">
+  <div class="owner-portal-kicker">Japanese Learning Studio</div>
+  <h2 class="owner-portal-name">MD TUSHER</h2>
+  <p class="owner-portal-role">Website Owner · Administrator</p>
+  <span class="owner-portal-tag">✦ OWNER PROFILE</span>
+  <div class="owner-portal-divider"></div>
+  <div class="owner-portal-note"><b>Welcome to the Admin Portal</b><br>এই ওয়েবসাইটের মালিক MD TUSHER। নিরাপদ Admin Login, lesson/quiz management এবং live content editing চালুর জন্য secure authentication ও database এখনো সংযুক্ত করতে হবে।</div>
+ </section>`;
+ overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});
+ document.addEventListener('keydown',function closeOwnerPortal(e){if(e.key==='Escape'){overlay.remove();document.removeEventListener('keydown',closeOwnerPortal)}});
+ document.body.appendChild(overlay);
+}
 quizBank=buildKanjiQuizBank();const qc=document.getElementById('quizBankCount');if(qc)qc.textContent=quizBank.length;quizStats();init();
 
 const N4_LISTENING_IDS=["ylaULLo6r0w","2Qk4Hq1WqUA","7vv2YNmlROc","v38qUhLDFTM","rXA0osbfcn4","mrzhud1WQzY","7cDxxYs6wKg","bOV-cBBFy3o","zvoZffTF_cE","R1Oy-PqXhz4","KGvhfsQxNCE","j3rAe7JAlJQ","-O88m_t7E4c","A1TqRr1jTdI","JiUw0SOs4us","uefRv7FXn5c","uulD42uByjU","XwsqZyNPRus","s9_kbKYDn04","-BP5YbniQ8A","s_QqbxHX63Q","2_eOCIYWSV8","WMj6bEQJrIg","WjTK_u1JI8c","GS5s4yBla1c","B5qrSSKdmAo","yKeKhdxLK6s","8EYSgsqyJeM","Tvou2LFnN-A","BrGU31hDP2Q","DV12EXFKjsU","G2tCdtoM-Y0","EiMglAV4CYE","ltn6Pu1eC98","EfTLUsseZ2Q","WYnXc-U2imQ","BjfiHoZ1nq4","M3rQGyRRZV0","QKvkZvla7Rc","vGGlQobdeJM","VZRsp5rgxCw","unbdcIpvOHA","SoPovnOwX88","a8Jc2MUliJA","LxaQvjMNJx4","WDkdUanruKQ","WkngJ0Msh1g","o3FoHrwiwKs","T__yN55YlOs","PE7WuYxP_LA","TxhaPSkQ-5M","rBvvp-jQLCs","nd7-hC9qTuI","n0TzSrxjfz4","AqKtZYmsyCk","MxWQeAZeI6I","cy9P8f4lrEw","JYaF5-6XRKc","NtGlda3878U","sraT7alhUd0","FNC2vNJ682g","6rxLiaoM5Uc","sWiAvKXIBsE","xfs1Cm0exD0","jWkqMxsm1Yk","v6m9-2tVIEM","LsmnSy_1tGc","h4aezSrj05Q","mmxCPix4_-E","UwivT0GaW08","DMuvFyn4MwI","qNLkKC-mxzU","7KQIoT6PdOE","hQ2eZhV8zNU","28qRgd5_fuM","46tW01J6_qQ","SFyBI5Ntrd0","WAJX9j0Aw3g","r-hyjM7vw38","G_SJGANUp3Y","6gS_YHynK64","MMJwLJz1VzU","bNuaVt7eUcg","biXGecjWCMU","lMRfXhVUAWI","7GNL-jgHxc4","2Cuk4ODFUCA","K9KSVOBko7Q","lbao65xwBEQ","kAemjw-5D2w","xE5TT9oKsA0","yOJ4xCCsq6A"];
@@ -1222,3 +1238,18 @@ function initN4Listening(){let data=readN4ListeningAttempts();document.getElemen
 function initListening(){let data=readListeningAttempts();document.getElementById("listeningDoneCount").textContent=Object.keys(data).filter(k=>data[k].length).length;renderListeningList()}
 initN4Listening();
 </script></body></html>
+<style>
+/* MD TUSHER OWNER ADMIN PORTAL */
+.owner-portal-backdrop{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:20px;background:rgba(4,18,15,.72);backdrop-filter:blur(12px)}
+.owner-portal-card{position:relative;width:min(100%,440px);overflow:hidden;border:1px solid rgba(197,166,106,.42);border-radius:26px;background:linear-gradient(145deg,#102b27,#183d35 58%,#234b40);color:#f7f5ed;box-shadow:0 28px 90px rgba(0,0,0,.38);text-align:center;padding:30px 26px 26px}
+.owner-portal-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#b99559,#f0d8a0,#b99559)}
+.owner-portal-close{position:absolute;right:14px;top:13px;border:1px solid rgba(255,255,255,.2);border-radius:50%;width:36px;height:36px;background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer}
+.owner-portal-avatar{width:118px;height:118px;object-fit:cover;object-position:center 28%;border-radius:50%;border:3px solid #d2b477;box-shadow:0 0 0 7px rgba(210,180,119,.12);margin:8px auto 17px;display:block}
+.owner-portal-kicker{font-size:11px;letter-spacing:2.6px;text-transform:uppercase;color:#e1c58e;font-weight:800}
+.owner-portal-name{font-size:27px;line-height:1.2;margin:8px 0 5px;color:#fff}
+.owner-portal-role{font-size:13px;color:#d5e4dc;margin:0 0 20px}
+.owner-portal-divider{height:1px;background:rgba(255,255,255,.16);margin:18px 0}
+.owner-portal-note{font-size:13px;line-height:1.7;color:#e3eae5;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:13px 15px;border-radius:14px;text-align:left}
+.owner-portal-tag{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(218,190,135,.45);border-radius:999px;padding:7px 12px;color:#f2d9a5;font-size:12px;font-weight:700}
+@media(prefers-reduced-motion:no-preference){.owner-portal-card{animation:ownerPortalIn .22s ease-out}@keyframes ownerPortalIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}}
+</style>

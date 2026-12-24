@@ -985,7 +985,7 @@ function clearLessonNote(index){
  const notes=getLessonNotes(),key=lesson.level+'|'+lesson.title;
  try{
   delete notes[key];localStorage.setItem('jls_lesson_notes_v1',JSON.stringify(notes));
-  syncLessonNoteToStudyNotes(lesson,key,'');renderStudyNotes();
+  syncLessonNoteToStudyNotes(lesson,key,'');if(window.JLSDriveSync)window.JLSDriveSync.queueSync();renderStudyNotes();
   const input=document.getElementById('lessonNoteInput'),status=document.getElementById('lessonNoteStatus');
   if(input)input.value='';if(status)status.textContent='এই Lesson-এর Note দুই জায়গা থেকেই মুছে ফেলা হয়েছে।';
  }catch(e){alert('Note মুছতে সমস্যা হয়েছে।')}

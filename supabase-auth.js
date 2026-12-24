@@ -3,6 +3,9 @@
 (function(){
   'use strict';
   const SUPABASE_URL = 'https://fqberthfsphbcbalmrit.supabase.co';
+  // Always return authentication flows to the published GitHub Pages site,
+  // never to localhost or an editor preview origin.
+  const APP_URL = 'https://boliyapuronline.github.io/-/';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZxYmVydGhmc3BoYmNiYWxtcml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzU0ODgsImV4cCI6MjExMzcxMTQ4OH0.2Wo8dwu4B9-FCUZOSVeh2mdLbURCpbJP7k_CPD-hPLQ';
   const TABLE = 'user_private_data';
   const SYNC_KEYS = [
@@ -131,7 +134,7 @@
     const email=$('academyAuthEmail').value.trim(),password=$('academyAuthPassword').value,mode=$('academyAuthForm').dataset.mode||'login';
     setBusy(true);setStatus(mode==='signup'?'অ্যাকাউন্ট তৈরি হচ্ছে…':'লগইন হচ্ছে…',false);
     try{
-      const result=mode==='signup'?await client.auth.signUp({email,password}):await client.auth.signInWithPassword({email,password});
+      const result=mode==='signup'?await client.auth.signUp({email,password,options:{emailRedirectTo:APP_URL}}):await client.auth.signInWithPassword({email,password});
       if(result.error)throw result.error;
       if(mode==='signup'&&!result.data.session)setStatus('অ্যাকাউন্ট তৈরি হয়েছে। Email inbox থেকে confirmation link খুলে তারপর Login করো।',false);
       else setStatus('সফল হয়েছে। তোমার ব্যক্তিগত ডেটা Sync হচ্ছে…',false);
@@ -141,7 +144,7 @@
   async function sendPasswordReset(){
     if(!client)return;const email=$('academyAuthEmail').value.trim();
     if(!email){setStatus('আগে Email address লিখো।',true);return;}
-    try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;setStatus('Password reset link তোমার Email-এ পাঠানো হয়েছে।',false);}
+    try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:APP_URL});if(error)throw error;setStatus('Password reset link তোমার Email-এ পাঠানো হয়েছে।',false);}
     catch(e){setStatus(e.message||'Reset email পাঠানো যায়নি।',true);}
   }
   async function googleLogin(){

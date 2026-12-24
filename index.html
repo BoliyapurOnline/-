@@ -344,7 +344,7 @@ function startQuiz(){
  if(topic==='kanji'||topic==='mixed')pool=quizBank.filter(q=>level==='all'||q.level===level);
  if(topic==='vocab'||topic==='mixed'){
   const entries=allEntries().filter(e=>e.lines[0]&&e.lines[0].includes('—')&&(level==='all'||e.level===level));
-  const vocab=entries.map(e=>{const word=e.lines[0].replace(/^\d+[.\)]\s*/,'').split('—')[0].trim(),meaning=meaning(e.lines);return {kind:'vocab',char:word,q:`「${word}」এর অর্থ কী?`,answer:meaning,choices:entries.map(x=>meaning(x.lines))}});pool=topic==='mixed'?[...pool,...vocab]:vocab;
+  const vocab=entries.map(e=>{const word=e.lines[0].replace(/^\d+[.\)]\s*/,'').split('—')[0].trim(),answerText=meaning(e.lines);return {kind:'vocab',char:word,q:`「${word}」এর অর্থ কী?`,answer:answerText,choices:entries.map(x=>meaning(x.lines))}});pool=topic==='mixed'?[...pool,...vocab]:vocab;
  }
  pool=shuffleQuiz(pool).filter(q=>quizOptions(q).length===4);
  quizRun=pool.slice(0,Math.min(n,pool.length));quizIndex=0;quizScore=0;quizAnswers=[];quizLocked=false;

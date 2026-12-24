@@ -217,7 +217,7 @@ function verbRows(group){
 }
 function allJapanese(n){
  if(n===1)return parseNumbers().map(x=>x.jp);
- if(n===2)return [...TIME.days.flatMap(x=>x.slice(1)),...TIME.periods.flatMap(x=>x.slice(1)),...TIME.hours.map(x=>x[1]),...TIME.minutes.map(x=>x[1]),...TIME.weekdays.map(x=>x[1]),...TIME.months.map(x=>x[1]),...TIME.dates.map(x=>x[1])];
+ if(n===2)return [...TIME.days.flatMap(x=>x.slice(1)),...TIME.periods.flatMap(x=>x.slice(1)),...TIME.hours.map(x=>x[1]),...TIME.minutes.map(x=>x[1]),...TIME.weekdays.map(x=>x[2]),...TIME.months.map(x=>x[1]),...TIME.dates.map(x=>x[1])];
  if(n===3)return PERIOD.flatMap(x=>x.slice(1));
  if(n===4)return COUNTERS.flatMap(x=>x.items);
  if(n===5)return ['I','II','III'].flatMap(g=>verbRows(g).flatMap(v=>[v.masu,v.te,v.dict,v.nai,v.ta]));

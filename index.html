@@ -836,7 +836,7 @@ body.dark-mode .ref-intro,body.dark-mode .ref-voice-bar{background:#253a2a;borde
 </style>
 <link rel="stylesheet" href="./academy-design-system.css"></head><body>
 <header class="hero"><div class="head"><div><div class="logo">🇯🇵 Tusher Nihongo Academy</div><div class="small">বাংলায় জাপানি শেখার স্টাডি প্ল্যাটফর্ম · N5 + N4</div></div><div class="head-actions">
-<form class="global-search" role="search" onsubmit="globalSearch();return false"><input id="globalSearchInput" type="search" placeholder="Japanese / বাংলা / English খুঁজুন…" aria-label="সাইটজুড়ে খুঁজুন"><button type="submit" class="global-search-submit" aria-label="Search">⌕</button></form>
+<form class="global-search" role="search" onsubmit="globalSearch();return false"><input id="globalSearchInput" type="search" placeholder="Lessons / Kanji / বাংলা / English খুঁজুন…" aria-label="সাইটজুড়ে খুঁজুন"><button type="submit" class="global-search-submit" aria-label="Search">⌕</button></form>
 <button type="button" class="btn ghost theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="ডার্ক মোড চালু বা বন্ধ">🌙 Dark mode</button>
 <button type="button" class="btn ghost header-settings" onclick="switchView('settings',document.getElementById('navSettings'))">⚙ Settings</button>
 <button type="button" class="btn ghost" onclick="adminInfo()">Owner Info</button></div></div>
@@ -892,6 +892,7 @@ body.dark-mode .ref-intro,body.dark-mode .ref-voice-bar{background:#253a2a;borde
   <section class="dashboard-card"><div class="dashboard-card-heading"><div><h3>Last 7 Days</h3><p>দৈনিক study activity</p></div><span class="dashboard-card-icon">📅</span></div><div id="dashboardWeeklyActivity" class="dashboard-weekly-activity"></div></section>
   <section class="dashboard-card"><div class="dashboard-card-heading"><div><h3>Recent Activity</h3><p>সাম্প্রতিক পড়াশোনার হিসাব</p></div><span class="dashboard-card-icon">✦</span></div><div id="dashboardRecentActivity" class="dashboard-recent-activity"></div></section>
  </div>
+ <section class="dashboard-card dashboard-quick-card"><div class="dashboard-card-heading"><div><h3>Exam Performance</h3><p>তোমার সংরক্ষিত Quiz ও Listening attempt</p></div><span class="dashboard-card-icon">🏆</span></div><div id="dashboardExamPerformance" class="dashboard-exam-performance"></div></section>
  <section class="dashboard-card dashboard-quick-card"><div class="dashboard-card-heading"><div><h3>Quick Access</h3><p>প্রয়োজনীয় learning tools দ্রুত খোলো।</p></div></div><div class="dashboard-quick-actions">
   <button type="button" onclick="switchView('kanji',document.getElementById('navKanji'))">漢字 Kanji Library</button>
   <button type="button" onclick="switchView('listening',document.getElementById('navListening'))">🎧 N5 Listening</button>
@@ -1214,9 +1215,17 @@ function renderSavedVocabulary(){
 }
 function globalSearch(){
  const field=document.getElementById('globalSearchInput'),q=(field?.value||'').trim();if(!q)return;
- const input=document.getElementById('search'),level=document.getElementById('levelFilter');if(input)input.value=q;if(level)level.value='all';
- switchView('lessons',document.getElementById('navLessons'));renderLessons();
- const results=document.getElementById('lessonBody');if(results)results.scrollIntoView({behavior:'smooth',block:'start'});
+ const lessonMatches=lessons.reduce((n,l)=>n+(l.entries||[]).filter(e=>(e.lines||[]).join(' ').toLocaleLowerCase().includes(q.toLocaleLowerCase())).length,0);
+ if(lessonMatches){
+  const input=document.getElementById('search'),level=document.getElementById('levelFilter');if(input)input.value=q;if(level)level.value='all';
+  switchView('lessons',document.getElementById('navLessons'));renderLessons();
+  const results=document.getElementById('lessonBody');if(results)results.scrollIntoView({behavior:'smooth',block:'start'});return;
+ }
+ const grid=document.getElementById('kanjiGrid');if(grid)grid.innerHTML='<div class="empty">⏳ Kanji ও reading reference-এ খুঁজছি…</div>';
+ switchView('kanji',document.getElementById('navKanji'));
+ const kanjiSearch=document.getElementById('kanjiSearch'),level=document.getElementById('kanjiLevel');
+ if(kanjiSearch)kanjiSearch.value=q;if(level)level.value='all';
+ if(kanjiLoadState==='ready')renderKanji();else ensureKanjiData(renderKanji);
 }
 function continueLearning(){switchView('lessons',document.getElementById('navLessons'));renderLessons();const target=document.getElementById('lessonBody');if(target)target.scrollIntoView({behavior:'smooth',block:'start'})}
 function cardHtml(entry,l){
@@ -1466,6 +1475,13 @@ function renderProgressDashboard(){
  if(weekly)weekly.innerHTML=week.map(x=>'<div class="activity-day"><span>'+esc(x.label)+'</span><div class="activity-track"><i style="width:'+Math.round((activity[x.key]||0)/max*100)+'%"></i></div><b>'+esc(activity[x.key]||0)+'</b></div>').join('');
  const recent=document.getElementById('dashboardRecentActivity'),recentDays=week.slice().reverse().filter(x=>(activity[x.key]||0)>0).slice(0,5);
  if(recent)recent.innerHTML=recentDays.length?recentDays.map(x=>'<div class="recent-activity-row"><span>'+esc(x.date)+'</span><b>'+esc(activity[x.key])+' শব্দ</b></div>').join(''):'<p class="notice">এখনো কোনো study activity পাওয়া যায়নি। শব্দ পড়া বা Review শুরু করলে এখানে দেখা যাবে।</p>';
+ const exam=document.getElementById('dashboardExamPerformance');
+ if(exam){
+  let quiz={attempts:0,best:0};try{quiz=JSON.parse(localStorage.getItem('jls_kanji_quiz_stats')||'{}')}catch(e){}
+  const countAttempts=data=>Object.values(data||{}).reduce((n,items)=>n+(Array.isArray(items)?items.length:0),0);
+  const n5=countAttempts(readListeningAttempts()),n4=countAttempts(readN4ListeningAttempts());
+  exam.innerHTML=[['Quiz attempts',quiz.attempts||0],['Best Quiz Score',(quiz.best||0)+'%'],['N5 Listening attempts',n5],['N4 Listening attempts',n4]].map(x=>'<div class="exam-performance-item"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('');
+ }
  const status=document.getElementById('dailyGoalStatus');if(status)status.textContent=done>=goalValue?'🎉 আজকের লক্ষ্য পূরণ হয়েছে!':'আর '+Math.max(0,goalValue-done)+'টি শব্দ অনুশীলন করলে আজকের লক্ষ্য পূরণ হবে।';
  const summary=document.getElementById('todayStudySummary');if(summary)summary.textContent='আজ '+done+'টি শব্দ অনুশীলন করেছ · ধারাবাহিকতা '+streak+' দিন · '+Math.round(done/Math.max(1,goalValue)*100)+'% daily goal';
 }
@@ -1713,33 +1729,5 @@ body.dark-mode .vocab-level{background:#263d2e;border-color:#45614a;color:#c8dfc
 .n5fs-hero{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:25px;border-radius:22px;background:linear-gradient(125deg,#173f31,#2c674b 62%,#b08b50);color:#fff;margin:18px 0}.n5fs-hero span,.n5fs-start span,.n5fs-result small{font-size:10px;letter-spacing:1.6px;font-weight:800;opacity:.78}.n5fs-hero h2{font-size:clamp(23px,3vw,32px);margin:6px 0}.n5fs-hero p{margin:0;opacity:.84}.n5fs-hero>b{font-size:34px;border:1px solid #ffffff66;border-radius:18px;padding:13px 18px}.n5fs-sets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0}.n5fs-sets button{border:1px solid var(--line);border-radius:15px;background:var(--card);padding:14px 12px;text-align:left;cursor:pointer;display:grid;gap:6px;color:var(--text);min-width:0}.n5fs-sets button.active{border-color:#397653;background:linear-gradient(145deg,#edf6ee,#fff);box-shadow:0 7px 22px #285d4618}.n5fs-sets small{font-size:10px;letter-spacing:1px;color:#987944;font-weight:800}.n5fs-sets strong{font-size:14px}.n5fs-sets span{font-size:11px;color:var(--muted)}.n5fs-start{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;border:1px solid var(--line);border-radius:17px;background:var(--card);margin:14px 0}.n5fs-start h3{margin:4px 0}.n5fs-start p{margin:0;color:var(--muted);font-size:13px}.n5fs-start button,.n5fs-submit,.n5fs-result button{border:0;border-radius:12px;background:#245b40;color:white;font-weight:800;padding:13px 18px;cursor:pointer}.n5fs-testbar{display:flex;justify-content:space-between;padding:15px 18px;border-radius:14px;background:#203f32;color:white;font-weight:800;margin:18px 0}.n5fs-listen-guide{border:1px solid #d9e6d8;background:#f4f8f2;border-radius:17px;padding:16px;margin:15px 0;color:#314b38}.n5fs-listen-guide p{margin:5px 0 10px;font-size:13px}.n5fs-video-links{display:flex;gap:9px;flex-wrap:wrap;margin:9px 0}.n5fs-video-links a{color:#245b40;background:#fff;border:1px solid #d6e2d5;border-radius:10px;padding:9px 12px;text-decoration:none;font-size:12px;font-weight:800}.n5fs-listen-guide>small{display:block;color:#68796b;line-height:1.6}.n5fs-section{margin:24px 0}.n5fs-section-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:linear-gradient(100deg,#eaf3e9,#fff);border:1px solid #dce8dc;margin-bottom:12px;color:#234b36}.n5fs-section-head>span{font-size:22px;font-weight:900;color:#a1844d}.n5fs-section-head h3{margin:0;font-size:18px}.n5fs-section-head small{color:#6d7e70}.n5fs-section-head>b{margin-left:auto;font-size:12px;color:#7b6846}.n5fs-q{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin:10px 0}.n5fs-qmeta{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:11px;color:var(--muted)}.n5fs-qmeta b{letter-spacing:1px;color:#987944}.n5fs-q>p{font-size:16px;line-height:1.8;font-weight:650;margin:13px 0}.n5fs-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.n5fs-options label{display:flex;align-items:center;gap:9px;padding:11px;border:1px solid var(--line);border-radius:11px;cursor:pointer;font-size:14px}.n5fs-options label:has(input:checked){border-color:#43825a;background:#eff7ef}.n5fs-options input{accent-color:#2d704b}.n5fs-options label>span{color:#9a7a42;font-weight:800}.n5fs-audio{border:1px solid #d6e4d6;border-radius:9px;background:#f1f7ef;color:#245b40;padding:8px 12px;font-weight:800;cursor:pointer}.n5fs-q.correct{border-color:#68a77c}.n5fs-q.wrong{border-color:#d58a83}.n5fs-explain{margin-top:12px;padding:11px 13px;border-radius:10px;background:#f4f7f1;color:#35513b}.n5fs-explain p{margin:5px 0 0;font-size:13px;line-height:1.7}.n5fs-submit{width:100%;padding:16px;font-size:15px;margin:16px 0}.n5fs-result{display:flex;gap:20px;align-items:center;padding:22px;border-radius:18px;background:linear-gradient(120deg,#193f31,#316a4c);color:#fff;margin:20px 0}.n5fs-result>div{min-width:105px;display:grid;text-align:center;gap:3px}.n5fs-result strong{font-size:42px}.n5fs-result strong i{font-size:16px;font-style:normal;opacity:.7}.n5fs-result span{font-size:12px}.n5fs-result h3{margin:0 0 8px}.n5fs-result p{margin:5px 0;font-size:13px;opacity:.88}.n5fs-result button{background:#f4e8cb;color:#284b37;margin-top:8px}.n5fs-review-title{margin-top:25px}@media(max-width:700px){.n5fs-sets{grid-template-columns:repeat(2,minmax(0,1fr))}.n5fs-options{grid-template-columns:1fr}.n5fs-start{align-items:flex-start;flex-direction:column}.n5fs-hero{padding:18px}.n5fs-result{align-items:flex-start;flex-direction:column}.n5fs-section-head>b{display:none}}body.dark-mode .n5fs-sets button.active,body.dark-mode .n5fs-section-head,body.dark-mode .n5fs-listen-guide,body.dark-mode .n5fs-explain{background:#20362a;color:#dce9dd;border-color:#3d5b46}body.dark-mode .n5fs-video-links a,body.dark-mode .n5fs-audio{background:#263e2f;color:#cce2ce;border-color:#49664e}
 </style>
 
-<style id="tusher-premium-gold-performance">
-/* Restrained champagne-gold glow: premium depth without heavy animation */
-:root{--tusher-gold:#c6a66a;--tusher-gold-soft:rgba(198,166,106,.15);--tusher-gold-line:rgba(178,143,78,.28)}
-body:not(.dark-mode){background:radial-gradient(ellipse at 88% 8%,rgba(198,166,106,.075),transparent 34%),var(--bg)}
-.hero{position:relative;isolation:isolate;box-shadow:inset 0 -1px 0 rgba(232,208,157,.22)}
-.hero:after{content:"";position:absolute;z-index:-1;pointer-events:none;right:7%;top:0;width:min(360px,40vw);height:180px;background:radial-gradient(ellipse,rgba(214,183,121,.15),transparent 70%)}
-.sidebar{box-shadow:0 16px 38px rgba(11,23,51,.22),0 0 24px rgba(198,166,106,.045)}
-.panel,.word-card,.kanji-card,.radical-card,.saved-note,.mock-module-card,.listening-item,.ref-sector{transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
-body:not(.dark-mode) .panel,body:not(.dark-mode) .word-card,body:not(.dark-mode) .kanji-detail,body:not(.dark-mode) .lesson-note-box{box-shadow:0 7px 24px rgba(25,54,39,.045),0 0 20px rgba(198,166,106,.035)}
-body:not(.dark-mode) .panel:hover,body:not(.dark-mode) .word-card:hover,body:not(.dark-mode) .kanji-card:hover,body:not(.dark-mode) .radical-card:hover{border-color:rgba(177,143,80,.42);box-shadow:0 10px 28px rgba(25,54,39,.075),0 0 18px rgba(198,166,106,.11)}
-body:not(.dark-mode) .sidebar .nav.active{box-shadow:0 5px 15px rgba(8,15,32,.13),0 0 16px rgba(220,190,130,.14)}
-.btn:focus-visible,.nav:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid rgba(198,166,106,.68);outline-offset:2px}
-body.dark-mode .hero:after{background:radial-gradient(ellipse,rgba(214,183,121,.12),transparent 70%)}
-body.dark-mode .panel,body.dark-mode .word-card,body.dark-mode .kanji-card,body.dark-mode .radical-card{box-shadow:0 8px 24px rgba(0,0,0,.16),0 0 18px rgba(198,166,106,.035)}
-body.dark-mode .panel:hover,body.dark-mode .word-card:hover,body.dark-mode .kanji-card:hover,body.dark-mode .radical-card:hover{border-color:rgba(220,190,130,.42);box-shadow:0 10px 28px rgba(0,0,0,.22),0 0 18px rgba(198,166,106,.10)}
-/* The mobile Listening player is moved to body so fixed positioning is not trapped by app layout. */
-@media(max-width:850px){
- body>.listening-video-pane[data-listening-dock]{position:fixed!important;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));top:auto!important;width:auto;max-width:620px;margin:0 auto;z-index:99999;box-sizing:border-box;padding:8px;background:var(--card,#f7f9ff);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px rgba(18,38,63,.28);isolation:isolate}
- body>.listening-video-pane[data-listening-dock] h3{font-size:14px;line-height:1.3;margin:1px 0 3px}
- body>.listening-video-pane[data-listening-dock] .listening-frame{width:100%;height:clamp(112px,34vw,155px);max-height:none;aspect-ratio:auto}
- body>.listening-video-pane[data-listening-dock] .listening-frame iframe{width:100%;height:100%}
- body>.listening-video-pane[data-listening-dock]>p{margin:3px 0 0}
- body>.listening-video-pane[data-listening-dock] .btn{margin:2px 0;padding:6px 9px;font-size:12px}
- #listeningPlayer .listening-answer-pane,#listeningN4Player .listening-answer-pane{padding-bottom:250px!important}
-}
-@media(max-width:380px){body>.listening-video-pane[data-listening-dock]{left:7px;right:7px;bottom:calc(7px + env(safe-area-inset-bottom));padding:6px}body>.listening-video-pane[data-listening-dock] .listening-frame{height:112px}#listeningPlayer .listening-answer-pane,#listeningN4Player .listening-answer-pane{padding-bottom:225px!important}}
-body.dark-mode>.listening-video-pane[data-listening-dock]{background:#172a22;border-color:#385345;box-shadow:0 8px 28px rgba(0,0,0,.5)}
-@media(prefers-reduced-motion:reduce){.panel,.word-card,.kanji-card,.radical-card,.saved-note,.mock-module-card,.listening-item,.ref-sector{transition:none!important}}
-</style>
+
 </body></html>

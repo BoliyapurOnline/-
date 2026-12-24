@@ -52,10 +52,18 @@ jobs:
               def __init__(self):
                   super().__init__()
                   self.ids = []
+                  self.local_assets = []
               def handle_starttag(self, tag, attrs):
                   self.ids.extend(value for key, value in attrs if key == "id")
+                  if tag == "script":
+                      self.local_assets.extend(value for key, value in attrs if key == "src")
+                  if tag == "link":
+                      self.local_assets.extend(value for key, value in attrs if key == "href")
           audit = SiteAudit()
           audit.feed(html)
+          for asset in audit.local_assets:
+              if not asset.startswith(("http://", "https://", "//", "#")) and not Path(asset).is_file():
+                  raise SystemExit("Missing local script or linked asset: " + asset)
           duplicates = sorted({item for item in audit.ids if audit.ids.count(item) > 1})
           if duplicates:
               raise SystemExit("Duplicate HTML IDs: " + ", ".join(duplicates))
@@ -68,13 +76,14 @@ jobs:
               raise SystemExit("Reference Library renderer is missing.")
           if "function getStudyBackupKeys(){return Object.keys(localStorage).filter(k=>k.startsWith('jls_'))}" not in html:
               raise SystemExit("Study backup must include all namespaced learning data.")
-          # Catch CSS variables that are referenced but not declared in either stylesheet or HTML.
-          combined = html + "\\n" + css
-          declared = set(re.findall(r"--([a-zA-Z0-9_-]+)\\s*:", combined))
-          used = set(re.findall(r"var\\(\\s*--([a-zA-Z0-9_-]+)", combined))
+          # Catch CSS variables referenced but not declared in either stylesheet or HTML.
+          combined = html + chr(10) + css
+          declared = set(re.findall(r"--([a-zA-Z0-9_-]+)[ ]*:", combined))
+          used = set(re.findall(r"var[( ]*--([a-zA-Z0-9_-]+)", combined))
           undefined = sorted(used - declared)
           if undefined:
               raise SystemExit("Undefined CSS variables: " + ", ".join(undefined))
+
           scripts = [part for part in re.findall(r"<script[^>]*>(.*?)</script>", html, flags=re.S) if part.strip()]
           if not scripts:
               raise SystemExit("No inline application script was found.")

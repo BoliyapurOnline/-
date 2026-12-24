@@ -840,7 +840,27 @@ body.dark-mode .ref-intro,body.dark-mode .ref-voice-bar{background:#253a2a;borde
 <button type="button" class="btn ghost theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="ডার্ক মোড চালু বা বন্ধ">🌙 Dark mode</button>
 <button type="button" class="btn ghost header-settings" onclick="switchView('settings',document.getElementById('navSettings'))">⚙ Settings</button>
 <button type="button" class="btn ghost" onclick="adminInfo()">Owner Info</button></div></div>
-<h1>জাপানি শিখুন নিজের গতিতে</h1><p>Vocabulary, বাংলা ব্যাখ্যা, উদাহরণ, আলাদা Kanji কার্ড এবং জাপানি উচ্চারণ শোনার সুবিধা—সব এক জায়গায়।</p><div class="reader-tools" role="group" aria-label="পড়ার সুবিধা"><span>📱 পড়ার সুবিধা</span><button type="button" onclick="changeReaderSize(-1)" aria-label="লেখা ছোট করুন">A−</button><button type="button" onclick="changeReaderSize(1)" aria-label="লেখা বড় করুন">A+</button><button type="button" onclick="resetReaderSize()">↺ Reset</button><span id="readerSizeLabel" aria-live="polite">100%</span></div></header>
+<h1>জাপানি শিখুন নিজের গতিতে</h1><p>Vocabulary, বাংলা ব্যাখ্যা, উদাহরণ, আলাদা Kanji কার্ড এবং জাপানি উচ্চারণ শোনার সুবিধা—সব এক জায়গায়।</p><section class="world-time-weather" id="worldTimeWeather" aria-label="বিশ্ব সময় ও আবহাওয়া">
+  <div class="wtw-topline"><span class="wtw-eyebrow">WORLD TIME · LIVE WEATHER</span><span class="wtw-live"><i></i> LIVE</span></div>
+  <div class="wtw-main">
+    <div class="wtw-clock">
+      <div class="wtw-place"><span class="wtw-pin">⌖</span><strong id="wtwCityName">ঢাকা, বাংলাদেশ</strong><span id="wtwZone">Asia/Dhaka</span></div>
+      <div class="wtw-time" id="wtwTime" aria-live="off">--:--:--</div>
+      <div class="wtw-date" id="wtwDate">তারিখ লোড হচ্ছে…</div>
+    </div>
+    <div class="wtw-weather" aria-live="polite">
+      <div class="wtw-weather-icon" id="wtwWeatherIcon">🌤️</div>
+      <div><div class="wtw-temp" id="wtwTemp">--°C</div><div class="wtw-condition" id="wtwCondition">আবহাওয়া লোড হচ্ছে…</div></div>
+      <div class="wtw-weather-meta"><span>💧 <b id="wtwHumidity">--</b>% আর্দ্রতা</span><span>💨 <b id="wtwWind">--</b> km/h বাতাস</span></div>
+    </div>
+  </div>
+  <form class="wtw-search" id="wtwSearchForm">
+    <label for="wtwCityInput">🌍 অন্য দেশের সময় ও আবহাওয়া দেখুন</label>
+    <div class="wtw-search-row"><input id="wtwCityInput" type="search" placeholder="শহর ও দেশ লিখুন (যেমন: Tokyo, Japan)" autocomplete="off"><button type="submit" id="wtwSearchBtn">দেখুন ↗</button></div>
+    <div class="wtw-hints"><button type="button" data-city="Dhaka, Bangladesh">Dhaka</button><button type="button" data-city="Tokyo, Japan">Tokyo</button><button type="button" data-city="London, United Kingdom">London</button><button type="button" data-city="New York, United States">New York</button><button type="button" data-city="Dubai, United Arab Emirates">Dubai</button></div>
+    <p class="wtw-status" id="wtwStatus" role="status">শহর লিখে দেখুন—সময় ও আবহাওয়া নিজে থেকেই আপডেট হবে।</p>
+  </form>
+</section><div class="reader-tools" role="group" aria-label="পড়ার সুবিধা"><span>📱 পড়ার সুবিধা</span><button type="button" onclick="changeReaderSize(-1)" aria-label="লেখা ছোট করুন">A−</button><button type="button" onclick="changeReaderSize(1)" aria-label="লেখা বড় করুন">A+</button><button type="button" onclick="resetReaderSize()">↺ Reset</button><span id="readerSizeLabel" aria-live="polite">100%</span></div></header>
 <div class="wrap"><aside class="sidebar"><h3 class="learning-menu-title"><span class="learning-menu-icon">📚</span><span class="learning-menu-copy"><strong>শেখার মেনু</strong><small>JAPANESE LEARNING HUB</small></span></h3>
 <div class="nav-section-label">OVERVIEW</div>
 <button class="nav active" id="navDashboard" data-view="progress" onclick="switchView('progress',this)">◈ Learning Dashboard</button>
@@ -1730,4 +1750,52 @@ body.dark-mode .vocab-level{background:#263d2e;border-color:#45614a;color:#c8dfc
 </style>
 
 
-</body></html>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const storeKey='tusher_world_clock_place_v1';
+  let place={name:'ঢাকা, বাংলাদেশ',timezone:'Asia/Dhaka',latitude:23.8103,longitude:90.4125};
+  let weatherTimer=null, clockTimer=null, requestId=0;
+  const weatherCodes={0:['☀️','পরিষ্কার আকাশ'],1:['🌤️','প্রায় পরিষ্কার'],2:['⛅','আংশিক মেঘলা'],3:['☁️','মেঘলা'],45:['🌫️','কুয়াশা'],48:['🌫️','ঘন কুয়াশা'],51:['🌦️','হালকা গুঁড়ি গুঁড়ি বৃষ্টি'],53:['🌦️','গুঁড়ি গুঁড়ি বৃষ্টি'],55:['🌧️','ঘন গুঁড়ি বৃষ্টি'],56:['🌧️','বরফমিশ্রিত গুঁড়ি বৃষ্টি'],57:['🌧️','ঘন বরফমিশ্রিত গুঁড়ি বৃষ্টি'],61:['🌦️','হালকা বৃষ্টি'],63:['🌧️','বৃষ্টি'],65:['🌧️','ভারী বৃষ্টি'],66:['🌧️','হালকা হিমশীতল বৃষ্টি'],67:['🌧️','ভারী হিমশীতল বৃষ্টি'],71:['🌨️','হালকা তুষারপাত'],73:['🌨️','তুষারপাত'],75:['❄️','ভারী তুষারপাত'],77:['🌨️','তুষারকণা'],80:['🌦️','বৃষ্টির ঝাপটা'],81:['🌧️','বৃষ্টির ঝাপটা'],82:['⛈️','প্রবল বৃষ্টির ঝাপটা'],85:['🌨️','তুষার ঝাপটা'],86:['❄️','ভারী তুষার ঝাপটা'],95:['⛈️','বজ্রসহ বৃষ্টি'],96:['⛈️','শিলাসহ বজ্রঝড়'],99:['⛈️','প্রবল শিলাসহ বজ্রঝড়']};
+  function tick(){
+    try{
+      const now=new Date();
+      $('wtwTime').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:place.timezone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
+      $('wtwDate').textContent=new Intl.DateTimeFormat('bn-BD',{timeZone:place.timezone,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
+    }catch(e){$('wtwTime').textContent='--:--:--';}
+  }
+  function setStatus(msg,isError){$('wtwStatus').textContent=msg;$('wtwStatus').classList.toggle('is-error',!!isError);}
+  async function loadWeather(){
+    const id=++requestId;
+    try{
+      const url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(place.latitude)+'&longitude='+encodeURIComponent(place.longitude)+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&timezone=auto';
+      const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error('weather');
+      const data=await res.json();if(id!==requestId)return;
+      const c=data.current||{},code=Number(c.weather_code),desc=weatherCodes[code]||['🌡️','আবহাওয়ার তথ্য পাওয়া গেছে'];
+      $('wtwWeatherIcon').textContent=desc[0];$('wtwTemp').textContent=Math.round(c.temperature_2m)+'°C';
+      $('wtwCondition').textContent=desc[1]+(c.apparent_temperature!=null?' · অনুভূত '+Math.round(c.apparent_temperature)+'°':'');
+      $('wtwHumidity').textContent=c.relative_humidity_2m??'--';$('wtwWind').textContent=c.wind_speed_10m??'--';
+      setStatus('সর্বশেষ আবহাওয়ার তথ্য · '+new Intl.DateTimeFormat('bn-BD',{timeZone:place.timezone,hour:'2-digit',minute:'2-digit'}).format(new Date()),false);
+    }catch(e){if(id===requestId)setStatus('আবহাওয়ার তথ্য এখন পাওয়া যাচ্ছে না। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।',true);}
+  }
+  async function chooseCity(query){
+    const btn=$('wtwSearchBtn');btn.disabled=true;btn.textContent='খুঁজছি…';setStatus('শহর খোঁজা হচ্ছে…',false);
+    try{
+      const url='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(query)+'&count=1&language=bn&format=json';
+      const res=await fetch(url);if(!res.ok)throw new Error('geocode');const data=await res.json();
+      const hit=data.results&&data.results[0];if(!hit)throw new Error('not-found');
+      if(!hit.timezone)throw new Error('timezone');
+      place={name:[hit.name,hit.admin1,hit.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(', '),timezone:hit.timezone,latitude:hit.latitude,longitude:hit.longitude};
+      $('wtwCityName').textContent=place.name;$('wtwZone').textContent=place.timezone;
+      try{localStorage.setItem(storeKey,JSON.stringify(place));}catch(e){}
+      tick();await loadWeather();setStatus('এখন দেখছেন: '+place.name+' · '+place.timezone,false);
+    }catch(e){setStatus(e.message==='not-found'?'শহরটি পাওয়া যায়নি। ইংরেজিতে শহর ও দেশের নাম লিখে চেষ্টা করুন।':'শহর লোড করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।',true);}
+    finally{btn.disabled=false;btn.textContent='দেখুন ↗';}
+  }
+  $('wtwSearchForm').addEventListener('submit',e=>{e.preventDefault();const q=$('wtwCityInput').value.trim();if(q)chooseCity(q);});
+  document.querySelectorAll('.wtw-hints [data-city]').forEach(b=>b.addEventListener('click',()=>{$('wtwCityInput').value=b.dataset.city;chooseCity(b.dataset.city);}));
+  try{const saved=JSON.parse(localStorage.getItem(storeKey)||'null');if(saved&&saved.name&&saved.timezone&&Number.isFinite(saved.latitude)&&Number.isFinite(saved.longitude))place=saved;}catch(e){}
+  $('wtwCityName').textContent=place.name;$('wtwZone').textContent=place.timezone;
+  tick();clockTimer=setInterval(tick,1000);loadWeather();weatherTimer=setInterval(loadWeather,15*60*1000);
+})();
+</script></body></html>

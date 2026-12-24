@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="bn"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover">
-<meta name="description" content="বাংলায় Japanese N5 ও N4 Vocabulary, Kanji, pronunciation audio ও practice শেখার ওয়েবসাইট।">
+<meta name="robots" content="index,follow,max-image-preview:large"><meta name="googlebot" content="index,follow"><meta name="description" content="বাংলায় Japanese N5 ও N4 Vocabulary, Kanji, pronunciation audio ও practice শেখার ওয়েবসাইট।">
 <meta name="theme-color" content="#14234b">
 <title>Japanese Learning Studio | N5 + N4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -949,7 +949,16 @@ let l=lessons[activeIndex];if(!l)return;if(lev!=='all'&&l.level!==lev){activeInd
 document.getElementById('lessonBody').innerHTML=`<div class="lesson-heading-notes"><div class="lesson-title"><div><span class="tag">${l.level}</span><h2>${esc(l.title)}</h2></div><span class="notice">${l.entries.length} vocabulary items</span></div>${renderLessonNoteBox(l,activeIndex)}</div>`+(l.intro||[]).map(x=>`<p class="line">${esc(x)}</p>`).join('')+n5VideoPanel(l)+l.entries.map(e=>cardHtml(e,l)).join('')+`<nav class="lesson-pager" aria-label="Lesson navigation"><button type="button" class="btn secondary lesson-prev" onclick="goToLesson(activeIndex-1)" ${activeIndex===0?'disabled':''}>← আগের Lesson</button><span class="lesson-pager-count">${activeIndex+1} / ${lessons.length}</span><button type="button" class="btn lesson-next" onclick="goToLesson(activeIndex+1)" ${activeIndex===lessons.length-1?'disabled':''}>পরের Lesson →</button></nav>`;
 updateLessonNavActive()}
 function getLessonNotes(){try{return JSON.parse(localStorage.getItem('jls_lesson_notes_v1')||'{}')}catch(e){return {}}}
-function renderLessonNoteBox(lesson,index){const notes=getLessonNotes(),key=lesson.level+'|'+lesson.title,note=notes[key]||'';return '<aside class="lesson-note-box"><h3>📝 এই Lesson-এর আমার Note</h3><p>এই Lesson-এর গুরুত্বপূর্ণ নিয়ম, শব্দ বা নিজের মনে রাখার বিষয় এখানে লিখে রাখো।</p><textarea id="lessonNoteInput" placeholder="এই Lesson-এর Note লিখো...">'+esc(note)+'</textarea><div class="lesson-note-actions"><button type="button" class="btn mini" onclick="saveLessonNote('+index+')">💾 Note Save</button><button type="button" class="btn mini secondary" onclick="clearLessonNote('+index+')">মুছো</button></div><small class="lesson-note-status" id="lessonNoteStatus" aria-live="polite">'+(note?'আগের Note সংরক্ষিত আছে।':'এখনো Note লেখা হয়নি।')+'</small></aside>'}
+function renderLessonNoteBox(lesson,index){const notes=getLessonNotes(),key=lesson.level+'|'+lesson.title,note=notes[key]||'';return '<aside class="lesson-note-box"><h3>📝 এই Lesson-এর আমার Note</h3><p>এই Lesson-এর গুরুত্বপূর্ণ নিয়ম, শব্দ বা নিজের মনে রাখার বিষয় এখানে লিখে রাখো।</p><textarea id="lessonNoteInput" placeholder="এই Lesson-এর Note লিখো...">'+esc(note)+'</textarea><div class="lesson-note-actions"><button type="button" class="btn mini" onclick="saveLessonNote('+index+')">💾 Note Save</button><button type="button" class="btn mini secondary" onclick="downloadLessonText('+index+')">⬇️ Lesson ফাইল Save</button><button type="button" class="btn mini secondary" onclick="clearLessonNote('+index+')">মুছো</button></div><small class="lesson-note-status" id="lessonNoteStatus" aria-live="polite">'+(note?'আগের Note সংরক্ষিত আছে।':'এখনো Note লেখা হয়নি।')+'</small></aside>'}
+function downloadLessonText(index){
+ const lesson=lessons[index];if(!lesson)return;
+ const rows=[lesson.level+' — '+lesson.title,'',...(lesson.intro||[]),''];
+ (lesson.entries||[]).forEach((entry,i)=>{rows.push('VOCAB '+(i+1));rows.push(...(entry.lines||[]));rows.push('');});
+ const blob=new Blob(['\\uFEFF'+rows.join('\\n')],{type:'text/plain;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=(lesson.level+'-Lesson-'+lesson.number+'.txt').replace(/[^a-zA-Z0-9._-]/g,'-');
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
 function syncLessonNoteToStudyNotes(lesson,key,body){
  const id='lesson-note:'+key,all=getStudyNotes(),at=all.findIndex(n=>String(n.id)===id);
  if(!body){if(at>=0)all.splice(at,1)}else{

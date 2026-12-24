@@ -42,6 +42,14 @@
       }
     });
   };
+  function friendlyAuthError(err){
+    const raw=String(err&&err.message||'Authentication failed.');
+    const msg=raw.toLowerCase();
+    if(msg.includes('email rate limit exceeded')||msg.includes('rate limit')) return 'Supabase সাময়িকভাবে ইমেইল পাঠানো সীমিত করেছে। বারবার Signup/Reset চাপবে না। কিছুক্ষণ অপেক্ষা করো; স্থায়ী সমাধানের জন্য Supabase Dashboard-এ Custom SMTP সেটআপ প্রয়োজন। আগে থেকে অ্যাকাউন্ট থাকলে Signup নয়, Login ব্যবহার করো।';
+    if(msg.includes('invalid login credentials')) return 'Email বা Password সঠিক নয়। আগে অ্যাকাউন্ট তৈরি করা থাকলে সঠিক তথ্য দিয়ে Login করো; প্রয়োজন হলে Password reset ব্যবহার করো।';
+    if(msg.includes('email not confirmed')) return 'তোমার Email এখনো Confirm করা হয়নি। Inbox/Spam থেকে confirmation link খুলে তারপর Login করো।';
+    return raw;
+  }
   function setStatus(message,error){
     const el=$('academyAuthStatus');
     if(el){el.textContent=message;el.classList.toggle('is-error',!!error);}
@@ -138,14 +146,14 @@
       if(result.error)throw result.error;
       if(mode==='signup'&&!result.data.session)setStatus('অ্যাকাউন্ট তৈরি হয়েছে। Email inbox থেকে confirmation link খুলে তারপর Login করো।',false);
       else setStatus('সফল হয়েছে। তোমার ব্যক্তিগত ডেটা Sync হচ্ছে…',false);
-    }catch(err){setStatus(err.message||'Authentication failed.',true);}
+    }catch(err){setStatus(friendlyAuthError(err),true);}
     finally{setBusy(false);}
   }
   async function sendPasswordReset(){
     if(!client)return;const email=$('academyAuthEmail').value.trim();
     if(!email){setStatus('আগে Email address লিখো।',true);return;}
     try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:APP_URL});if(error)throw error;setStatus('Password reset link তোমার Email-এ পাঠানো হয়েছে।',false);}
-    catch(e){setStatus(e.message||'Reset email পাঠানো যায়নি।',true);}
+    catch(e){setStatus(friendlyAuthError(e),true);}
   }
   async function googleLogin(){
     if(!client)return;

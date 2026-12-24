@@ -149,7 +149,7 @@
   }
   async function googleLogin(){
     if(!client)return;
-    try{const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}
+    try{const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:APP_URL}});if(error)throw error;}
     catch(e){setStatus(e.message||'Google Login চালু করা যায়নি।',true);}
   }
   async function syncUserData(showMessage){

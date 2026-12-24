@@ -221,7 +221,7 @@ function allJapanese(n){
  if(n===3)return PERIOD.flatMap(x=>x.slice(1));
  if(n===4)return COUNTERS.flatMap(x=>x.items);
  if(n===5)return ['I','II','III'].flatMap(g=>verbRows(g).flatMap(v=>[v.masu,v.te,v.dict,v.nai,v.ta]));
- if(n===6)return KANA.flatMap(p=>p.rows.flatMap(r=>r.slice(1).map(x=>x.split(' ')[0]).filter(Boolean))).concat(VOICED.flat());
+ if(n===6)return KANA.flatMap(p=>p.rows.flatMap(r=>r.slice(1).map(x=>x.split(' ')[0]).filter(Boolean))).concat(VOICED.flat(),YOON_HIRA.flat(),YOON_KATA.flat());
  if(n===7)return PHRASES.map(x=>x[0]);
  return [];
 }
@@ -297,7 +297,7 @@ function allJapanese(n){
  if(n===3)return PERIOD.flatMap(x=>x.slice(1));
  if(n===4)return COUNTERS.flatMap(x=>x.items);
  if(n===5)return ['I','II','III'].flatMap(g=>verbRows(g).flatMap(v=>[v.masu,v.te,v.dict,v.nai,v.ta]));
- if(n===6)return KANA.flatMap(p=>p.rows.flatMap(r=>r.slice(1).map(x=>x.split(' ')[0]).filter(Boolean))).concat(VOICED.flat());
+ if(n===6)return KANA.flatMap(p=>p.rows.flatMap(r=>r.slice(1).map(x=>x.split(' ')[0]).filter(Boolean))).concat(VOICED.flat(),YOON_HIRA.flat(),YOON_KATA.flat());
  if(n===7)return PHRASES.map(x=>x[0]);return [];
 }
 function addStyles(){

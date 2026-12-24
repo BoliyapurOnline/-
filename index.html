@@ -1225,7 +1225,7 @@ function globalSearch(){
  switchView('kanji',document.getElementById('navKanji'));
  const kanjiSearch=document.getElementById('kanjiSearch'),level=document.getElementById('kanjiLevel');
  if(kanjiSearch)kanjiSearch.value=q;if(level)level.value='all';
- if(kanjiLoadState==='ready')renderKanji();else ensureKanjiData(renderKanji);
+ if(kanjiLoadState==='ready')renderKanji();
 }
 function continueLearning(){switchView('lessons',document.getElementById('navLessons'));renderLessons();const target=document.getElementById('lessonBody');if(target)target.scrollIntoView({behavior:'smooth',block:'start'})}
 function cardHtml(entry,l){
@@ -1480,7 +1480,7 @@ function renderProgressDashboard(){
   let quiz={attempts:0,best:0};try{quiz=JSON.parse(localStorage.getItem('jls_kanji_quiz_stats')||'{}')}catch(e){}
   const countAttempts=data=>Object.values(data||{}).reduce((n,items)=>n+(Array.isArray(items)?items.length:0),0);
   const n5=countAttempts(readListeningAttempts()),n4=countAttempts(readN4ListeningAttempts());
-  exam.innerHTML=[['Quiz attempts',quiz.attempts||0],['Best Quiz Score',(quiz.best||0)+'%'],['N5 Listening attempts',n5],['N4 Listening attempts',n4]].map(x=>'<div class="exam-performance-item"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('');
+  exam.innerHTML=[['Kanji Quiz attempts',quiz.attempts||0],['Best Quiz Score',(quiz.best||0)+'%'],['N5 Listening attempts',n5],['N4 Listening attempts',n4]].map(x=>'<div class="exam-performance-item"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('');
  }
  const status=document.getElementById('dailyGoalStatus');if(status)status.textContent=done>=goalValue?'🎉 আজকের লক্ষ্য পূরণ হয়েছে!':'আর '+Math.max(0,goalValue-done)+'টি শব্দ অনুশীলন করলে আজকের লক্ষ্য পূরণ হবে।';
  const summary=document.getElementById('todayStudySummary');if(summary)summary.textContent='আজ '+done+'টি শব্দ অনুশীলন করেছ · ধারাবাহিকতা '+streak+' দিন · '+Math.round(done/Math.max(1,goalValue)*100)+'% daily goal';

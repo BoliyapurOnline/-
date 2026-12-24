@@ -690,20 +690,26 @@ function showQuestion(){
  if(quizTimerId){clearInterval(quizTimerId);quizTimerId=null}
  if(quizIndex>=quizRun.length){finishQuiz(false);return}
  const q=quizRun[quizIndex],opts=quizOptions(q);quizOptionsForCurrent=opts;quizTimeLeft=60;
- area.innerHTML=`<div class="quiz-progress-row"><span>প্রশ্ন ${quizIndex+1} / ${quizRun.length} · স্কোর: ${quizExamMode?'পরীক্ষা শেষে প্রকাশ':quizScore}</span>${quizExamMode?'<strong class="quiz-timer">সময়: <span id="quizTimer"></span></strong>':''}</div><div class="quiz-progress"><i style="width:${quizIndex/quizRun.length*100}%"></i></div><div class="quiz-card"><div class="quiz-meta">${quizExamMode?'JLPT MOCK EXAM · ':''}${q.kind==='vocab'?'VOCABULARY':q.level+' · KANJI'} · ${q.kind.toUpperCase()}</div><div class="quiz-question jp">${esc(q.char||q.kanji)}</div><h3 class="quiz-prompt">${esc(q.q)}</h3><div class="quiz-options">${opts.map((o,i)=>`<button type="button" class="option quiz-option" data-quiz-option="${i}" onclick="answerQuizByIndex(${i},this)"><span>${String.fromCharCode(65+i)}</span>${esc(o)}</button>`).join('')}</div><div id="quizFeedback"></div></div>`;
- if(quizExamMode){
-  renderQuizTimer();
-  quizTimerId=setInterval(()=>{
-   quizTimeLeft=Math.max(0,quizTimeLeft-1);renderQuizTimer();
-   if(quizTimeLeft<=0){
-    clearInterval(quizTimerId);quizTimerId=null;
-    if(!quizLocked){
-     quizLocked=true;quizAnswers.push({q:quizRun[quizIndex],choice:null,correct:quizRun[quizIndex].answer,ok:false,index:quizIndex});
+ area.innerHTML=`<div class="quiz-progress-row"><span>প্রশ্ন ${quizIndex+1} / ${quizRun.length} · স্কোর: ${quizExamMode?'পরীক্ষা শেষে প্রকাশ':quizScore}</span><strong class="quiz-timer">সময়: <span id="quizTimer"></span></strong></div><div class="quiz-progress"><i style="width:${quizIndex/quizRun.length*100}%"></i></div><div class="quiz-card"><div class="quiz-meta">${quizExamMode?'JLPT MOCK EXAM · ':''}${q.kind==='vocab'?'VOCABULARY':q.level+' · KANJI'} · ${q.kind.toUpperCase()}</div><div class="quiz-question jp">${esc(q.char||q.kanji)}</div><h3 class="quiz-prompt">${esc(q.q)}</h3><div class="quiz-options">${opts.map((o,i)=>`<button type="button" class="option quiz-option" data-quiz-option="${i}" onclick="answerQuizByIndex(${i},this)"><span>${String.fromCharCode(65+i)}</span>${esc(o)}</button>`).join('')}</div><div id="quizFeedback"></div></div>`;
+ renderQuizTimer();
+ quizTimerId=setInterval(()=>{
+  quizTimeLeft=Math.max(0,quizTimeLeft-1);renderQuizTimer();
+  if(quizTimeLeft<=0){
+   clearInterval(quizTimerId);quizTimerId=null;
+   if(!quizLocked){
+    quizLocked=true;
+    const timedOutQuestion=quizRun[quizIndex];
+    quizAnswers.push({q:timedOutQuestion,choice:null,correct:timedOutQuestion.answer,ok:false,index:quizIndex});
+    if(quizExamMode){
      quizIndex++;quizLocked=false;showQuestion();
+    }else{
+     document.querySelectorAll('.quiz-option').forEach(b=>b.disabled=true);
+     const feedback=document.getElementById('quizFeedback');
+     if(feedback)feedback.innerHTML='<div class="quiz-feedback bad">⏰ সময় শেষ! সঠিক উত্তর: '+esc(timedOutQuestion.answer)+'</div><button type="button" class="btn quiz-next" onclick="quizIndex++;quizLocked=false;showQuestion()">'+(quizIndex===quizRun.length-1?'ফলাফল দেখো':'পরের প্রশ্ন →')+'</button>';
     }
    }
-  },1000);
- }
+  }
+ },1000);
 }
 function answerQuizByIndex(optionIndex,btn){
  if(quizLocked)return;

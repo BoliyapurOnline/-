@@ -898,7 +898,35 @@ const N4_LESSON_VIDEOS={
 47:['ODQSWFMJ-64','JLPT N4 Grammar Lesson 47 Bangla'],
 48:['HjcH3PI2ON8','JLPT N4 Grammar Lesson 48 Bangla'],
 49:['INySjbI-8Tc','JLPT N4 Grammar Lesson 49 Bangla'],
-50:['gnvNl5m5-3E','JLPT N4 Grammar Lesson 50 Bangla']
+50:['gnvNl5m5-3E','JLPT N4 Grammar Lesson 50 Bangla'],
+51:['PUFSAUBbqZs','JLPT N4 Grammar Lesson 51 Bangla'],
+52:['lXziIGI9L0Y','JLPT N4 Grammar Lesson 52 Bangla'],
+53:['tzgJaixOUZw','JLPT N4 Grammar Lesson 53 Bangla'],
+54:['70UMZdZFlww','JLPT N4 Grammar Lesson 54 Bangla'],
+55:['qbj3OL9wECs','JLPT N4 Grammar Lesson 55 Bangla'],
+56:['KXFcvpyvBZs','JLPT N4 Grammar Lesson 56 Bangla'],
+57:['gqSHK2vluJ0','JLPT N4 Grammar Lesson 57 Bangla'],
+58:['58EBylbaDaA','JLPT N4 Grammar Lesson 58 Bangla'],
+59:['aYbWWPz2zto','JLPT N4 Grammar Lesson 59 Bangla'],
+60:['vQndXliAY14','JLPT N4 Grammar Lesson 60 Bangla'],
+61:['l9cumlRfn5U','JLPT N4 Grammar Lesson 61 Bangla'],
+62:['02p4-Xc-oVg','JLPT N4 Grammar Lesson 62 Bangla'],
+63:['EJi4hyuIGD0','JLPT N4 Grammar Lesson 63 Bangla'],
+64:['fzu8c5lc0zM','JLPT N4 Grammar Lesson 64 Bangla'],
+65:['rwDQ_XmkO6I','JLPT N4 Grammar Lesson 65 Bangla'],
+66:['1pwV_h-yiLE','JLPT N4 Grammar Lesson 66 Bangla'],
+67:['pNDGhLhjPbQ','JLPT N4 Grammar Lesson 67 Bangla'],
+68:['4u0ZAyM6PwE','JLPT N4 Grammar Lesson 68 Bangla'],
+69:['2Can-KPmxwY','JLPT N4 Grammar Lesson 69 Bangla'],
+70:['ylLrBe5_TDo','JLPT N4 Grammar Lesson 70 Bangla'],
+71:['-D_9N2yohPE','JLPT N4 Grammar Lesson 71 Bangla'],
+72:['09caXW7c5cI','JLPT N4 Grammar Lesson 72 Bangla'],
+73:['g34tqaUhdsc','JLPT N4 Grammar Lesson 73 Bangla'],
+74:['Q_DHjKAis20','JLPT N4 Grammar Lesson 74 Bangla'],
+75:['SfhZ47zQyUw','JLPT N4 Grammar Lesson 75 Bangla'],
+76:['iCZPdXhunlo','JLPT N4 Grammar Lesson 76 Bangla'],
+77:['cv9N5jtk630','JLPT N4 Grammar Lesson 77 Bangla'],
+78:['u3Hw2ppHKHM','JLPT N4 Grammar Lesson 78 Bangla']
 };
 function n5VideoPanel(l){
  const isN5=l.level==='N5',isN4=l.level==='N4';
@@ -913,7 +941,7 @@ function n5VideoPanel(l){
  const title=video[1];
  const embed='https://www.youtube-nocookie.com/embed/'+videoId;
  const watch='https://www.youtube.com/watch?v='+videoId;
- return '<section class="n5-video-panel '+level.toLowerCase()+'-video-panel"><div class="n5-video-top"><div><span class="n5-video-kicker">🎥 '+level+' GRAMMAR CLASS</span><h3>Lesson '+lesson+' · '+title+'</h3><p>এই Lesson-এর জন্য নির্দিষ্ট ভিডিও যুক্ত করা হয়েছে। ভিডিও দেখে Grammar ও Question Solution অনুশীলন করো।</p></div><span class="n5-video-number">'+pos+'/25</span></div><div class="n5-video-frame"><iframe src="'+embed+'" title="'+title+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="n5-video-actions"><a class="btn" href="'+watch+'" target="_blank" rel="noopener">▶ '+title+'</a><a class="btn secondary" href="https://www.youtube.com/playlist?list='+playlist+'" target="_blank" rel="noopener">সম্পূর্ণ '+level+' Playlist</a></div><p class="n5-video-tip">এই Lesson-এর জন্য আলাদা YouTube Video ID ব্যবহার করা হয়েছে।</p></section>';
+ return '<section class="n5-video-panel '+level.toLowerCase()+'-video-panel"><div class="n5-video-top"><div><span class="n5-video-kicker">🎥 '+level+' GRAMMAR CLASS</span><h3>Lesson '+lesson+' · '+title+'</h3><p>এই Lesson-এর জন্য নির্দিষ্ট ভিডিও যুক্ত করা হয়েছে। ভিডিও দেখে Grammar ও Question Solution অনুশীলন করো।</p></div><span class="n5-video-number">'+pos+'/53</span></div><div class="n5-video-frame"><iframe src="'+embed+'" title="'+title+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="n5-video-actions"><a class="btn" href="'+watch+'" target="_blank" rel="noopener">▶ '+title+'</a><a class="btn secondary" href="https://www.youtube.com/playlist?list='+playlist+'" target="_blank" rel="noopener">সম্পূর্ণ '+level+' Playlist</a></div><p class="n5-video-tip">এই Lesson-এর জন্য আলাদা YouTube Video ID ব্যবহার করা হয়েছে।</p></section>';
 }
 function renderLessons(){let q=document.getElementById('search').value.trim().toLowerCase(),lev=document.getElementById('levelFilter').value;
 if(q){let matches=[];lessons.forEach(l=>l.entries.forEach(e=>{if((lev==='all'||l.level===lev)&&e.lines.join(' ').toLowerCase().includes(q))matches.push({l,e})}));document.getElementById('lessonBody').innerHTML=matches.length?`<h2>Search results (${matches.length})</h2>`+matches.map(x=>cardHtml(x.e,x.l)).join(''):'<div class="empty">কোনো শব্দ পাওয়া যায়নি।</div>';return}

@@ -347,7 +347,7 @@ function renderAll(){
  const root=document.getElementById('referenceSectors');if(!root)return;
  addStyles();
  const q=($(document.getElementById('sectorSearch')?.value)).trim().toLowerCase();
- const cards=TITLES.map((t,i)=>({n:i+1,title:t,sub:SUBS[i],icon:ICONS[i]})).filter(x=>(x.title+' '+x.sub+' '+x.n).toLowerCase().includes(q)||$(q)==='');
+ const cards=TITLES.map((t,i)=>({n:i+1,title:t,sub:SUBS[i],icon:ICONS[i]})).filter(x=>(x.title+' '+x.sub+' '+x.n+' '+sectorBody(x.n)).toLowerCase().includes(q)||$(q)==='');
  root.innerHTML='<div class="ref-sector-v2">'+cards.map(s=>'<details class="ref-sector" data-sector="'+s.n+'"><summary><span class="ref-sector-icon">'+s.icon+'</span><span class="ref-sector-title"><b>Sector '+String(s.n).padStart(2,'0')+' · '+esc(s.title)+'</b><small>'+esc(s.sub)+' · Complete Reference</small></span><span class="ref-sector-count">'+(s.n===5?'136 VERBS':s.n===7?PHRASES.length+' PHRASES':'SECTOR '+s.n)+'</span><span class="ref-sector-chevron">⌄</span></summary><div class="ref-sector-content">'+voiceBar(s.n)+render(s.n)+'</div></details>').join('')+'</div>';
  const count=document.getElementById('sectorCount');if(count)count.textContent=cards.length+' / 7';
  root.querySelectorAll('[data-speak]').forEach(b=>b.addEventListener('click',()=>speak(b.getAttribute('data-speak'))));

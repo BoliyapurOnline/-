@@ -33,8 +33,29 @@ jobs:
           node --check kanji-data.js
           python - <<'PY'
           from pathlib import Path
+          from html.parser import HTMLParser
           import re
           html = Path("index.html").read_text(encoding="utf-8")
+          css = Path("academy-design-system.css").read_text(encoding="utf-8")
+          if css.count("{") != css.count("}"):
+              raise SystemExit("Premium design stylesheet has unbalanced braces.")
+          if 'href="./academy-design-system.css"' not in html:
+              raise SystemExit("Central design system is not linked from index.html.")
+          class SiteAudit(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = []
+              def handle_starttag(self, tag, attrs):
+                  self.ids.extend(value for key, value in attrs if key == "id")
+          audit = SiteAudit()
+          audit.feed(html)
+          duplicates = sorted({item for item in audit.ids if audit.ids.count(item) > 1})
+          if duplicates:
+              raise SystemExit("Duplicate HTML IDs: " + ", ".join(duplicates))
+          required = ["progressView", "lessonsView", "savedWordsView", "settingsView", "kanjiView", "listeningView", "listeningN4View", "mockCenterView", "quizView", "notesView", "referenceView"]
+          missing = [item for item in required if item not in audit.ids]
+          if missing:
+              raise SystemExit("Missing required learning views: " + ", ".join(missing))
           scripts = [part for part in re.findall(r"<script[^>]*>(.*?)</script>", html, flags=re.S) if part.strip()]
           if not scripts:
               raise SystemExit("No inline application script was found.")

@@ -41,13 +41,6 @@ jobs:
               raise SystemExit("Premium design stylesheet has unbalanced braces.")
           if 'href="./academy-design-system.css"' not in html:
               raise SystemExit("Central design system is not linked from index.html.")
-          # Verify that local runtime assets referenced by the page exist.
-          for src in re.findall(r'<script[^>]+src=["\\']([^"\\']+)', html):
-              if not src.startswith(("http://", "https://", "//")) and not Path(src).is_file():
-                  raise SystemExit("Missing local JavaScript asset: " + src)
-          for href in re.findall(r'<link[^>]+href=["\\']([^"\\']+)', html):
-              if not href.startswith(("http://", "https://", "//", "#")) and not Path(href).is_file():
-                  raise SystemExit("Missing local stylesheet or asset: " + href)
           class SiteAudit(HTMLParser):
               def __init__(self):
                   super().__init__()

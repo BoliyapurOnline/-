@@ -230,7 +230,7 @@ function table(rows,heads){
 }
 function render1(){
  const rows=parseNumbers().map(x=>'<tr><td><b>'+esc(x.number)+'</b></td><td class="ref-jp">'+esc(x.jp)+'</td><td>'+esc(x.romaji)+'</td><td>'+vbtn(x.jp)+'</td></tr>');
- return '<p class="ref-intro">০ থেকে ১০ কোটি পর্যন্ত সংখ্যা, দশমিক ও ভগ্নাংশ। বিকল্প উচ্চারণগুলো একসঙ্গে রাখা হয়েছে।</p>'+table(rows,['Number','Japanese（かな）','Romaji','Voice'])+'<div class="ref-tip">💡 ১০,০০০ থেকে Japanese-এ 万（まん）একক ব্যবহৃত হয়। ১億（いちおく） = ১০ কোটি।</div>';
+ return '<p class="ref-intro">০ থেকে ১০ কোটি পর্যন্ত সংখ্যা, দশমিক ও ভগ্নাংশ। Kanji-র গঠনও পাশাপাশি শিখুন।</p>'+table(rows,['Number','Japanese（かな）','Romaji','Voice'])+'<div class="ref-kanji-note"><b>🔢 Number Kanji — সংখ্যা লেখার Kanji</b><span>零・一・二・三・四・五・六・七・八・九・十・百・千・万・億</span><small>উদাহরণ: 一（いち）= 1 · 十（じゅう）= 10 · 百（ひゃく）= 100 · 千（せん）= 1,000 · 一万（いちまん）= 10,000</small></div><div class="ref-tip">💡 ১০,০০০ থেকে Japanese-এ 万（まん）একক ব্যবহৃত হয়। ১億（いちおく） = ১০ কোটি।</div>';
 }
 function simpleRows(rows,voiceIndex){
  return rows.map(r=>'<tr>'+r.map((v,i)=>'<td class="'+(i===voiceIndex?'ref-jp':'')+'">'+esc(v)+'</td>').join('')+(voiceIndex>=0?'<td>'+vbtn(r[voiceIndex])+'</td>':'')+'</tr>');
@@ -244,14 +244,14 @@ function render2(){
  h+='<section class="ref-subsection"><h4>🗓️ Months — ～月（がつ）</h4>'+table(simpleRows(TIME.months,1),['Month','Japanese','Voice'])+'</section>';
  h+='<section class="ref-subsection"><h4>📅 Dates — ～日（にち）</h4>'+table(simpleRows(TIME.dates,1),['Date','Japanese','Voice'])+'</section>';
  h+='<div class="ref-tip">💡 বিশেষভাবে মনে রাখবে: 4時＝よじ, 7時＝しちじ, 9時＝くじ; 4月＝しがつ, 7月＝しちがつ, 9月＝くがつ।</div>';
- return h;
+ return h+'<div class="ref-kanji-note"><b>🈶 Time & Calendar Kanji</b><span>日・月・年・週・時・分・朝・晩</span><small>今日（きょう）আজ · 明日（あした）আগামীকাল · 昨日（きのう）গতকাল · 毎日（まいにち）প্রতিদিন · 今週（こんしゅう）এই সপ্তাহ · 来月（らいげつ）আগামী মাস · 今年（ことし）এই বছর</small></div>';
 }
 function render3(){
  const rows=PERIOD.map(r=>'<tr>'+r.map((v,i)=>'<td class="'+(i===0?'ref-number':'ref-jp')+'">'+esc(v)+'</td>').join('')+'<td>'+vbtn(r.slice(1).join('、'))+'</td></tr>');
- return '<p class="ref-intro">কোনো কাজ কতক্ষণ ধরে চলছে বা কত দিন, সপ্তাহ, মাস কিংবা বছর—তা প্রকাশ করার জন্য সময়কালের counter ব্যবহার হয়।</p>'+table(rows,['Count','Hour（時間）','Minute（分）','Day（日）','Week（週間）','Month（か月）','Year（年）','Voice'])+'<div class="ref-tip">💡 １日（いちにち） হলো এক দিনের সময়কাল; তারিখের ১ তারিখ হলো ついたち। ৬か月＝ろっかげつ; 半年＝はんとし।</div>';
+ return '<p class="ref-intro">কোনো কাজ কতক্ষণ ধরে চলছে বা কত দিন, সপ্তাহ, মাস কিংবা বছর—তা প্রকাশ করার জন্য সময়কালের counter ব্যবহার হয়।</p>'+table(rows,['Count','Hour（時間）','Minute（分）','Day（日）','Week（週間）','Month（か月）','Year（年）','Voice'])+'<div class="ref-kanji-note"><b>⏳ Duration Kanji — সময়ের একক</b><span>時間（じかん） · 分（ふん） · 日（にち） · 週間（しゅうかん） · か月（かげつ） · 年（ねん）</span><small>一時間 = এক ঘণ্টা · 三日 = তিন দিন · 二週間 = দুই সপ্তাহ · 一年間 = এক বছর</small></div><div class="ref-tip">💡 １日（いちにち） হলো এক দিনের সময়কাল; তারিখের ১ তারিখ হলো ついたち। ৬か月＝ろっかげつ; 半年＝はんとし।</div>';
 }
 function render4(){
- return '<p class="ref-intro">কোন জিনিস গুনছি তার আকার, ধরন বা শ্রেণি অনুযায়ী Japanese counter বদলে যায়। প্রতিটি কার্ডে ১–১০ এবং “কতটি?” প্রশ্নরূপ দেওয়া আছে।</p><div class="ref-counter-grid">'+COUNTERS.map(c=>'<article class="ref-counter-card"><div class="ref-counter-head"><span>'+c.icon+'</span><div><b>'+esc(c.name)+'</b><small>'+esc(c.counter)+'</small></div></div><div class="ref-counter-values">'+c.items.map((x,i)=>'<div><small>'+(i===10?'?':i+1)+'</small><b>'+esc(x)+'</b>'+vbtn(x,'🔊')+'</div>').join('')+'</div>'+(c.note?'<p class="ref-counter-note">'+esc(c.note)+'</p>':'')+'</article>').join('')+'</div><div class="ref-tip">💡 １人＝ひとり, ２人＝ふたり—প্রথম দুইজনের উচ্চারণ বিশেষভাবে মনে রাখতে হবে।</div>';
+ return '<p class="ref-intro">কোন জিনিস গুনছি তার আকার, ধরন বা শ্রেণি অনুযায়ী Japanese counter বদলে যায়। প্রতিটি কার্ডে ১–১০ এবং “কতটি?” প্রশ্নরূপ দেওয়া আছে।</p><div class="ref-kanji-note"><b>🧮 Counter Kanji — গণনার Kanji</b><span>人・番・枚・台・歳・冊・着・回・個・足・軒・階・本・杯・匹</span><small>三人（さんにん）= ৩ জন · 一冊（いっさつ）= একটি বই · 一本（いっぽん）= একটি লম্বা বস্তু · 二階（にかい）= দ্বিতীয় তলা · 三匹（さんびき）= তিনটি ছোট প্রাণী</small></div><div class="ref-counter-grid">'+COUNTERS.map(c=>'<article class="ref-counter-card"><div class="ref-counter-head"><span>'+c.icon+'</span><div><b>'+esc(c.name)+'</b><small>'+esc(c.counter)+'</small></div></div><div class="ref-counter-values">'+c.items.map((x,i)=>'<div><small>'+(i===10?'?':i+1)+'</small><b>'+esc(x)+'</b>'+vbtn(x,'🔊')+'</div>').join('')+'</div>'+(c.note?'<p class="ref-counter-note">'+esc(c.note)+'</p>':'')+'</article>').join('')+'</div><div class="ref-tip">💡 １人＝ひとり, ２人＝ふたり—প্রথম দুইজনের উচ্চারণ বিশেষভাবে মনে রাখতে হবে।</div>';
 }
 function render5(){
  const groups=[
@@ -259,7 +259,7 @@ function render5(){
   {id:'II',name:'Group II — Ichidan（一段動詞）',desc:'Dictionary form-এর る বাদ দিয়ে ます, て, ない, た যুক্ত হয়।',rows:verbRows('II'),cls:'g2'},
   {id:'III',name:'Group III — Irregular（不規則動詞）',desc:'する এবং 来る（くる） ও এগুলোর compound verb এই গ্রুপে।',rows:verbRows('III'),cls:'g3'}
  ];
- let h='<p class="ref-intro">প্রতিটি verb-এর ৫টি গুরুত্বপূর্ণ রূপ, বাংলা অর্থ, Minna no Nihongo lesson number এবং আলাদা voice দেওয়া হয়েছে।</p><div class="ref-group-tabs"><a href="#ref-group-I">Group I · '+groups[0].rows.length+'</a><a href="#ref-group-II">Group II · '+groups[1].rows.length+'</a><a href="#ref-group-III">Group III · '+groups[2].rows.length+'</a></div>';
+ let h='<p class="ref-intro">প্রতিটি verb-এর ৫টি গুরুত্বপূর্ণ রূপ, বাংলা অর্থ, Minna no Nihongo lesson number এবং আলাদা voice দেওয়া হয়েছে।</p><div class="ref-kanji-note"><b>🔄 Common Verb Kanji — গুরুত্বপূর্ণ ক্রিয়া</b><span>食べる・飲む・見る・聞く・書く・読む・行く・来る・買う・帰る・話す・働く・休む・分かる・起きる・寝る</span><small>Hiragana থেকে Kanji: たべます → 食べます · のみます → 飲みます · いきます → 行きます · みます → 見ます।</small></div><div class="ref-group-tabs"><a href="#ref-group-I">Group I · '+groups[0].rows.length+'</a><a href="#ref-group-II">Group II · '+groups[1].rows.length+'</a><a href="#ref-group-III">Group III · '+groups[2].rows.length+'</a></div>';
  h+='<div class="ref-tip"><b>গ্রুপ চেনার নিয়ম:</b> Group I = Godan; Group II = Ichidan; Group III = する / 来る irregular. ある-এর Nai form হলো ない (あらない নয়)। いります (need) Group I, কিন্তু います (exist) Group II। きます (wear / 着ます) Group II, আর きます (come / 来ます) Group III। おきます-ও অর্থভেদে Group I (置く = রাখা) বা Group II (起きる = ঘুম থেকে ওঠা) হতে পারে।</div>';
  for(const g of groups){
   h+='<section class="ref-verb-group '+g.cls+'" id="ref-group-'+g.id+'"><div class="ref-verb-group-head"><div><h4>'+g.name+'</h4><p>'+g.desc+'</p></div><span>'+g.rows.length+' VERBS</span></div>';
@@ -269,7 +269,7 @@ function render5(){
  return h;
 }
 function render6(){
- let h='<p class="ref-intro">Japanese লেখার দুটি প্রধান phonetic script—Hiragana ও Katakana। নিচে মূল ৪৬টি kana-র chart, সঙ্গে voiced ও semi-voiced sounds দেওয়া হয়েছে।</p><div class="ref-kana-panels">';
+ let h='<p class="ref-intro">Japanese লেখার দুটি প্রধান phonetic script—Hiragana ও Katakana। নিচে মূল ৪৬টি kana-র chart, সঙ্গে voiced ও semi-voiced sounds দেওয়া হয়েছে।</p><div class="ref-kanji-note"><b>🈶 Kanji + Kana — বাস্তবে Japanese এভাবে লেখা হয়</b><span>日本語・学生・学校・食べます・図書館・コーヒー</span><small>Kanji অর্থবাহী শব্দের মূল অংশে, Hiragana grammar ending-এ, Katakana foreign words-এ ব্যবহৃত হয়। 食べます（たべます） + コーヒー（coffee）。</small></div><div class="ref-kana-panels">';
  for(const p of KANA){
   h+='<section class="ref-kana-panel"><h4>'+p.title+'</h4>';
   for(const r of p.rows){
@@ -282,7 +282,7 @@ function render6(){
 }
 function render7(){
  const cats=['Greetings','Thanks & Hospitality','Daily Conversation','Requests & Permission','Encouragement & Care','Leaving & Farewell'];
- let h='<p class="ref-intro">দৈনন্দিন জীবনে কথা বলা, পরিচয়, অনুরোধ, ধন্যবাদ ও বিদায়ের জন্য প্রয়োজনীয় বাক্য। প্রতিটি বাক্যে Japanese, Romaji, English ও বাংলা অর্থ আছে।</p>';
+ let h='<p class="ref-intro">দৈনন্দিন জীবনে কথা বলা, পরিচয়, অনুরোধ, ধন্যবাদ ও বিদায়ের জন্য প্রয়োজনীয় বাক্য। প্রতিটি বাক্যে Japanese, Romaji, English ও বাংলা অর্থ আছে।</p><div class="ref-kanji-note"><b>👋 Useful Expression Kanji</b><span>今日・元気・有難う・名前・先生・学生・日本・日本語</span><small>お元気ですか（おげんきですか）= আপনি কেমন আছেন? · 今日は（こんにちは）= হ্যালো · 有難うございます（ありがとうございます）= ধন্যবাদ। কিছু অভিবাদন সাধারণত kana-তেও লেখা হয়।</small></div>';
  for(const c of cats){
   const rows=PHRASES.filter(p=>p[4]===c);
   h+='<section class="ref-phrase-section"><h4>'+({Greetings:'🌅 Greetings — শুভেচ্ছা', 'Thanks & Hospitality':'🙏 Thanks & Hospitality — ধন্যবাদ ও আপ্যায়ন','Daily Conversation':'🗣️ Daily Conversation — কথোপকথন','Requests & Permission':'🙋 Requests & Permission — অনুরোধ ও অনুমতি','Encouragement & Care':'💪 Encouragement & Care — উৎসাহ ও যত্ন','Leaving & Farewell':'👋 Leaving & Farewell — বিদায় ও ক্ষমা'}[c])+'</h4><div class="ref-phrase-grid">'+rows.map(p=>'<article class="ref-phrase-card"><div class="ref-phrase-jp">'+esc(p[0])+'</div><div class="ref-phrase-romaji">'+esc(p[1])+'</div><div class="ref-phrase-meaning"><b>'+esc(p[2])+'</b><span>'+esc(p[3])+'</span></div>'+vbtn(p[0])+'</article>').join('')+'</div></section>';
@@ -394,6 +394,8 @@ body.dark-mode .ref-sector-v2 .ref-weekday-memory{background:#3b3424;border-colo
 body.dark-mode .ref-sector-v2 .ref-weekday-question{background:#20382a;border-color:#42644a;color:#d5ead7}
 @media(max-width:760px){.ref-sector-v2 .ref-sector-content{padding:13px}.ref-sector-v2>.ref-sector>summary{padding:13px;gap:9px;min-height:76px}.ref-sector-v2 .ref-sector-icon{width:42px;height:42px;flex-basis:42px;font-size:21px}.ref-sector-v2 .ref-sector-title b{font-size:14px}.ref-sector-v2 .ref-sector-count{display:none}.ref-sector-v2 .ref-weekday-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-sector-v2 .ref-weekday-heading{padding:14px}.ref-sector-v2 .ref-weekday-heading h4{font-size:17px!important}}
 @media(prefers-reduced-motion:reduce){.ref-sector-v2>.ref-sector{transition:none}}
+
+ .ref-sector-v2 .ref-kanji-note{display:grid;gap:8px;padding:15px 17px;margin:13px 0;border:1px solid #d8e6d8;border-radius:15px;background:linear-gradient(120deg,#f0f7ef,#fffaf0);color:#31543c;line-height:1.7}.ref-sector-v2 .ref-kanji-note>b{font-size:14px}.ref-sector-v2 .ref-kanji-note>span{font:700 20px 'Noto Sans JP',sans-serif;letter-spacing:1px;color:#275b3c}.ref-sector-v2 .ref-kanji-note>small{font-size:12px;color:#73816f}body.dark-mode .ref-sector-v2 .ref-kanji-note{background:#203629;border-color:#45664b;color:#d9ead9}body.dark-mode .ref-sector-v2 .ref-kanji-note>span{color:#d5ebd4}
  `;
  document.head.appendChild(st);
 }

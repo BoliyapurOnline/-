@@ -205,7 +205,7 @@ function audioText(i){return L[set][i-20][0]}
 function play(i){const text=audioText(i);if(!('speechSynthesis'in window)){alert('এই ব্রাউজারে Japanese audio পাওয়া যাচ্ছে না।');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=.82;const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.toLowerCase().startsWith('ja'));if(v)u.voice=v;speechSynthesis.speak(u)}
 function submit(){
  if(done)return;done=true;if(timer)clearInterval(timer);
- const data=[...V[set].map(q=>['Vocabulary · 語彙',...q]),...G[set].map(q=>['Grammar · 文法',...q]),...L[set].map(q=>['Listening · 聴解',...q])];
+ const data=[...V[set].map(q=>['Vocabulary · 語彙',...q]),...G[set].map(q=>['Grammar · 文法',...q]),...L[set].map(q=>['Listening · 聴解',q[1],q[2],q[3],q[4],q[0]])];
  let score=0,counts=[0,0,0],answered=0;
  data.forEach((q,i)=>{const chosen=document.querySelector('input[name="n5fsq'+i+'"]:checked'),v=chosen?Number(chosen.value):-1,ok=v===q[3];if(chosen){answered++;counts[Math.floor(i/10)]++}if(ok)score++;const card=document.querySelector('.n5fs-q[data-q="'+i+'"]');card.classList.add(ok?'correct':'wrong');const ex=card.querySelector('.n5fs-explain');ex.hidden=false;ex.innerHTML='<b>'+(ok?'✓ সঠিক উত্তর':'✕ সঠিক উত্তর: '+esc(q[2][q[3]]))+'</b><p>'+esc(q[4])+'</p>';card.querySelectorAll('input').forEach(x=>x.disabled=true)});
  const out=document.getElementById('n5fsResult');

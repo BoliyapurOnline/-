@@ -154,14 +154,19 @@
   }
   async function syncUserData(showMessage){
     if(!currentUser||syncing)return;
+    const syncUser=currentUser;
     syncing=true;if(showMessage)setStatus('তোমার ডেটা Cloud-এ Sync হচ্ছে…',false);
     try{
-      const {data:row,error}=await client.from(TABLE).select('data').eq('user_id',currentUser.id).maybeSingle();
+      const {data:row,error}=await client.from(TABLE).select('data').eq('user_id',syncUser.id).maybeSingle();
       if(error)throw error;
+      // A different account may have signed in while the request was running.
+      // Never apply one user's cloud data to another user's browser session.
+      if(!currentUser||currentUser.id!==syncUser.id)return;
       const local=localPayload(),cloud=row&&row.data&&typeof row.data==='object'?row.data:{};
       const merged=mergeValues(cloud,local);
       applyPayload(merged);
-      const {error:saveError}=await client.from(TABLE).upsert({user_id:currentUser.id,data:merged,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+      if(!currentUser||currentUser.id!==syncUser.id)return;
+      const {error:saveError}=await client.from(TABLE).upsert({user_id:syncUser.id,data:merged,updated_at:new Date().toISOString()},{onConflict:'user_id'});
       if(saveError)throw saveError;
       if(showMessage)setStatus('✅ তোমার Notes ও Learning Progress নিরাপদে Sync হয়েছে।',false);
     }catch(e){console.error('Supabase sync failed',e);if(showMessage)setStatus('Cloud Sync হয়নি: '+(e.message||'Database setup বাকি আছে।'),true);}
@@ -173,7 +178,15 @@
   }
   async function handleSession(session){
     const user=session?.user||null;
-    if(!user){currentUser=null;loadedUserId=null;renderAccountButton();return;}
+    if(!user){
+      // Keep guest data on first visit, but clear private data after a signed-in
+      // session ends so the next person using this browser cannot see it.
+      if(loadedUserId)SYNC_KEYS.forEach(k=>localStorage.removeItem(k));
+      currentUser=null;loadedUserId=null;renderAccountButton();return;
+    }
+    // If the browser switches directly from one account to another, do not
+    // merge the previous account's local cache into the newly signed-in user.
+    if(loadedUserId&&loadedUserId!==user.id)SYNC_KEYS.forEach(k=>localStorage.removeItem(k));
     currentUser=user;renderAccountButton();
     if(loadedUserId!==user.id){loadedUserId=user.id;await syncUserData(true);}
   }

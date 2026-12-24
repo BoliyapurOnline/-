@@ -626,8 +626,35 @@ document.getElementById('lessonBody').innerHTML=`<div class="lesson-heading-note
 updateLessonNavActive()}
 function getLessonNotes(){try{return JSON.parse(localStorage.getItem('jls_lesson_notes_v1')||'{}')}catch(e){return {}}}
 function renderLessonNoteBox(lesson,index){const notes=getLessonNotes(),key=lesson.level+'|'+lesson.title,note=notes[key]||'';return '<aside class="lesson-note-box"><h3>📝 এই Lesson-এর আমার Note</h3><p>এই Lesson-এর গুরুত্বপূর্ণ নিয়ম, শব্দ বা নিজের মনে রাখার বিষয় এখানে লিখে রাখো।</p><textarea id="lessonNoteInput" placeholder="এই Lesson-এর Note লিখো...">'+esc(note)+'</textarea><div class="lesson-note-actions"><button type="button" class="btn mini" onclick="saveLessonNote('+index+')">💾 Note Save</button><button type="button" class="btn mini secondary" onclick="clearLessonNote('+index+')">মুছো</button></div><small class="lesson-note-status" id="lessonNoteStatus" aria-live="polite">'+(note?'আগের Note সংরক্ষিত আছে।':'এখনো Note লেখা হয়নি।')+'</small></aside>'}
-function saveLessonNote(index){const lesson=lessons[index],input=document.getElementById('lessonNoteInput');if(!lesson||!input)return;const notes=getLessonNotes(),key=lesson.level+'|'+lesson.title;notes[key]=input.value.trim();try{localStorage.setItem('jls_lesson_notes_v1',JSON.stringify(notes));const status=document.getElementById('lessonNoteStatus');if(status)status.textContent=notes[key]?'✅ এই Lesson-এর Note Save হয়েছে।':'Note খালি রাখা হয়েছে।';}catch(e){alert('Browser storage-এ Note Save করা যায়নি।')}}
-function clearLessonNote(index){const lesson=lessons[index];if(!lesson)return;if(!confirm('এই Lesson-এর Note মুছে ফেলবে?'))return;const notes=getLessonNotes(),key=lesson.level+'|'+lesson.title;delete notes[key];try{localStorage.setItem('jls_lesson_notes_v1',JSON.stringify(notes));const input=document.getElementById('lessonNoteInput'),status=document.getElementById('lessonNoteStatus');if(input)input.value='';if(status)status.textContent='এই Lesson-এর Note মুছে ফেলা হয়েছে।';}catch(e){alert('Note মুছতে সমস্যা হয়েছে।')}}
+function syncLessonNoteToStudyNotes(lesson,key,body){
+ const id='lesson-note:'+key,all=getStudyNotes(),at=all.findIndex(n=>String(n.id)===id);
+ if(!body){if(at>=0)all.splice(at,1)}else{
+  const item={id,title:lesson.level+' · '+lesson.title,body,updatedAt:new Date().toISOString(),source:'lesson',sourceKey:key};
+  if(at>=0)all[at]=item;else all.unshift(item);
+ }
+ localStorage.setItem('jls_study_notes_v1',JSON.stringify(all));
+}
+function saveLessonNote(index){
+ const lesson=lessons[index],input=document.getElementById('lessonNoteInput');if(!lesson||!input)return;
+ const notes=getLessonNotes(),key=lesson.level+'|'+lesson.title,body=input.value.trim();
+ try{
+  notes[key]=body;localStorage.setItem('jls_lesson_notes_v1',JSON.stringify(notes));
+  syncLessonNoteToStudyNotes(lesson,key,body);renderStudyNotes();
+  const status=document.getElementById('lessonNoteStatus');
+  if(status)status.textContent=body?'✅ Lesson Note এবং Saved Notes—দুই জায়গাতেই সংরক্ষিত হয়েছে।':'খালি Note সংরক্ষণ করা হয়নি।';
+ }catch(e){alert('Note Save করা যায়নি। Browser storage পরীক্ষা করো।')}
+}
+function clearLessonNote(index){
+ const lesson=lessons[index];if(!lesson)return;
+ if(!confirm('এই Lesson-এর Note মুছে ফেলবে?'))return;
+ const notes=getLessonNotes(),key=lesson.level+'|'+lesson.title;
+ try{
+  delete notes[key];localStorage.setItem('jls_lesson_notes_v1',JSON.stringify(notes));
+  syncLessonNoteToStudyNotes(lesson,key,'');renderStudyNotes();
+  const input=document.getElementById('lessonNoteInput'),status=document.getElementById('lessonNoteStatus');
+  if(input)input.value='';if(status)status.textContent='এই Lesson-এর Note দুই জায়গা থেকেই মুছে ফেলা হয়েছে।';
+ }catch(e){alert('Note মুছতে সমস্যা হয়েছে।')}
+}
 function updateLessonNavActive(){document.querySelectorAll('#lessonNav .nav').forEach((b,i)=>b.classList.toggle('active',i===activeIndex))}
 function goToLesson(index){if(index<0||index>=lessons.length)return;activeIndex=index;document.getElementById('search').value='';document.getElementById('levelFilter').value='all';renderLessons();const target=document.getElementById('lessonsView');if(target)target.scrollIntoView({behavior:'smooth',block:'start'})}
 function getVocabStudyStatus(){try{return JSON.parse(localStorage.getItem("jls_vocab_study_status_v1")||"{}")}catch(e){return {}}}

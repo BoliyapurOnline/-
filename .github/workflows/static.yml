@@ -41,6 +41,13 @@ jobs:
               raise SystemExit("Premium design stylesheet has unbalanced braces.")
           if 'href="./academy-design-system.css"' not in html:
               raise SystemExit("Central design system is not linked from index.html.")
+          # Verify that local runtime assets referenced by the page exist.
+          for src in re.findall(r'<script[^>]+src=["\\']([^"\\']+)', html):
+              if not src.startswith(("http://", "https://", "//")) and not Path(src).is_file():
+                  raise SystemExit("Missing local JavaScript asset: " + src)
+          for href in re.findall(r'<link[^>]+href=["\\']([^"\\']+)', html):
+              if not href.startswith(("http://", "https://", "//", "#")) and not Path(href).is_file():
+                  raise SystemExit("Missing local stylesheet or asset: " + href)
           class SiteAudit(HTMLParser):
               def __init__(self):
                   super().__init__()
@@ -52,10 +59,22 @@ jobs:
           duplicates = sorted({item for item in audit.ids if audit.ids.count(item) > 1})
           if duplicates:
               raise SystemExit("Duplicate HTML IDs: " + ", ".join(duplicates))
-          required = ["progressView", "lessonsView", "savedWordsView", "settingsView", "kanjiView", "listeningView", "listeningN4View", "mockCenterView", "quizView", "notesView", "referenceView"]
+          required = ["progressView", "lessonsView", "savedWordsView", "settingsView", "kanjiView", "radicalView", "reviewView", "listeningView", "listeningN4View", "mockCenterView", "quizView", "notesView", "referenceView"]
           missing = [item for item in required if item not in audit.ids]
           if missing:
               raise SystemExit("Missing required learning views: " + ", ".join(missing))
+          reference_js = Path("reference-sectors.js").read_text(encoding="utf-8")
+          if "window.renderReferenceSectors=renderAll" not in reference_js:
+              raise SystemExit("Reference Library renderer is missing.")
+          if "function getStudyBackupKeys(){return Object.keys(localStorage).filter(k=>k.startsWith('jls_'))}" not in html:
+              raise SystemExit("Study backup must include all namespaced learning data.")
+          # Catch CSS variables that are referenced but not declared in either stylesheet or HTML.
+          combined = html + "\\n" + css
+          declared = set(re.findall(r"--([a-zA-Z0-9_-]+)\\s*:", combined))
+          used = set(re.findall(r"var\\(\\s*--([a-zA-Z0-9_-]+)", combined))
+          undefined = sorted(used - declared)
+          if undefined:
+              raise SystemExit("Undefined CSS variables: " + ", ".join(undefined))
           scripts = [part for part in re.findall(r"<script[^>]*>(.*?)</script>", html, flags=re.S) if part.strip()]
           if not scripts:
               raise SystemExit("No inline application script was found.")

@@ -31,7 +31,8 @@ function romaji(s){
   if(c==='ん'){out+=(n&&'あいうえおやゆよ'.includes(n)? "n'":'n');continue;}
   if('ゃゅょ'.includes(c)&&out){const v=ROM[c];out=out.slice(0,-1)+v;continue;}
   if('きしちにひみりぎじぢびぴ'.includes(c)&&'ゃゅょ'.includes(n)){
-   const base=ROM[c]||'';out+=base.slice(0,-1)+({ 'ゃ':'ya','ゅ':'yu','ょ':'yo'}[n]);i++;continue;
+   const combo={'きゃ':'kya','きゅ':'kyu','きょ':'kyo','しゃ':'sha','しゅ':'shu','しょ':'sho','ちゃ':'cha','ちゅ':'chu','ちょ':'cho','にゃ':'nya','にゅ':'nyu','にょ':'nyo','ひゃ':'hya','ひゅ':'hyu','ひょ':'hyo','みゃ':'mya','みゅ':'myu','みょ':'myo','りゃ':'rya','りゅ':'ryu','りょ':'ryo','ぎゃ':'gya','ぎゅ':'gyu','ぎょ':'gyo','じゃ':'ja','じゅ':'ju','じょ':'jo','ぢゃ':'ja','ぢゅ':'ju','ぢょ':'jo','びゃ':'bya','びゅ':'byu','びょ':'byo','ぴゃ':'pya','ぴゅ':'pyu','ぴょ':'pyo'};
+   out+=combo[c+n]||((ROM[c]||'').slice(0,-1)+({'ゃ':'ya','ゅ':'yu','ょ':'yo'}[n]));i++;continue;
   }
   out+=ROM[c]??c;
  }

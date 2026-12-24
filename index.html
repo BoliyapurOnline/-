@@ -760,7 +760,7 @@ function renderStudyNotes(){
   const card=document.createElement('div');card.className='saved-note';
   const title=document.createElement('b');title.textContent=n.title||'Japanese Study Note';
   const actions=document.createElement('span');
-  [['✏️ Edit',()=>loadStudyNote(n.id)],['📄 PDF',()=>downloadSavedNotePDF(n.id)],['🗑️ Delete',()=>deleteStudyNote(n.id)]].forEach(([label,fn])=>{
+  [['✏️ Edit',()=>loadStudyNote(n.id)],['🔎 Gemini Research',()=>openSavedNoteAI('gemini',n.id)],['🤖 ChatGPT',()=>openSavedNoteAI('chatgpt',n.id)],['📄 PDF',()=>downloadSavedNotePDF(n.id)],['🗑️ Delete',()=>deleteStudyNote(n.id)]].forEach(([label,fn])=>{
    const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);actions.appendChild(b);
   });
   card.append(title,actions);list.appendChild(card);
@@ -793,6 +793,16 @@ body.dark-mode .lesson-pager{background:#1b3025}
 </style><h1>'+esc(title)+'</h1><main>'+safeBody+'</main><script>window.onload=function(){window.print()}<\/script></html>');w.document.close()}
 function downloadStudyNotePDF(){const title=document.getElementById('noteTitle').value.trim()||'Japanese Study Note',body=document.getElementById('noteBody').value.trim();if(body)printStudyNote(title,body);else alert('আগে নোট লিখো।')}
 function downloadSavedNotePDF(id){const n=getStudyNotes().find(x=>x.id===id);if(n)printStudyNote(n.title,n.body)}
+function openSavedNoteAI(provider,id){
+ const n=getStudyNotes().find(x=>String(x.id)===String(id));
+ if(!n){alert('Saved Note পাওয়া যায়নি।');return}
+ const prompt='Research this saved Japanese study note. Verify Kanji, Hiragana, Hepburn Romaji, English and Bangla meanings; correct errors; explain in simple Bangla for JLPT N5/N4; add real examples, sources where useful, and 10 practice questions with answer key.\n\nTitle: '+n.title+'\n\nNote:\n'+n.body;
+ const w=window.open(provider==='gemini'?'https://gemini.google.com/app':'https://chatgpt.com/','_blank');
+ const status=document.getElementById('noteAIStatus');
+ if(!w){if(status)status.textContent='Popup blocked. Browser-এ pop-up allow করে আবার চাপো।';return}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(prompt).then(()=>{if(status)status.textContent='Saved Note research prompt কপি হয়েছে। নতুন AI tab-এ Ctrl+V দিয়ে পাঠাও।';}).catch(()=>{if(status)status.textContent='AI tab খুলেছে, clipboard copy হয়নি।';});
+ else if(status)status.textContent='AI tab খুলেছে; clipboard permission নেই।';
+}
 function openNoteAI(provider){const title=document.getElementById('noteTitle').value.trim()||'Japanese Study Note',body=document.getElementById('noteBody').value.trim();if(!body){alert('আগে নোট লিখো বা Saved Note Edit করো।');return}const prompt='আমি Japanese N5/N4 শিখছি। এই নোট সহজ বাংলায় বুঝিয়ে দাও, ভুল থাকলে চিহ্নিত করো, উদাহরণ ও ছোট কুইজ দাও.\n\n'+title+'\n\n'+body,url=provider==='gemini'?'https://gemini.google.com/app':'https://chatgpt.com/';const w=window.open(url,'_blank','noopener');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(prompt).then(()=>document.getElementById('noteAIStatus').textContent='নোট কপি হয়েছে—AI tab-এ Ctrl+V চাপো।').catch(()=>document.getElementById('noteAIStatus').textContent='AI tab খুলেছে; নোটটি নিজে copy/paste করো।');else document.getElementById('noteAIStatus').textContent='AI tab খুলেছে; নোটটি নিজে copy/paste করো।'}
 function adminInfo(){alert('GitHub Pages static hosting হওয়ায় এখানে secure admin login বা database-এ live editing করা যায় না। Admin panel নিরাপদে চালাতে Supabase/Firebase Authentication + Database যুক্ত করতে হবে। Password কখনো HTML/JS ফাইলে রাখা উচিত নয়।')}
 quizBank=buildKanjiQuizBank();const qc=document.getElementById('quizBankCount');if(qc)qc.textContent=quizBank.length;quizStats();init();

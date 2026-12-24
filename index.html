@@ -1253,3 +1253,41 @@ initN4Listening();
 .owner-portal-tag{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(218,190,135,.45);border-radius:999px;padding:7px 12px;color:#f2d9a5;font-size:12px;font-weight:700}
 @media(prefers-reduced-motion:no-preference){.owner-portal-card{animation:ownerPortalIn .22s ease-out}@keyframes ownerPortalIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}}
 </style>
+
+<style id="ultra-premium-buttons">
+/* ULTRA PREMIUM INTERACTION SYSTEM — site-wide button polish */
+:root{--lux-forest:#245b46;--lux-forest-deep:#173f32;--lux-gold:#c5a66a;--lux-gold-light:#ead6a5;--lux-shadow:0 7px 18px rgba(25,69,51,.13)}
+button{position:relative;isolation:isolate;overflow:hidden;min-height:40px;border-radius:12px;font-family:'Hind Siliguri',sans-serif;font-weight:650;letter-spacing:.05px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease,background .18s ease,border-color .18s ease,color .18s ease,filter .18s ease}
+button:not(.nav):not(.kanji-level-chip):not(.radical-chip):not(.theme-toggle):not(.owner-portal-close):not(.listening-heard-toggle):not(.mark-right):not(.mark-wrong){box-shadow:0 4px 12px rgba(24,67,49,.10)}
+button:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.035)}
+button:not(:disabled):active{transform:translateY(0) scale(.985);filter:brightness(.98)}
+button:focus-visible{outline:3px solid rgba(197,166,106,.68)!important;outline-offset:3px!important;z-index:2}
+button:disabled{opacity:.48;cursor:not-allowed;transform:none!important;box-shadow:none!important;filter:grayscale(.15)}
+.btn{min-height:44px;padding:10px 18px;border:1px solid rgba(255,255,255,.12);border-radius:13px;background:linear-gradient(135deg,#347a60 0%,#28644f 55%,#204f3e 100%);color:#fff;font-weight:700;box-shadow:0 7px 17px rgba(31,91,68,.2),inset 0 1px rgba(255,255,255,.2)}
+.btn:hover{box-shadow:0 11px 24px rgba(31,91,68,.25),inset 0 1px rgba(255,255,255,.25)}
+.btn.secondary{background:linear-gradient(145deg,#f7faf5,#e8f1e8);border:1px solid #d4e3d5;color:#285541;box-shadow:0 4px 12px rgba(36,91,70,.07),inset 0 1px #fff}
+.btn.ghost{background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.3);color:inherit;box-shadow:inset 0 1px rgba(255,255,255,.16);backdrop-filter:blur(8px)}
+.nav{min-height:43px;border:1px solid transparent;border-radius:13px;padding:10px 13px;font-weight:650;transition:all .18s ease}
+.nav:hover{transform:translateX(3px);background:linear-gradient(100deg,#eaf3e9,#f6f8f1);border-color:#d9e7d8;box-shadow:inset 3px 0 var(--lux-gold)}
+.nav.active{background:linear-gradient(105deg,#dcebdc,#f4f5e8);border-color:#c9dec9;color:#20563f;box-shadow:inset 3px 0 var(--lux-gold),0 5px 13px rgba(24,67,49,.08)}
+.kanji-level-chip,.radical-chip{min-height:38px;padding:8px 15px;border:1px solid #d9e5dc;border-radius:999px;background:linear-gradient(145deg,#fff,#f0f6f0);color:#365d49;font-weight:700;box-shadow:0 3px 9px rgba(26,70,50,.06)}
+.kanji-level-chip:hover,.radical-chip:hover{border-color:#b99559;background:linear-gradient(145deg,#fffaf0,#f3ead7)}
+.kanji-level-chip.active,.radical-chip.active{background:linear-gradient(135deg,#2d7054,#1e513c);border-color:#c6a66b;color:#fff;box-shadow:0 6px 15px rgba(31,91,68,.2),inset 0 1px rgba(255,255,255,.18)}
+.reader-tools button{min-height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.27);background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.08));color:#fff;box-shadow:inset 0 1px rgba(255,255,255,.17)}
+.actions button,.notes-actions button,.practice-buttons button{min-height:40px}
+.listening-options .btn{border:1px solid #dce6df;background:linear-gradient(145deg,#fff,#f0f5f0);color:#315b48;box-shadow:0 3px 9px rgba(24,67,49,.06)}
+.listening-options .btn.selected{background:linear-gradient(135deg,#dff5e9,#c8ead7)!important;border:2px solid #329766!important;color:#145b39!important;box-shadow:0 4px 12px rgba(29,133,81,.14)}
+.listening-mark-row .mark-right{background:linear-gradient(135deg,#e4f8eb,#ccefd8);border:1px solid #9bd5ad;color:#17643a}
+.listening-mark-row .mark-wrong{background:linear-gradient(135deg,#fff0ef,#fce0de);border:1px solid #efb5b0;color:#9d3530}
+body.dark-mode button:not(.owner-portal-close){color:inherit}
+body.dark-mode .btn{background:linear-gradient(135deg,#34745b,#24523f);border-color:#547b64;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.12)}
+body.dark-mode .btn.secondary{background:linear-gradient(145deg,#2a4538,#20382e);border-color:#456653;color:#e5efe7}
+body.dark-mode .btn.ghost{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border-color:#52685a;color:#edf5ef}
+body.dark-mode .nav{color:#dce9df}
+body.dark-mode .nav:hover,body.dark-mode .nav.active{background:linear-gradient(100deg,#294b39,#203d30);border-color:#4b6d52;color:#f4f8f1;box-shadow:inset 3px 0 #c5a66a}
+body.dark-mode .kanji-level-chip,body.dark-mode .radical-chip{background:linear-gradient(145deg,#263d31,#1d3329);border-color:#45634e;color:#e3eee5}
+body.dark-mode .kanji-level-chip.active,body.dark-mode .radical-chip.active{background:linear-gradient(135deg,#347457,#20503b);border-color:#c5a66a;color:#fff}
+body.dark-mode .listening-options .btn{background:linear-gradient(145deg,#293e32,#203328);border-color:#45634e;color:#e5efe7}
+@media(max-width:600px){button{min-height:42px}.btn{padding:9px 13px;font-size:14px}.kanji-level-chip,.radical-chip{padding:7px 12px;font-size:13px}.nav{min-height:42px}}
+@media(prefers-reduced-motion:reduce){button,.btn,.nav{transition:none!important}}
+</style>

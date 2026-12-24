@@ -1264,7 +1264,7 @@ function startQuiz(){
   const status=document.getElementById('quizBankCount');if(status)status.textContent='Kanji Library লোড হচ্ছে…';
   ensureKanjiData(()=>{quizBank=buildKanjiQuizBank();if(status)status.textContent=quizBank.length;startQuiz()});return;
  }
- if((topic==='kanji'||topic==='mixed')&&!quizBank.length)quizBank=buildKanjiQuizBank();
+ if((topic==='kanji'||topic==='mixed')&&!quizBank.length){quizBank=buildKanjiQuizBank();const bankCount=document.getElementById('quizBankCount');if(bankCount)bankCount.textContent=quizBank.length;}
  const level=document.getElementById('quizLevel').value,n=Number(document.getElementById('quizLength').value)||20;
  quizExamMode=document.getElementById('quizMode')?.value==='exam';
  let pool=[];
@@ -1355,8 +1355,8 @@ function srsPool(){return lessons.flatMap(l=>l.entries.map((e,i)=>{
  const lines=e.lines||[],v=e.vocab||{},head=lines[0]||'',sep=head.indexOf('—');let parsed={};
  if(sep>0){
   const left=head.slice(0,sep).replace(/^\s*[0-9০-৯]+\s*[.)।]\s*/,'').trim(),readingMatch=left.match(/[（(]([^）)]+)[）)]/);
-  const japanese=left.replace(/\s*[（(].*?[）)]\s*/g,'').trim(),meaningText=head.slice(sep+1).trim(),parts=meaningText.split(/\s+—\s+/);
-  parsed={japanese,reading:readingMatch?(readingMatch[1].split('/')[0]||'').trim():'',romaji:readingMatch?readingMatch[1].split('/').slice(1).join('/').trim():'',english:parts.length>1?parts[0].trim():'',bangla:parts.length>1?parts.slice(1).join(' — ').trim():meaningText};
+  const japanese=left.replace(/\s*[（(].*?[）)]\s*/g,'').trim(),meaningText=head.slice(sep+1).trim(),parts=meaningText.split(/\s+—\s+/),readingParts=readingMatch?readingMatch[1].split('/').map(x=>x.trim()):[],firstReading=readingParts[0]||'',hasJapaneseReading=/[ぁ-ゖァ-ヺ一-龯]/.test(firstReading);
+  parsed={japanese,reading:hasJapaneseReading?firstReading:'',romaji:readingParts.length>1?readingParts.slice(1).join(' / '):(hasJapaneseReading?'':firstReading),english:parts.length>1?parts[0].trim():'',bangla:parts.length>1?parts.slice(1).join(' — ').trim():meaningText};
  }
  return {key:l.number+'-'+i,level:l.level,lesson:l.number,japanese:v.japanese||parsed.japanese||'',reading:v.reading||parsed.reading||'',romaji:v.romaji||parsed.romaji||'',english:v.english||parsed.english||'',bangla:v.bangla||parsed.bangla||'',lines};
 }).filter(e=>e.japanese&&(e.bangla||e.english)))}

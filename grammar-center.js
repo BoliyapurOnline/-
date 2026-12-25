@@ -59,7 +59,7 @@ function render(){
   const items=map.filter(x=>x.lesson>=sec.start&&x.lesson<=sec.end);
   const visible=items.map(item=>{
    const n=item.lesson,pack=library[n],points=pack?.points||[],keypoints=legacy[n]||item.points||[];
-   const searchText=[n,sec.title,sec.bn,pack?.intro,keypoints.join(" "),points.map(p=>[p.pattern,p.meaning,p.formula,p.kana,p.kanji,p.romaji,p.bn,p.breakdown,p.tip].join(" ")).join(" ")].join(" ").toLocaleLowerCase();
+   const searchText=["lesson "+n,"lesson "+String(n).padStart(2,"0"),sec.title,sec.bn,sec.desc,sec.level,pack?.intro,keypoints.join(" "),points.map(p=>[p.pattern,p.meaning,p.formula,p.kana,p.kanji,p.romaji,p.bn,p.breakdown,p.tip].join(" ")).join(" ")].join(" ").toLocaleLowerCase();
    if(q&&!searchText.includes(q))return "";
    const cardId="tnaGcLesson"+n;
    const expanded=points.length?'<div class="tna-gc-classroom"><div class="tna-gc-classroom-intro"><span>বাংলা Grammar Class · '+String(n).padStart(2,"0")+'</span><p>'+esc(pack?.intro||"এই Lesson-এর Grammar Point উদাহরণসহ শিখে নাও।")+'</p></div>'+points.map(pointHTML).join("")+'</div>':'<div class="tna-gc-no-detail">এই Lesson-এর বিস্তারিত বাংলা ব্যাখ্যা প্রস্তুত হচ্ছে।</div>';

@@ -179,12 +179,19 @@
       // Keep guest data on first visit, but clear private data after a signed-in
       // session ends so the next person using this browser cannot see it.
       if(loadedUserId)SYNC_KEYS.forEach(k=>localStorage.removeItem(k));
-      currentUser=null;loadedUserId=null;renderAccountButton();return;
+      currentUser=null;loadedUserId=null;renderAccountButton();
+      const signedOut=$('academyAuthSignedOut'),signedIn=$('academyAuthSignedIn');
+      if(signedOut)signedOut.hidden=false;
+      if(signedIn)signedIn.hidden=true;
+      return;
     }
     // If the browser switches directly from one account to another, do not
     // merge the previous account's local cache into the newly signed-in user.
     if(loadedUserId&&loadedUserId!==user.id)SYNC_KEYS.forEach(k=>localStorage.removeItem(k));
     currentUser=user;renderAccountButton();
+    const signedOut=$('academyAuthSignedOut'),signedIn=$('academyAuthSignedIn');
+    if(signedOut)signedOut.hidden=true;
+    if(signedIn)signedIn.hidden=false;
     if(loadedUserId!==user.id){loadedUserId=user.id;await syncUserData(true);}
   }
   function renderAccountButton(){
@@ -198,7 +205,11 @@
       await syncUserData(false);
       const {error}=await client.auth.signOut();if(error)throw error;
       SYNC_KEYS.forEach(k=>localStorage.removeItem(k));
-      currentUser=null;loadedUserId=null;renderAccountButton();setStatus('Logout হয়েছে। এই ডিভাইসে তোমার ব্যক্তিগত learning data clear করা হয়েছে।',false);
+      currentUser=null;loadedUserId=null;renderAccountButton();
+      const signedOut=$('academyAuthSignedOut'),signedIn=$('academyAuthSignedIn');
+      if(signedOut)signedOut.hidden=false;
+      if(signedIn)signedIn.hidden=true;
+      setStatus('Logout হয়েছে। এই ডিভাইসে তোমার ব্যক্তিগত learning data clear করা হয়েছে।',false);
     }catch(e){setStatus('Logout সম্পন্ন হয়নি: '+(e.message||''),true);}
   }
   function installStorageSync(){

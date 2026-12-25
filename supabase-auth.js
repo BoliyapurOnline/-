@@ -5,7 +5,7 @@
   const SUPABASE_URL = 'https://fqberthfsphbcbalmrit.supabase.co';
   // Always return authentication flows to the published GitHub Pages site,
   // never to localhost or an editor preview origin.
-  const APP_URL = 'https://boliyapur.github.io/-/';
+  const APP_URL = 'https://boliyapuronline.github.io/-/';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZxYmVydGhmc3BoYmNiYWxtcml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzU0ODgsImV4cCI6MjExMzcxMTQ4OH0.2Wo8dwu4B9-FCUZOSVeh2mdLbURCpbJP7k_CPD-hPLQ';
   const TABLE = 'user_private_data';
   const SYNC_KEYS = [
@@ -113,16 +113,7 @@
     $('academyGoogleLogin').addEventListener('click',googleLogin);
     $('academySignOut').addEventListener('click',signOut);
     $('academySyncNow').addEventListener('click',()=>syncUserData(true));
-    document.body.appendChild(modal);
-    $('academyAuthClose').addEventListener('click',closeModal);
-    modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
-    $('academyLoginTab').addEventListener('click',()=>setMode('login'));
-    $('academySignupTab').addEventListener('click',()=>setMode('signup'));
-    $('academyAuthForm').addEventListener('submit',submitEmailAuth);
-    $('academyForgotPassword').addEventListener('click',sendPasswordReset);
-    $('academyGoogleLogin').addEventListener('click',googleLogin);
-    $('academySignOut').addEventListener('click',signOut);
-    $('academySyncNow').addEventListener('click',()=>syncUserData(true));
+
   }
   function setMode(mode){
     const signup=mode==='signup';

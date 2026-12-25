@@ -2103,7 +2103,7 @@ function adminInfo(){
   <p class="owner-portal-role">Website Owner · Administrator</p>
   <span class="owner-portal-tag">✦ OWNER PROFILE</span>
   <div class="owner-portal-divider"></div>
-  <div class="owner-portal-note"><b>Welcome to the Admin Portal</b><br>এই ওয়েবসাইটের মালিক MD TUSHER। নিরাপদ Admin Login, lesson/quiz management এবং live content editing চালুর জন্য secure authentication ও database এখনো সংযুক্ত করতে হবে।</div>
+  <div class="owner-portal-note"><b>Welcome to the Admin Portal</b><br>এই ওয়েবসাইটের মালিক MD TUSHER। নিরাপদ Super Admin Control Center চালু করতে নিচের বাটনে ক্লিক করে Supabase Auth দিয়ে লগইন করুন।<div style="margin-top:12px"><a class="btn" href="./admin/" style="display:inline-flex;text-decoration:none;">Open Super Admin Control Center →</a></div></div>
  </section>`;
  overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});
  document.addEventListener('keydown',function closeOwnerPortal(e){if(e.key==='Escape'){overlay.remove();document.removeEventListener('keydown',closeOwnerPortal)}});
@@ -2318,5 +2318,7 @@ body.dark-mode .vocab-level{background:#263d2e;border-color:#45614a;color:#c8dfc
 })();
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-auth.js?v=20261225-2"></script>
+<script src="./cms-overlay.js?v=1"></script>
+<script src="./analytics-tracker.js?v=1"></script>
 <script src="./premium-entry.js"></script>
 </body></html>

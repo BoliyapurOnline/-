@@ -1,5 +1,6 @@
 /* Tusher Nihongo Academy — premium entry + effortless navigation */
 :root{--tna-entry-gold:#d8bb78;--tna-entry-gold-light:#f4e4b7;--tna-entry-ink:#17191d;--tna-entry-red:#bc1730}
+html.tna-entry-pending body{overflow:hidden}html.tna-entry-pending body>:not(#tnaWelcome){visibility:hidden}
 body.tna-entry-lock{overflow:hidden}
 #tnaWelcome{position:fixed;inset:0;z-index:1000000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,rgba(197,161,91,.15),transparent 38%),linear-gradient(145deg,#101318 0%,#191d23 52%,#101216 100%);color:#fff8e9;opacity:1;visibility:visible;transition:opacity .85s ease,visibility .85s ease}
 #tnaWelcome:before,#tnaWelcome:after{content:"";position:absolute;width:min(72vw,680px);aspect-ratio:1;border:1px solid rgba(216,187,120,.16);border-radius:50%;pointer-events:none}

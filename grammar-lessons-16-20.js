@@ -3,7 +3,7 @@
 "use strict";
 const D=window.TNA_GRAMMAR;if(!D)return;
 const q=(id,question,options,answer,explanation)=>{const n=Number(String(id).match(/Q(\d+)$/)?.[1]||1),shift=(n-1)%4;return {id,question,options:options.slice(shift).concat(options.slice(0,shift)),answer:(answer-shift+4)%4,explanation,type:"mcq"};};
-const p=(id,pattern,reading,meaning,formation,explanation,usage,examples,caution,compare,highlight)=>({id,pattern,reading,meaning,formation,explanation,usage,examples,caution,compare,highlight});
+const p=(id,pattern,reading,meaning,formation,explanation,usage,examples,caution,compare,highlight)=>({id,pattern,reading,meaning,formation:Array.isArray(formation)?formation:[formation],explanation,usage:Array.isArray(usage)?usage:[usage],examples,caution,compare,highlight});
 D.lessonDetails[16]={
  title:"て-form দিয়ে কাজ জোড়া লাগানো ও কারণ/অবস্থা বর্ণনা",
  outcomes:["একাধিক কাজের ক্রম て-form দিয়ে বলতে পারবে","Vてから দিয়ে ‘করার পর’ বোঝাতে পারবে","い／な adjective ও Noun জুড়ে বাক্য বানাতে পারবে","て-form ও てから-এর পার্থক্য বুঝবে"],

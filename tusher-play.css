@@ -27,3 +27,14 @@
 .tp-detail-content p{color:#c1c9d5;line-height:1.65;max-width:680px}
 .tp-detail-close{position:absolute;right:14px;top:14px;z-index:2;background:#070b11c9}
 @media(max-width:700px){.tp-main-nav{gap:18px}.tp-search-wrap{flex:1}.tp-search-wrap .tp-search{width:100%;min-width:0}.tp-hero{min-height:300px}.tp-detail-box{min-height:0}.tp-detail-backdrop{height:170px}.tp-detail-content{padding:0 18px 20px}}
+
+/* Persistent Japanese music dock and reversible gold active state */
+.tp-card.tp-music-playing .tp-poster{border:2px solid #e4c27c;box-shadow:0 0 0 3px rgba(228,194,124,.18),0 12px 28px rgba(0,0,0,.28);transform:translateY(-3px)}
+.tp-card.tp-music-playing .tp-card-title{color:#f0d49a}
+.tp-music-toggle{position:absolute;left:9px;bottom:9px;z-index:3;width:38px;height:38px;border:1px solid rgba(240,212,154,.65);border-radius:50%;background:rgba(8,11,18,.9);color:#f3d79f;font-size:16px;cursor:pointer;box-shadow:0 4px 14px #0008}
+.tp-music-toggle.on{background:linear-gradient(135deg,#f1d69e,#b78c4c);color:#17120a;border-color:#f5dfb3}
+.tp-music-dock{position:fixed;right:18px;bottom:18px;z-index:100001;width:min(350px,calc(100vw - 28px));padding:12px 13px;border:1px solid #b99354;border-radius:16px;background:linear-gradient(145deg,#151a22,#090d14);color:#f5f0e5;box-shadow:0 14px 42px #0009;display:none}
+.tp-music-dock.is-playing{display:block}.tp-music-dock-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tp-music-live{font:800 10px Arial,sans-serif;letter-spacing:1.5px;color:#e6c98f}.tp-music-stop{border:1px solid #8e713f;border-radius:8px;background:#302719;color:#f3d79f;padding:6px 11px;font-size:12px;cursor:pointer}
+.tp-music-dock-title{font-size:13px;font-weight:700;margin:7px 0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tp-music-dock iframe{display:block;width:100%;height:68px;border:0;border-radius:9px;background:#111722}
+@media(max-width:520px){.tp-music-dock{right:10px;bottom:10px;width:calc(100vw - 20px)}}

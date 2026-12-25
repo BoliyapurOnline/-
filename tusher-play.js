@@ -142,7 +142,8 @@ function expandMusicDock(){
 }
 function saveMusicBubblePosition(bubble){var r=bubble.getBoundingClientRect();try{localStorage.setItem('tplay_music_bubble_position_v1',JSON.stringify({left:Math.round(r.left),top:Math.round(r.top)}))}catch(e){}}
 function setupMusicBubbleDrag(bubble){
- var saved=null;try{saved=JSON.parse(localStorage.getItem('tplay_music_bubble_position_v1')||'null')}catch(e){}
+ var saved=null,dropTarget=null,dragging=false,overDrop=false;
+ try{saved=JSON.parse(localStorage.getItem('tplay_music_bubble_position_v1')||'null')}catch(e){}
  if(saved&&Number.isFinite(saved.left)&&Number.isFinite(saved.top)){bubble.style.left=saved.left+'px';bubble.style.top=saved.top+'px';bubble.style.right='auto';bubble.style.bottom='auto';}
  function clampToScreen(){
   var r=bubble.getBoundingClientRect(),size=bubble.offsetWidth||62;
@@ -150,26 +151,47 @@ function setupMusicBubbleDrag(bubble){
   bubble.style.top=Math.max(6,Math.min(r.top,window.innerHeight-size-6))+'px';
   bubble.style.right='auto';bubble.style.bottom='auto';
  }
+ function ensureDropTarget(){
+  if(dropTarget)return dropTarget;
+  dropTarget=document.createElement('div');dropTarget.id='tpMusicDropTarget';dropTarget.className='tp-music-drop-target';
+  dropTarget.innerHTML='<span class="tp-drop-icon">×</span><span class="tp-drop-label">বন্ধ করুন</span>';
+  document.body.appendChild(dropTarget);return dropTarget;
+ }
+ function updateDropTarget(){
+  var target=ensureDropTarget(),a=bubble.getBoundingClientRect(),b=target.getBoundingClientRect();
+  var cx=a.left+a.width/2,cy=a.top+a.height/2;
+  overDrop=cx>=b.left-18&&cx<=b.right+18&&cy>=b.top-18&&cy<=b.bottom+18;
+  target.classList.toggle('is-active',overDrop);
+ }
+ function hideDropTarget(){if(dropTarget){dropTarget.classList.remove('is-active');dropTarget.classList.remove('is-visible');}}
  bubble.addEventListener('pointerdown',function(e){
   if(e.button!==undefined&&e.button!==0)return;
   e.preventDefault();
   var sx=e.clientX,sy=e.clientY,r=bubble.getBoundingClientRect(),ox=r.left,oy=r.top,moved=false;
+  dragging=true;overDrop=false;
+  var target=ensureDropTarget();target.classList.add('is-visible');
   function move(ev){
    var dx=ev.clientX-sx,dy=ev.clientY-sy;
    if(Math.abs(dx)+Math.abs(dy)>5)moved=true;
    bubble.style.left=Math.max(6,Math.min(ox+dx,window.innerWidth-bubble.offsetWidth-6))+'px';
    bubble.style.top=Math.max(6,Math.min(oy+dy,window.innerHeight-bubble.offsetHeight-6))+'px';
    bubble.style.right='auto';bubble.style.bottom='auto';
+   updateDropTarget();
   }
   function up(){
    document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);
-   if(moved){
-    var r=bubble.getBoundingClientRect(),mid=r.left+r.width/2;
-    var left=mid<window.innerWidth/2?6:window.innerWidth-r.width-6;
-    bubble.style.left=left+'px';
+   dragging=false;hideDropTarget();
+   if(moved&&overDrop){
+    bubble.classList.remove('is-visible');
+    var dock=el('tpMusicDock');if(dock){dock.classList.remove('is-visible','is-minimized','is-playing');}
+    stopBackgroundMusic();
     bubble.dataset.dragged='1';
-    saveMusicBubblePosition(bubble);
+   }else if(moved){
+    var r=bubble.getBoundingClientRect(),mid=r.left+r.width/2;
+    bubble.style.left=(mid<window.innerWidth/2?6:window.innerWidth-r.width-6)+'px';
+    bubble.dataset.dragged='1';saveMusicBubblePosition(bubble);
    }else bubble.dataset.dragged='0';
+   overDrop=false;
   }
   document.addEventListener('pointermove',move);document.addEventListener('pointerup',up,{once:true});
  });
@@ -196,7 +218,7 @@ function toggleMusicPause(){
 }
 function musicItems(){return items().filter(function(v){if(v.category!=='music')return false;try{var u=new URL(v.url);return u.hostname==='drive.google.com'&&u.pathname.indexOf('/file/d/')===0}catch(e){return false}})}
 function updateMusicDock(){var dock=ensureMusicDock(),list=musicItems(),x=items().find(function(v){return v.id===activeMusicId}),index=list.findIndex(function(v){return v.id===activeMusicId});dock.classList.toggle('is-playing',!!x&&!dock.classList.contains('is-minimized'));if(x&&dock.classList.contains('is-minimized')){var bubble=el('tpMusicBubble');if(bubble)bubble.classList.add('is-visible');}dock.querySelector('#tpMusicDockTitle').textContent=x?x.title+' · '+(x.badge||'Japanese Music'):'কোনো গান চলছে না';dock.querySelector('#tpMusicTrackCount').textContent=x?'গান '+(index+1)+' / '+list.length:'Japanese Music Playlist · '+list.length+' গান';dock.querySelector('#tpMusicHint').textContent=x?'গান চলছে। Pause দিয়ে থামাও; প্লেয়ার সরানো বা ছোট-বড় করলেও গান চলবে।':'একটি গান নির্বাচন করো।';dock.querySelector('#tpMusicPrev').disabled=list.length<2;dock.querySelector('#tpMusicNext').disabled=list.length<2;updateMusicPauseButton()}
-function loadBackgroundMusic(id){var x=items().find(function(v){return v.id===id&&v.category==='music'});if(!x)return;activeMusicId=id;var audio=ensureMusicDock().querySelector('#tpMusicAudio'),m=String(x.url||'').match(/\/file\/d\/([^/]+)/);if(!m){el('tpMusicHint').textContent='এই গানটির Google Drive file ID পাওয়া যায়নি।';return;}var frame=el('tpMusicDrivePreview'),pauseBtn=el('tpMusicPause');if(frame){frame.src='about:blank';frame.style.display='none';}audio.style.display='block';audio.controls=true;pauseBtn.disabled=false;pauseBtn.style.display='grid';var src='https://docs.google.com/uc?export=open&id='+encodeURIComponent(m[1]);if(audio.dataset.trackId!==m[1]||audio.src!==src){audio.pause();audio.dataset.trackId=m[1];audio.src=src;audio.load();}updateMusicDock();var promise=audio.play();if(promise&&promise.catch)promise.catch(function(){fallbackToDrivePreview()});render()}
+function loadBackgroundMusic(id){var x=items().find(function(v){return v.id===id&&v.category==='music'});if(!x)return;activeMusicId=id;var playerDock=ensureMusicDock();playerDock.classList.remove('is-minimized');playerDock.classList.add('is-visible');var musicBubble=el('tpMusicBubble');if(musicBubble)musicBubble.classList.remove('is-visible');var audio=playerDock.querySelector('#tpMusicAudio'),m=String(x.url||'').match(/\/file\/d\/([^/]+)/);if(!m){el('tpMusicHint').textContent='এই গানটির Google Drive file ID পাওয়া যায়নি।';return;}var frame=el('tpMusicDrivePreview'),pauseBtn=el('tpMusicPause');if(frame){frame.src='about:blank';frame.style.display='none';}audio.style.display='block';audio.controls=true;pauseBtn.disabled=false;pauseBtn.style.display='grid';var src='https://docs.google.com/uc?export=open&id='+encodeURIComponent(m[1]);if(audio.dataset.trackId!==m[1]||audio.src!==src){audio.pause();audio.dataset.trackId=m[1];audio.src=src;audio.load();}updateMusicDock();var promise=audio.play();if(promise&&promise.catch)promise.catch(function(){fallbackToDrivePreview()});render()}
 function stepBackgroundMusic(direction){var list=musicItems();if(!list.length)return;var index=list.findIndex(function(v){return v.id===activeMusicId});if(index<0){index=direction>0?-1:0}var next=(index+direction+list.length)%list.length;loadBackgroundMusic(list[next].id)}
 function stopBackgroundMusic(){activeMusicId=null;var audio=el('tpMusicAudio');if(audio){audio.pause();audio.currentTime=0;}var dock=el('tpMusicDock');if(dock){dock.classList.remove('is-playing');dock.querySelector('#tpMusicDockTitle').textContent='মিউজিক বন্ধ';updateMusicPauseButton();}if(el('tusherPlayRoot'))render()}
 function closeMusicDock(){minimizeMusicDock()}

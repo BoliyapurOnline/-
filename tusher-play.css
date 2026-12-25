@@ -61,3 +61,10 @@
 .tp-music-controls .tp-music-nav:disabled{opacity:.4;cursor:not-allowed}
 .tp-music-controls .tp-music-stop{width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center}
 .tp-music-hint{font-size:10px}
+
+/* Native audio volume controls */
+.tp-volume-row{display:flex;align-items:center;gap:10px;margin:8px 0 2px;padding:8px 10px;border:1px solid #67583e;border-radius:12px;background:#111a17;color:#f3dfb8}
+.tp-volume-row button{width:30px;height:30px;border:0;border-radius:9px;background:#35463a;color:#f8e8c8;font-size:16px;cursor:pointer}
+.tp-volume-row input{flex:1;min-width:0;accent-color:#d5b574;cursor:pointer}
+.tp-volume-row output{min-width:36px;text-align:right;color:#e4ca93;font:700 11px Arial,sans-serif}
+.tp-music-dock audio{display:none}

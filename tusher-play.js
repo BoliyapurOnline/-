@@ -45,19 +45,71 @@ function render(){
 function ensureMusicDock(){
  var dock=el('tpMusicDock');if(dock)return dock;
  dock=document.createElement('aside');dock.id='tpMusicDock';dock.className='tp-music-dock';
- dock.innerHTML='<div class="tp-music-dock-head"><span class="tp-music-live">♫ BACKGROUND MUSIC</span><button type="button" id="tpMusicClose" class="tp-music-close" aria-label="Close music player" title="Close">×</button></div><div class="tp-music-dock-title" id="tpMusicDockTitle">কোনো গান চলছে না</div><div class="tp-music-track-count" id="tpMusicTrackCount">Japanese Music Playlist</div><iframe id="tpMusicFrame" title="Japanese music player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe><div class="tp-music-controls"><button type="button" id="tpMusicPrev" class="tp-music-nav" aria-label="Play previous song" title="Play previous song"><span>⏮</span><b>আগের গান</b></button><button type="button" id="tpMusicStop" class="tp-music-stop" aria-label="Stop music" title="Stop">■</button><button type="button" id="tpMusicNext" class="tp-music-nav" aria-label="Play next song" title="Play next song"><b>পরের গান</b><span>⏭</span></button></div><p class="tp-music-hint" id="tpMusicHint">Drive player-এর ভেতরের controls দিয়ে Pause ও Volume নিয়ন্ত্রণ করো।</p>';
+ dock.innerHTML='<div class="tp-music-dock-head" id="tpMusicDragHandle"><span class="tp-music-live">⠿ ♫ BACKGROUND MUSIC · DRAG</span><button type="button" id="tpMusicClose" class="tp-music-close" aria-label="Close music player" title="Close">×</button></div><div class="tp-music-dock-title" id="tpMusicDockTitle">কোনো গান চলছে না</div><div class="tp-music-track-count" id="tpMusicTrackCount">Japanese Music Playlist</div><audio id="tpMusicAudio" controls preload="none" playsinline></audio><div class="tp-music-controls"><button type="button" id="tpMusicPrev" class="tp-music-nav" aria-label="Play previous song" title="Play previous song">⏮ আগের</button><button type="button" id="tpMusicPause" class="tp-music-pause" aria-label="Pause music" title="Pause">Ⅱ</button><button type="button" id="tpMusicStop" class="tp-music-stop" aria-label="Stop music" title="Stop">■</button><button type="button" id="tpMusicNext" class="tp-music-nav" aria-label="Play next song" title="Play next song">পরের ⏭</button></div><p class="tp-music-hint" id="tpMusicHint">উপরের অংশ ধরে টেনে যেকোনো জায়গায় রাখো। নিচের ডান কোণ ধরে আকার ছোট-বড় করো।</p><div class="tp-music-resize" id="tpMusicResize" role="separator" aria-label="Resize music player" title="টেনে প্লেয়ারের আকার পরিবর্তন করো"><span>⤢</span></div>';
  document.body.appendChild(dock);
+ var audio=dock.querySelector('#tpMusicAudio');
+ dock.querySelector('#tpMusicPause').addEventListener('click',toggleMusicPause);
  dock.querySelector('#tpMusicStop').addEventListener('click',stopBackgroundMusic);
  dock.querySelector('#tpMusicPrev').addEventListener('click',function(){stepBackgroundMusic(-1)});
  dock.querySelector('#tpMusicNext').addEventListener('click',function(){stepBackgroundMusic(1)});
  dock.querySelector('#tpMusicClose').addEventListener('click',closeMusicDock);
+ audio.addEventListener('play',updateMusicPauseButton);
+ audio.addEventListener('pause',updateMusicPauseButton);
+ audio.addEventListener('ended',function(){stepBackgroundMusic(1)});
+ audio.addEventListener('error',function(){dock.querySelector('#tpMusicHint').textContent='এই Drive ফাইলটি সরাসরি অডিও হিসেবে চালানো যাচ্ছে না। ফাইলের Sharing permission ও MP3/অডিও ফরম্যাট পরীক্ষা করো।'});
+ setupMusicDockGeometry(dock);
  return dock;
 }
+function setupMusicDockGeometry(dock){
+ var key='tplay_music_dock_geometry_v1',saved=null;
+ try{saved=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
+ if(saved&&typeof saved==='object'){
+  if(Number.isFinite(saved.left))dock.style.left=saved.left+'px';
+  if(Number.isFinite(saved.top))dock.style.top=saved.top+'px';
+  if(Number.isFinite(saved.width))dock.style.width=saved.width+'px';
+  if(Number.isFinite(saved.height))dock.style.height=saved.height+'px';
+  dock.style.right='auto';dock.style.bottom='auto';
+ }
+ function clamp(){
+  var r=dock.getBoundingClientRect(),w=Math.min(r.width,window.innerWidth-12),h=Math.min(r.height,window.innerHeight-12);
+  var left=Math.max(6,Math.min(r.left,window.innerWidth-w-6)),top=Math.max(6,Math.min(r.top,window.innerHeight-h-6));
+  dock.style.width=w+'px';dock.style.height=h+'px';dock.style.left=left+'px';dock.style.top=top+'px';dock.style.right='auto';dock.style.bottom='auto';
+ }
+ function save(){var r=dock.getBoundingClientRect();try{localStorage.setItem(key,JSON.stringify({left:Math.round(r.left),top:Math.round(r.top),width:Math.round(r.width),height:Math.round(r.height)}))}catch(e){}}
+ function dragStart(e){
+  if(e.target.closest('button'))return;
+  e.preventDefault();var r=dock.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,ox=r.left,oy=r.top;
+  dock.classList.add('is-dragging');
+  function move(ev){dock.style.left=Math.max(6,Math.min(ox+ev.clientX-sx,window.innerWidth-dock.offsetWidth-6))+'px';dock.style.top=Math.max(6,Math.min(oy+ev.clientY-sy,window.innerHeight-dock.offsetHeight-6))+'px';}
+  function up(){dock.classList.remove('is-dragging');document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);save();}
+  document.addEventListener('pointermove',move);document.addEventListener('pointerup',up,{once:true});
+ }
+ function resizeStart(e){
+  e.preventDefault();e.stopPropagation();var r=dock.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,ow=r.width,oh=r.height;
+  function move(ev){var maxW=window.innerWidth-r.left-6,maxH=window.innerHeight-r.top-6;dock.style.width=Math.max(280,Math.min(maxW,ow+ev.clientX-sx))+'px';dock.style.height=Math.max(230,Math.min(maxH,oh+ev.clientY-sy))+'px';}
+  function up(){document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);save();}
+  document.addEventListener('pointermove',move);document.addEventListener('pointerup',up,{once:true});
+ }
+ dock.querySelector('#tpMusicDragHandle').addEventListener('pointerdown',dragStart);
+ dock.querySelector('#tpMusicResize').addEventListener('pointerdown',resizeStart);
+ window.addEventListener('resize',clamp);
+ if(!saved){dock.style.left='auto';dock.style.top='auto';dock.style.right='18px';dock.style.bottom='18px';}
+}
+function updateMusicPauseButton(){
+ var dock=el('tpMusicDock');if(!dock)return;var audio=dock.querySelector('#tpMusicAudio'),btn=dock.querySelector('#tpMusicPause'),paused=!audio||audio.paused;
+ btn.textContent=paused?'▶':'Ⅱ';btn.title=paused?'Play':'Pause';btn.setAttribute('aria-label',paused?'Play music':'Pause music');btn.classList.toggle('is-paused',paused);
+}
+function toggleMusicPause(){
+ var audio=el('tpMusicAudio');if(!audio)return;
+ if(audio.paused){var p=audio.play();if(p&&p.catch)p.catch(function(){var h=el('tpMusicHint');if(h)h.textContent='Play শুরু হয়নি। Drive sharing permission ও ফাইল ফরম্যাট পরীক্ষা করো।'});}
+ else audio.pause();
+ updateMusicPauseButton();
+}
 function musicItems(){return items().filter(function(v){if(v.category!=='music')return false;try{var u=new URL(v.url);return u.hostname==='drive.google.com'&&u.pathname.indexOf('/file/d/')===0}catch(e){return false}})}
-function updateMusicDock(){var dock=ensureMusicDock(),list=musicItems(),x=items().find(function(v){return v.id===activeMusicId}),index=list.findIndex(function(v){return v.id===activeMusicId});dock.classList.toggle('is-playing',!!x);dock.querySelector('#tpMusicDockTitle').textContent=x?x.title+' · '+(x.badge||'Japanese Music'):'কোনো গান চলছে না';dock.querySelector('#tpMusicTrackCount').textContent=x?'গান '+(index+1)+' / '+list.length:'Japanese Music Playlist · '+list.length+' গান';dock.querySelector('#tpMusicHint').textContent=x?'গান/মিউজিক ভিডিও Drive player-এ চলছে। Pause ও Volume player-এর ভেতর থেকে নিয়ন্ত্রণ করো।':'একটি গান নির্বাচন করো।';dock.querySelector('#tpMusicPrev').disabled=list.length<2;dock.querySelector('#tpMusicNext').disabled=list.length<2}
-function loadBackgroundMusic(id){var x=items().find(function(v){return v.id===id&&v.category==='music'});if(!x)return;activeMusicId=id;var frame=ensureMusicDock().querySelector('#tpMusicFrame'),url=embed(x.url);frame.src=url+(url.indexOf('?')>=0?'&':'?')+'autoplay=1';updateMusicDock();render()}
+function updateMusicDock(){var dock=ensureMusicDock(),list=musicItems(),x=items().find(function(v){return v.id===activeMusicId}),index=list.findIndex(function(v){return v.id===activeMusicId});dock.classList.toggle('is-playing',!!x);dock.querySelector('#tpMusicDockTitle').textContent=x?x.title+' · '+(x.badge||'Japanese Music'):'কোনো গান চলছে না';dock.querySelector('#tpMusicTrackCount').textContent=x?'গান '+(index+1)+' / '+list.length:'Japanese Music Playlist · '+list.length+' গান';dock.querySelector('#tpMusicHint').textContent=x?'গান চলছে। Pause দিয়ে সাময়িক থামাও; প্লেয়ার সরানো বা ছোট-বড় করলেও গান চলবে।':'একটি গান নির্বাচন করো।';dock.querySelector('#tpMusicPrev').disabled=list.length<2;dock.querySelector('#tpMusicNext').disabled=list.length<2;updateMusicPauseButton()}
+function loadBackgroundMusic(id){var x=items().find(function(v){return v.id===id&&v.category==='music'});if(!x)return;activeMusicId=id;var audio=ensureMusicDock().querySelector('#tpMusicAudio'),m=String(x.url||'').match(/\/file\/d\/([^/]+)/);if(!m){el('tpMusicHint').textContent='এই গানটির Google Drive file ID পাওয়া যায়নি।';return;}var src='https://drive.google.com/uc?export=download&id='+encodeURIComponent(m[1]);if(audio.dataset.trackId!==m[1]){audio.pause();audio.dataset.trackId=m[1];audio.src=src;audio.load();}updateMusicDock();var promise=audio.play();if(promise&&promise.catch)promise.catch(function(){var hint=el('tpMusicHint');if(hint)hint.textContent='অটো-প্লে ব্লক হয়েছে অথবা Drive ফাইলটি সরাসরি অডিও দিচ্ছে না। ▶ Play চাপো; প্রয়োজনে Sharing permission পরীক্ষা করো।'});render()}
 function stepBackgroundMusic(direction){var list=musicItems();if(!list.length)return;var index=list.findIndex(function(v){return v.id===activeMusicId});if(index<0){index=direction>0?-1:0}var next=(index+direction+list.length)%list.length;loadBackgroundMusic(list[next].id)}
-function stopBackgroundMusic(){activeMusicId=null;var frame=el('tpMusicFrame');if(frame)frame.src='about:blank';var dock=el('tpMusicDock');if(dock){dock.classList.remove('is-playing');dock.querySelector('#tpMusicDockTitle').textContent='মিউজিক বন্ধ';}if(el('tusherPlayRoot'))render()}
+function stopBackgroundMusic(){activeMusicId=null;var audio=el('tpMusicAudio');if(audio){audio.pause();audio.currentTime=0;}var dock=el('tpMusicDock');if(dock){dock.classList.remove('is-playing');dock.querySelector('#tpMusicDockTitle').textContent='মিউজিক বন্ধ';updateMusicPauseButton();}if(el('tusherPlayRoot'))render()}
 function closeMusicDock(){stopBackgroundMusic();var dock=el('tpMusicDock');if(dock)dock.classList.remove('is-playing','is-visible')}
 function toggleBackgroundMusic(id){if(activeMusicId===id){stopBackgroundMusic();return}loadBackgroundMusic(id)}
 function showDetail(id){var x=items().find(function(v){return v.id===id});if(!x)return;detailId=id;el('tpDetailCategory').textContent=catName(x.category)+' · '+(x.language||'Japanese');el('tpDetailTitle').textContent=x.title;el('tpDetailMeta').textContent=[x.year,x.genre,x.duration].filter(Boolean).join(' · ');el('tpDetailDescription').textContent=x.description||'এই শিরোনামের বিস্তারিত তথ্য এখনো যোগ করা হয়নি।';var b=el('tpDetailBackdrop');b.style.backgroundImage=x.backdrop?'linear-gradient(0deg,#101722,transparent),url("'+x.backdrop.replace(/"/g,'')+'")':'';var fav=store('favorites',[]).indexOf(id)>=0;el('tpDetailFav').textContent=fav?'♥ Added to My List':'＋ Add to My List';el('tpDetailModal').classList.add('open')}

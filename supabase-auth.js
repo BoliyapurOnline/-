@@ -5,7 +5,7 @@
   const SUPABASE_URL = 'https://fqberthfsphbcbalmrit.supabase.co';
   // Always return authentication flows to the published GitHub Pages site,
   // never to localhost or an editor preview origin.
-  const APP_URL = 'https://boliyapuronline.github.io/-/';
+  const APP_URL = 'https://boliyapur.github.io/-/';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZxYmVydGhmc3BoYmNiYWxtcml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzU0ODgsImV4cCI6MjExMzcxMTQ4OH0.2Wo8dwu4B9-FCUZOSVeh2mdLbURCpbJP7k_CPD-hPLQ';
   const TABLE = 'user_private_data';
   const SYNC_KEYS = [
@@ -95,26 +95,24 @@
     document.head.appendChild(style);
     const modal=document.createElement('div');modal.id='academyAuthModal';modal.innerHTML=`
       <div class="academy-auth-card" role="dialog" aria-modal="true" aria-labelledby="academyAuthTitle">
-        <div class="academy-auth-head"><div><h2 id="academyAuthTitle">🇯🇵 Your Academy Account</h2><p>তোমার Notes ও Learning Progress নিজের অ্যাকাউন্টে নিরাপদে রাখো।</p></div><button class="academy-auth-close" id="academyAuthClose" aria-label="Close">×</button></div>
+        <div class="academy-auth-head"><div><h2 id="academyAuthTitle">🇯🇵 Tusher Nihongo Academy</h2><p>নিজের Gmail/Google Account দিয়ে নিরাপদে প্রবেশ করো। আলাদা Academy password লাগবে না।</p></div><button class="academy-auth-close" id="academyAuthClose" aria-label="Close">×</button></div>
         <div id="academyAuthSignedOut">
-          <div class="academy-auth-tabs"><button type="button" id="academyLoginTab" class="active">Login</button><button type="button" id="academySignupTab">Create Account</button></div>
-          <form id="academyAuthForm">
-            <label class="academy-auth-field">Email address<input id="academyAuthEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-            <label class="academy-auth-field">Password<input id="academyAuthPassword" type="password" minlength="6" autocomplete="current-password" required placeholder="কমপক্ষে ৬ অক্ষর"></label>
-            <button class="academy-auth-primary" id="academyAuthSubmit" data-auth-submit data-label="Login" type="submit">Login</button>
-          </form>
-          <button class="academy-auth-link" type="button" id="academyForgotPassword">পাসওয়ার্ড ভুলে গেছ?</button>
-          <div class="academy-auth-divider">অথবা</div>
           <button class="academy-auth-google" type="button" id="academyGoogleLogin">🌐 Continue with Google</button>
-          <p class="academy-auth-foot">Google Login চালাতে Supabase Dashboard-এ Google Provider ও OAuth credentials চালু করতে হবে। Email Login/Signup আলাদাভাবে কাজ করবে।</p>
+          <p class="academy-auth-foot">Google-এর নিরাপদ Sign-in পেজে তোমার Gmail নির্বাচন করো। এই ওয়েবসাইট তোমার Google password দেখতে বা সংরক্ষণ করে না। প্রথমবার প্রবেশ করলে অ্যাকাউন্ট তৈরি হবে।</p>
         </div>
         <div id="academyAuthSignedIn" hidden>
-          <div class="academy-auth-account"><strong>My Academy Account</strong><small>ব্যক্তিগত অ্যাকাউন্ট · Cloud sync enabled</small></div>
-          <p class="academy-auth-foot">এই অ্যাকাউন্টের Notes ও Learning Progress অন্য ব্যবহারকারীর অ্যাকাউন্ট থেকে আলাদা থাকবে।</p>
+          <div class="academy-auth-account"><strong>My Academy Account</strong><small>ব্যক্তিগত অ্যাকাউন্ট · Cloud sync</small></div>
+          <p class="academy-auth-foot">তোমার Notes ও Learning Progress এই Google Account-এর সঙ্গে যুক্ত থাকবে।</p>
           <div class="academy-auth-actions"><button class="academy-auth-primary" type="button" id="academySyncNow">↻ Sync now</button><button class="academy-auth-google" type="button" id="academySignOut">Log out</button></div>
         </div>
         <p id="academyAuthStatus" role="status" aria-live="polite"></p>
       </div>`;
+    document.body.appendChild(modal);
+    $('academyAuthClose').addEventListener('click',closeModal);
+    modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+    $('academyGoogleLogin').addEventListener('click',googleLogin);
+    $('academySignOut').addEventListener('click',signOut);
+    $('academySyncNow').addEventListener('click',()=>syncUserData(true));
     document.body.appendChild(modal);
     $('academyAuthClose').addEventListener('click',closeModal);
     modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});

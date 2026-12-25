@@ -29,6 +29,7 @@ jobs:
           node --check data.js
           node --check reference-sectors.js
           node --check drive-sync.js
+          node --check premium-entry.js
           node --check n5-mock-sets.js
           node --check kanji-data.js
           python - <<'PY'

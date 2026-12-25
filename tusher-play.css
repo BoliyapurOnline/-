@@ -74,3 +74,12 @@
 .tp-music-controls .tp-music-pause{width:38px;height:38px;padding:0;border:1px solid #b99354;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f0d49d,#b88b4c);color:#17120a;font:800 17px Arial,sans-serif;cursor:pointer;box-shadow:0 3px 12px #0005}
 .tp-music-controls .tp-music-pause:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .tp-music-controls .tp-music-pause.is-paused{background:linear-gradient(145deg,#34483d,#172720);color:#f8e8c8;border-color:#756344}
+
+/* Drive-native music/video player: use the source player's own pause and volume controls */
+.tp-music-dock{width:min(390px,calc(100vw - 28px));}
+.tp-music-dock iframe{display:block;width:100%;height:190px;border:0;border-radius:10px;background:#080b12}
+.tp-music-dock .tp-music-controls{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);align-items:center;gap:8px;margin:10px 0}
+.tp-music-dock .tp-music-controls .tp-music-stop{width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center}
+.tp-music-dock .tp-music-hint{margin:7px 0 2px}
+.tp-music-dock audio,.tp-music-dock .tp-volume-row{display:none!important}
+@media(max-width:520px){.tp-music-dock iframe{height:170px}}

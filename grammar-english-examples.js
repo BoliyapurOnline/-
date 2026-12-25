@@ -1,14 +1,17 @@
-/* Original English example translations aligned to the 149 Bengali grammar cards. */
+/* One-to-one English translations of the Japanese example sentences in grammar-premium-bengali.js.
+ * Each index matches the same lesson/point order. The English sentence translates the Japanese model sentence,
+ * rather than merely illustrating a related grammar pattern.
+ */
 (function(){
 "use strict";
 const examples=[
   "I am a student.",
   "I am not a teacher.",
-  "Mr. Tanaka is a student, too.",
+  "Mr. Tanaka is also a student.",
   "This is my book.",
   "This is a dictionary.",
   "This book is interesting.",
-  "This is a Japanese-language book.",
+  "This is a book about the Japanese language.",
   "The restroom is over there.",
   "Where is the reception desk?",
   "I get up at seven every morning.",
@@ -53,11 +56,11 @@ const examples=[
   "I brush my teeth before going to bed.",
   "I have climbed Mount Fuji before.",
   "On my days off, I watch movies, read books, and do things like that.",
-  "I have become a little better at Japanese.",
+  "My Japanese has improved a little.",
   "I will go to school tomorrow.",
   "I did not study yesterday.",
   "I think it will rain tomorrow.",
-  "The teacher said that there is a test tomorrow.",
+  "The teacher said that there would be a test tomorrow.",
   "It will probably be sunny tomorrow.",
   "This is the car that I bought.",
   "I met someone who works in Japan.",
@@ -68,15 +71,15 @@ const examples=[
   "If I have time, I will watch a movie.",
   "Even if it rains, I will go to work.",
   "If you are going to Japan, let's prepare early.",
-  "Actually, I have an exam tomorrow.",
+  "Actually, I have a test tomorrow.",
   "Could you explain it one more time?",
   "Where should I buy a ticket?",
   "I can speak Japanese.",
   "I can see the sea from here.",
-  "I will drink only water today.",
+  "I will drink nothing but water today.",
   "I study while listening to music.",
   "My father goes for a walk every morning.",
-  "This hotel is cheap, clean, and convenient.",
+  "This hotel is inexpensive, clean, and convenient.",
   "The door is open.",
   "I have unfortunately forgotten my wallet.",
   "A calendar has been put up on the wall.",
@@ -90,22 +93,22 @@ const examples=[
   "Danger! Run!",
   "It says 'No Smoking' here.",
   "Mr. Tanaka said that he would come tomorrow.",
-  "Please write it exactly as the teacher said.",
+  "Please write it just as the teacher said.",
   "I go to the gym after work.",
   "I went out without eating breakfast.",
-  "If it is cheap, I will buy this.",
+  "If it is inexpensive, I will buy this.",
   "What should I do?",
-  "If you are talking about a car, this shop is a good choice.",
+  "If you mean a car, this shop is a good choice.",
   "I take notes so that I will not forget.",
   "I have become able to read hiragana.",
-  "I make an effort to speak Japanese every day.",
+  "I try to speak Japanese every day.",
   "I was praised by my teacher.",
-  "I got caught in the rain.",
+  "I was caught in the rain.",
   "This wine is made from grapes.",
   "Swimming is fun.",
   "I forgot to turn off the light.",
   "What I like is music.",
-  "I missed school because I was sick.",
+  "I missed school because I was ill.",
   "I will go to bed now because I have to get up early tomorrow.",
   "I met a friend on my way home.",
   "I have not decided where to go yet.",
@@ -124,11 +127,11 @@ const examples=[
   "This pen is easy to write with.",
   "I will make the room clean.",
   "In the event of an earthquake, please go outside.",
-  "Although it is cheap, nobody buys it.",
+  "Although it is inexpensive, nobody buys it.",
   "I am just about to leave now.",
   "I have only just returned home.",
   "Mr. Tanaka should have arrived by now.",
-  "I heard that it will rain tomorrow.",
+  "I hear that it will rain tomorrow.",
   "It seems to be quiet outside.",
   "There is a pleasant smell.",
   "The teacher made the student read a book.",
@@ -144,20 +147,21 @@ const examples=[
   "I received a book from my friend.",
   "This room is not spacious.",
   "I stayed in Japan for two weeks.",
-  "Which do you like better, coffee or tea?",
-  "I like apples the best among all fruits.",
+  "Which do you prefer, coffee or tea?",
+  "I like apples best of all fruits.",
   "You do not have to come tomorrow.",
   "My hobby is taking photographs.",
   "Are you free today? Yes, I am.",
   "My friend taught me Japanese.",
-  "My friend carried my bag for me."
+  "My friend carried my luggage for me."
 ];
 const lessons=window.TNA_PREMIUM_GRAMMAR?.lessons||{};
 let i=0,missing=[];
 Object.keys(lessons).sort((a,b)=>Number(a)-Number(b)).forEach(k=>{
  const points=lessons[k]?.points||[];
- points.forEach(p=>{if(examples[i])p.english=examples[i];else missing.push(i+1);i++;});
+ points.forEach(p=>{p.english=examples[i]||"";if(!examples[i])missing.push({lesson:Number(k),point:i+1});i++;});
 });
 window.TNA_GRAMMAR_ENGLISH_EXAMPLE_COUNT=i;
 window.TNA_GRAMMAR_ENGLISH_EXAMPLE_MISSING=missing;
+window.TNA_GRAMMAR_ENGLISH_EXAMPLE_AUDIT={expected:149,assigned:i,missing:missing.length,oneToOne:i===149&&missing.length===0};
 })();

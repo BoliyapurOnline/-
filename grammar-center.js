@@ -45,6 +45,49 @@ function saveProgress(obj){try{localStorage.setItem("tna_gc_completed_v2",JSON.s
 window.tnaGcToggle=function(id){const el=document.getElementById(id);if(!el)return;el.classList.toggle("is-open");const b=document.querySelector('[data-gc-toggle="'+id+'"]');if(b)b.setAttribute("aria-expanded",el.classList.contains("is-open")?"true":"false")};
 window.tnaGcMark=function(n){const p=progress();p[n]=!p[n];saveProgress(p);render()};
 window.tnaGcSector=function(n){const input=document.getElementById("grammarCenterSearch");if(input)input.value="";window.__tnaGcSector=n;render()};
+
+function lessonVocabulary(n){
+ const lesson=window.JAPANESE_DATA?.lessons?.find(x=>Number(x.number)===Number(n));
+ if(!lesson||!Array.isArray(lesson.entries))return [];
+ return lesson.entries.map((entry,index)=>{
+  const lines=(entry?.lines||[]).map(x=>String(x||"").trim()).filter(Boolean);
+  const v=entry?.vocab||{};
+  const first=lines[0]||"";
+  if(!v.japanese&&!/^\s*[0-9০-৯]+[.)।]/.test(first))return null;
+  let japanese=v.japanese||"",reading=v.reading||"",romaji=v.romaji||"",english=v.english||"",bangla=v.bangla||"";
+  if(!japanese){
+   const raw=first.replace(/^\s*[0-9০-৯]+[.)।]\s*/,"").trim();
+   const parts=raw.split(/\s+[—–]\s+/);
+   const head=(parts.shift()||raw).trim();
+   english=english||parts[0]||"";
+   bangla=bangla||parts.slice(1).join(" — ")||"";
+   japanese=head.replace(/\s*\[[^\]]+\]/g,"").replace(/\s*\([^)]*\)/g,"").trim()||head;
+   const paren=head.match(/[（(]([^）)]+)[）)]/);
+   if(paren){
+    const inner=paren[1].split(/[／/]/).map(x=>x.trim());
+    const kana=inner.find(x=>/[ぁ-ゖァ-ヺ]/.test(x));
+    const latin=inner.find(x=>/[A-Za-z]/.test(x));
+    reading=reading||kana||"";
+    romaji=romaji||latin||"";
+    if(!/[ぁ-ゖァ-ヺ一-龯]/.test(japanese))japanese=head.split(/[（(]/)[0].trim();
+   }
+   if(!reading){const cue=head.match(/\[([^\]]+)\]/);if(cue)reading=cue[1];}
+  }
+  const explanation=lines.find(x=>/^(?:🔹\s*)?ব্যাখ্যা[:：]/.test(x))?.replace(/^(?:🔹\s*)?ব্যাখ্যা[:：]\s*/,"")||lines.slice(1).find(x=>x.length>12&&!/^(?:🔹\s*)?(?:ব্যবহার|উদাহরণ|অর্থ|মনে রাখো)[:：]/.test(x))||"";
+  let example=lines.find(x=>/^(?:🔹\s*)?ব্যবহার[:：]/.test(x))?.replace(/^(?:🔹\s*)?ব্যবহার[:：]\s*/,"")||"";
+  if(!example){const ex=lines.find(x=>/^(?:উদাহরণ|Example)[:：]/i.test(x));if(ex)example=ex.replace(/^(?:উদাহরণ|Example)[:：]\s*/i,"");}
+  if(!example){const j=lines.findIndex(x=>/^(?:🔹\s*)?ব্যবহার[:：]/.test(x));if(j>=0)example=lines.slice(j+1,j+3).join(" ");}
+  let translation=lines.find(x=>/^(?:—|অর্থ[:：])/.test(x))||"";
+  translation=translation.replace(/^অর্থ[:：]\s*/,"").replace(/^—\s*/,"");
+  const tip=lines.find(x=>/^(?:💡\s*)?মনে রাখো[:：]/.test(x))?.replace(/^(?:💡\s*)?মনে রাখো[:：]\s*/,"")||"";
+  return {id:index,japanese,reading,romaji,english,bangla,explanation,example,translation,tip};
+ }).filter(Boolean);
+}
+function vocabularyHTML(n){
+ const words=lessonVocabulary(n);if(!words.length)return "";
+ const id="tnaGcVocab"+n;
+ return '<section class="tna-gc-vocab"><div class="tna-gc-vocab-head"><div><span>📚 LESSON VOCABULARY · শব্দভান্ডার</span><h5>এই Lesson-এর প্রয়োজনীয় শব্দ</h5><p>শব্দে ক্লিক করে ব্যাখ্যা, ব্যবহার ও উদাহরণ দেখো।</p></div><strong>'+words.length+'<small>WORDS</small></strong></div><div class="tna-gc-vocab-grid">'+words.map((w,i)=>'<details class="tna-gc-vocab-card"><summary><span class="tna-gc-vocab-no">'+String(i+1).padStart(2,"0")+'</span><span class="tna-gc-vocab-main"><b class="jp">'+esc(w.japanese||"শব্দ")+'</b>'+(w.reading?'<small>よみ · '+esc(w.reading)+'</small>':'')+'<em>'+esc(w.bangla||w.english||"অর্থ দেখো")+'</em></span><span class="tna-gc-vocab-arrow">＋</span></summary><div class="tna-gc-vocab-body">'+(w.romaji?'<p><b>Romaji:</b> '+esc(w.romaji)+'</p>':'')+(w.english?'<p><b>English:</b> '+esc(w.english)+'</p>':'')+(w.bangla?'<p><b>বাংলা অর্থ:</b> '+esc(w.bangla)+'</p>':'')+(w.explanation?'<p><b>🔍 ব্যাখ্যা:</b> '+esc(w.explanation)+'</p>':'')+(w.example?'<p><b>🗣️ ব্যবহার:</b> <span class="jp">'+esc(w.example)+'</span></p>':'')+(w.translation?'<p><b>বাংলা অনুবাদ:</b> '+esc(w.translation)+'</p>':'')+(w.tip?'<p class="tna-gc-vocab-tip">💡 '+esc(w.tip)+'</p>':'')+'</div></details>').join("")+'</div></section>';
+}
 function pointHTML(p,i){
  return '<article class="tna-gc-point"><div class="tna-gc-point-top"><span class="tna-gc-point-no">GRAMMAR '+String(i+1).padStart(2,"0")+'</span><span class="tna-gc-point-tag">KEY PATTERN</span></div><h5>'+esc(p.pattern)+'</h5><p class="tna-gc-meaning">'+esc(p.meaning)+'</p><div class="tna-gc-formula"><small>গঠন / FORMULA</small><code>'+esc(p.formula)+'</code></div><div class="tna-gc-example"><div class="tna-gc-example-label">JAPANESE EXAMPLE · 日本語</div><div class="tna-gc-jp">'+esc(p.kanji||p.kana)+'</div><div class="tna-gc-kana">'+esc(p.kana)+'</div><div class="tna-gc-romaji">'+esc(p.romaji)+'</div><div class="tna-gc-english"><span>ENGLISH EXAMPLE</span><p>'+esc(p.english||"English example is being prepared.")+'</p></div><div class="tna-gc-translation"><span>বাংলা অর্থ</span><p>'+esc(p.bn)+'</p></div></div><div class="tna-gc-breakdown"><b>🔍 বাক্য ভেঙে বোঝো</b><p>'+esc(p.breakdown)+'</p></div><div class="tna-gc-tip"><b>💡 Sensei Tip</b><p>'+esc(p.tip)+'</p></div></article>';
 }
@@ -62,7 +105,7 @@ function render(){
    const searchText=["lesson "+n,"lesson "+String(n).padStart(2,"0"),sec.title,sec.bn,sec.desc,sec.level,pack?.intro,keypoints.join(" "),points.map(p=>[p.pattern,p.meaning,p.formula,p.kana,p.kanji,p.romaji,p.english,p.bn,p.breakdown,p.tip].join(" ")).join(" ")].join(" ").toLocaleLowerCase();
    if(q&&!searchText.includes(q))return "";
    const cardId="tnaGcLesson"+n;
-   const expanded=points.length?'<div class="tna-gc-classroom"><div class="tna-gc-classroom-intro"><span>বাংলা Grammar Class · '+String(n).padStart(2,"0")+'</span><p>'+esc(pack?.intro||"এই Lesson-এর Grammar Point উদাহরণসহ শিখে নাও।")+'</p></div>'+points.map(pointHTML).join("")+'</div>':'<div class="tna-gc-no-detail">এই Lesson-এর বিস্তারিত বাংলা ব্যাখ্যা প্রস্তুত হচ্ছে।</div>';
+   const vocab=vocabularyHTML(n); const expanded=points.length?'<div class="tna-gc-classroom"><div class="tna-gc-classroom-intro"><span>বাংলা Grammar Class · '+String(n).padStart(2,"0")+'</span><p>'+esc(pack?.intro||"এই Lesson-এর Grammar Point উদাহরণসহ শিখে নাও।")+'</p></div>'+vocab+points.map(pointHTML).join("")+'</div>':'<div class="tna-gc-classroom">'+vocab+'<div class="tna-gc-no-detail">এই Lesson-এর বিস্তারিত Grammar ব্যাখ্যা প্রস্তুত হচ্ছে।</div></div>';
    return '<article class="tna-gc-lesson '+(done[n]?"is-done":"")+'"><div class="tna-gc-lesson-head"><div><span class="tna-gc-number">LESSON '+String(n).padStart(2,"0")+'</span><span class="tna-gc-level">'+item.level+'</span></div><button class="tna-gc-complete" onclick="tnaGcMark('+n+')" title="পড়া শেষ চিহ্নিত করো">'+(done[n]?"✓ সম্পন্ন":"○ Mark complete")+'</button></div><h4>'+esc(keypoints[0]||("Lesson "+n))+'</h4><div class="tna-gc-keypoints">'+keypoints.map((x,i)=>'<div><span>'+(i+1)+'</span>'+esc(x)+'</div>').join("")+'</div><button class="tna-gc-expand" data-gc-toggle="'+cardId+'" aria-expanded="false" onclick="tnaGcToggle(\''+cardId+'\')"><span>বাংলা ব্যাখ্যা ও Example শিখি</span><b>＋</b></button><div id="'+cardId+'" class="tna-gc-expanded">'+expanded+'</div><button type="button" class="tna-gc-full" onclick="switchView(\'lessons\');goToLesson('+(n-1)+')">পূর্ণ Grammar Unit ও Quiz খোলো <span>→</span></button></article>';
   }).filter(Boolean).join("");
   if(q&&!visible)return "";
@@ -73,6 +116,31 @@ function render(){
 }
 window.renderGrammarCenter=render;window.TNA_GRAMMAR_SECTORS=sectors;
 const style=document.createElement("style");style.textContent=`
+.tna-gc-vocab{margin:16px 0 20px;padding:17px;border:1px solid #e6e1d7;border-radius:17px;background:linear-gradient(145deg,#fffdf8,#f7f9fc)}
+.tna-gc-vocab-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}
+.tna-gc-vocab-head span{font:800 10px/1.4 Arial,sans-serif;letter-spacing:1.5px;color:#9a7538}
+.tna-gc-vocab-head h5{font-size:19px;margin:4px 0;color:#203252}
+.tna-gc-vocab-head p{font-size:13px;color:#66758e;margin:0}
+.tna-gc-vocab-head>strong{display:grid;place-items:center;min-width:56px;min-height:56px;border-radius:14px;background:#f2ead8;color:#263858;font-size:22px}
+.tna-gc-vocab-head>strong small{font:800 8px Arial,sans-serif;letter-spacing:1px;color:#987747}
+.tna-gc-vocab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tna-gc-vocab-card{min-width:0;border:1px solid #e6e9ee;border-radius:12px;background:#fff;overflow:hidden}
+.tna-gc-vocab-card summary{display:flex;align-items:center;gap:10px;padding:11px;cursor:pointer;list-style:none}
+.tna-gc-vocab-card summary::-webkit-details-marker{display:none}
+.tna-gc-vocab-no{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:8px;background:#f3efe5;color:#8e7142;font-size:11px;font-weight:800}
+.tna-gc-vocab-main{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+.tna-gc-vocab-main b{font-size:20px;color:#1c3153;overflow-wrap:anywhere}
+.tna-gc-vocab-main small{font-size:11px;color:#718097}
+.tna-gc-vocab-main em{font-style:normal;font-size:13px;color:#28624f;font-weight:700}
+.tna-gc-vocab-arrow{color:#9b7a43;font-size:18px}
+.tna-gc-vocab-card[open] .tna-gc-vocab-arrow{transform:rotate(45deg)}
+.tna-gc-vocab-body{padding:0 13px 12px;border-top:1px solid #edf0f2}
+.tna-gc-vocab-body p{font-size:13px;line-height:1.7;color:#46536a;margin:9px 0 0;overflow-wrap:anywhere}
+.tna-gc-vocab-body b{color:#263b5d}
+.tna-gc-vocab-body .jp{font-size:16px;color:#193c76}
+.tna-gc-vocab-tip{padding:8px 10px;border-radius:9px;background:#f8f3e8;color:#785e30!important}
+@media(max-width:680px){.tna-gc-vocab{padding:12px}.tna-gc-vocab-grid{grid-template-columns:1fr}.tna-gc-vocab-main b{font-size:18px}}
+
 .tna-gc-english{margin:13px 0 0;padding:13px 14px;border:1px solid #e6d8b8;border-left:3px solid #bd9858;border-radius:11px;background:linear-gradient(110deg,#fffaf0,#fff 72%);color:#263653}
 .tna-gc-english>span,.tna-gc-translation>span{display:block;margin-bottom:5px;font:800 9px/1.4 Arial,sans-serif;letter-spacing:1.5px;color:#9a7538}
 .tna-gc-english p,.tna-gc-translation p{margin:0;font:600 15px/1.6 Georgia,'Times New Roman',serif;color:#23314c}

@@ -207,7 +207,8 @@ function fallbackToDrivePreview(){
  audio.pause();audio.style.display='none';audio.controls=false;
  var frame=dock.querySelector('#tpMusicDrivePreview');frame.src='https://drive.google.com/file/d/'+m[1]+'/preview?autoplay=1';frame.style.display='block';
  var pause=dock.querySelector('#tpMusicPause');pause.disabled=true;pause.style.display='none';
- dock.querySelector('#tpMusicHint').textContent='এই ফাইলের সরাসরি Audio Stream Drive দেয়নি। Google Drive-এর নিজস্ব Player চালু হয়েছে—Pause/Play তার Player-এর ভেতর থেকে নিয়ন্ত্রণ করো।';
+ frame.style.height='160px';
+ dock.querySelector('#tpMusicHint').textContent='এই গানের ক্ষেত্রে Google Drive-এর নিজস্ব Player চলছে। গান থামাতে নিচের Drive Player-এর ▶/Ⅱ Pause বোতাম চাপো; আবার চালাতে একই বোতাম চাপো। এই মোডে বাইরের Pause বোতাম কাজ করে না।';
 }
 function toggleMusicPause(){
  var audio=el('tpMusicAudio'),frame=el('tpMusicDrivePreview');if(!audio)return;

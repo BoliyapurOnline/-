@@ -55,7 +55,8 @@ jobs:
           audit = SiteAudit()
           audit.feed(html)
           for asset in audit.local_assets:
-              if not asset.startswith(("http://", "https://", "//", "#")) and not Path(asset).is_file():
+              asset_path = asset.split("?", 1)[0].split("#", 1)[0]
+              if not asset.startswith(("http://", "https://", "//", "#")) and not Path(asset_path).is_file():
                   raise SystemExit("Missing local script or linked asset: " + asset)
           duplicates = sorted({item for item in audit.ids if audit.ids.count(item) > 1})
           if duplicates:

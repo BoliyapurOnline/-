@@ -58,11 +58,20 @@ groups.forEach((g,gi)=>g[1].forEach((x,pi)=>{
  points.push(point);
 }));
 points.forEach((p,i)=>{
- const distract=[points[(i+1)%points.length].pattern,points[(i+7)%points.length].pattern,points[(i+13)%points.length].pattern];
- for(let k=0;k<5;k++){
+ const groupStart=Math.floor(i/4)*4;
+ const distract=points.slice(groupStart,groupStart+4).filter((x,j)=>x.id!==p.id).map(x=>x.pattern);
+ const sentence=p.examples[0][0];
+ const prompts=[
+  {type:"meaning",question:"“"+p.meaning+"” অর্থ প্রকাশ করতে কোন grammar ব্যবহার করবে?"},
+  {type:"context",question:"বাক্যটি দেখো:「"+sentence+"」\nএই বাক্যে কোন grammar pattern ব্যবহৃত হয়েছে?"},
+  {type:"usage",question:"কোন pattern-এর ব্যবহার হলো: "+p.usage[0]+"?"},
+  {type:"formation",question:"「"+p.formation[0]+"」 — এই গঠনটি কোন grammar pattern-এর?"},
+  {type:"distinction",question:"নিচের ব্যাখ্যা/পার্থক্যটি কোন pattern-এর জন্য প্রযোজ্য? "+p.caution[0]}
+ ];
+ prompts.forEach((item,k)=>{
   const shift=quiz.length%4,opts=[p.pattern,...distract],rot=opts.slice(shift).concat(opts.slice(0,shift));
-  quiz.push({id:"N3-Q"+String(quiz.length+1).padStart(3,"0"),question:["“"+p.meaning+"” বোঝাতে কোন pattern ব্যবহার হয়?","কোন pattern-এর গঠন সঠিক: "+p.pattern+"?","কোন grammar point-টি এই ব্যবহার বোঝায়: "+p.usage[0]+"?","নিচের কোন pattern-টি “"+p.meaning+"” অর্থ প্রকাশ করে?","কোন pattern-এর ব্যাখ্যা: "+p.explanation.slice(0,85)+"…"][k],options:rot,answer:(4-shift)%4,explanation:p.pattern+" — "+p.meaning+"। "+p.caution[0],type:"mcq"});
- }
+  quiz.push({id:"N3-Q"+String(quiz.length+1).padStart(3,"0"),question:item.question,options:rot,answer:(4-shift)%4,explanation:p.pattern+" — "+p.meaning+"। "+p.explanation+" "+p.caution[0],type:item.type});
+ });
 });
 DATA.n3.details=groups.map((g,i)=>({id:"N3-S"+(i+1),name:g[0],points:points.slice(i*4,i*4+4)}));
 DATA.n3.points=points;DATA.n3.quiz=quiz;

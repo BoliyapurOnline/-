@@ -121,12 +121,24 @@ function minimizeMusicDock(){
 }
 function expandMusicDock(){
  var dock=el('tpMusicDock'),bubble=el('tpMusicBubble');if(!dock||!bubble)return;
- var r=bubble.getBoundingClientRect(),rightSide=r.left+ r.width/2>window.innerWidth/2;
- var left=rightSide?r.right-dock.offsetWidth:r.left;
- dock.style.left=Math.max(6,Math.min(left,window.innerWidth-dock.offsetWidth-6))+'px';
- dock.style.top=Math.max(6,Math.min(r.top-12,window.innerHeight-dock.offsetHeight-6))+'px';
+ /* Reveal first: a display:none dock has zero dimensions, so never position it while hidden. */
+ dock.classList.remove('is-minimized');dock.classList.add('is-playing','is-visible');
+ bubble.classList.remove('is-visible');
+ var vw=window.innerWidth,vh=window.innerHeight;
+ var maxW=Math.max(180,vw-12),maxH=Math.max(180,vh-12);
+ var targetW=Math.min(390,maxW),targetH=Math.min(310,maxH);
+ dock.style.boxSizing='border-box';
+ dock.style.width=targetW+'px';dock.style.height=targetH+'px';
+ dock.style.minWidth=Math.min(280,maxW)+'px';dock.style.minHeight=Math.min(230,maxH)+'px';
+ dock.style.maxWidth=maxW+'px';dock.style.maxHeight=maxH+'px';
+ var r=bubble.getBoundingClientRect(),dw=dock.getBoundingClientRect().width,dh=dock.getBoundingClientRect().height;
+ var rightSide=r.left+r.width/2>vw/2;
+ var left=rightSide?r.right-dw:r.left;
+ var top=r.top-12;
+ left=Math.max(6,Math.min(left,vw-dw-6));
+ top=Math.max(6,Math.min(top,vh-dh-6));
+ dock.style.left=left+'px';dock.style.top=top+'px';
  dock.style.right='auto';dock.style.bottom='auto';
- dock.classList.remove('is-minimized');dock.classList.add('is-playing','is-visible');bubble.classList.remove('is-visible');
 }
 function saveMusicBubblePosition(bubble){var r=bubble.getBoundingClientRect();try{localStorage.setItem('tplay_music_bubble_position_v1',JSON.stringify({left:Math.round(r.left),top:Math.round(r.top)}))}catch(e){}}
 function setupMusicBubbleDrag(bubble){

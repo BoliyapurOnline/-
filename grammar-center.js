@@ -1,79 +1,94 @@
-/* TUSHER NIHONGO ACADEMY — 5-sector Minna no Nihongo Grammar Center
- * Source curriculum supplied by the academy owner; lesson map is cross-linked to TNA_GRAMMAR.
- * Detailed lesson notes preserve the supplied Lesson 26–50 outline.
- */
-(function () {
-  "use strict";
-  const detailed = {
-    26:["V／い-adj／な-adj plain + んです; N + だ→な + んです (ব্যাখ্যা/প্রেক্ষাপট)","Vて-form いただけませんか (বিনীত অনুরোধ)","Vた-formら いいですか (পরামর্শ চাওয়া)","N は 好き／嫌い／上手／下手／あります (বিষয় হাইলাইট)"],
-    27:["Potential verbs ও বাক্যে ব্যবহার","見えます／聞こえます (স্বতঃস্ফূর্ত দেখা/শোনা)","できます; しか (শুধু—নেতিবাচকের সঙ্গে); Nは (contrast)"],
-    28:["Vます-stem ながら V2 (একসঙ্গে দুটি কাজ)","Vて-form います (অভ্যাস/পুনরাবৃত্তি)","Plain form し、plain form し、〜 (একাধিক কারণ/বৈশিষ্ট্য)","それで ও 〜とき + particle"],
-    29:["Vて-form います (অবস্থা)","Vて-form しまいました／しまいます (সম্পূর্ণতা/আক্ষেপ)","N (place) に 行きます／来ます／帰ります","それ／その／そう; ありました; どこかで／どこかに"],
-    30:["Vて-form あります (প্রস্তুত করে রাখা অবস্থা)","Vて-form おきます (আগে থেকে করে রাখা)","まだ + affirmative; とか; Particle + も"],
-    31:["Volitional form ও ব্যবহার","V dictionary／ない-form つもりです (ইচ্ছা/সংকল্প)","V dictionary form／Nの 予定です (পরিকল্পনা)","まだ Vて-form いません; 帰ります → 帰り"],
-    32:["Vた-form／ない-form ほうがいいです (উপদেশ)","Plain form でしょう (সম্ভাবনা/নিশ্চিতকরণ)","Plain form かもしれません (সম্ভাবনা)","Vます-form ましょう; Quantifier で; 何か心配なこと"],
-    33:["Imperative ও prohibitive forms","〜と書いてあります／〜と読みます; XはYという意味です","S (Plain form) と言っていました (পরোক্ষ উক্তি)","S (Plain form) と伝えていただけませんか (বার্তা পৌঁছে দেওয়ার অনুরোধ)"],
-    34:["V1た-form／Nの とおりに、V2 (যেভাবে বলা/করা হয়েছে)","V1た-form／Nの あとで、V2 (পরে)","V1て-form／ない-form ないで V2 (কাজের পদ্ধতি)"],
-    35:["Conditional ば-form তৈরি ও ব্যবহার","V conditional form + いいですか (পরামর্শ চাওয়া)","Nなら、〜; 〜はありませんか"],
-    36:["V dictionary／ない-form ように、V2 (লক্ষ্য/উদ্দেশ্য)","V dictionary form ようになります (অভ্যাস/অবস্থার পরিবর্তন)","V dictionary／ない-form ようにします (চেষ্টা/অভ্যাস গড়া)","Adverb রূপান্তর: 早い→早く; 上手な→上手に"],
-    37:["Passive verbs ও বাক্য কাঠামো","N1はN2に passive V; N1はN2にN3を passive V","সরাসরি ও পরোক্ষ/ভোগান্তিমূলক Passive","Nから／Nで つくります; N1のN2; この／その／あの N"],
-    38:["の as a nominaliser (ক্রিয়াকে Noun-সদৃশ করা)","V dictionary form のは／のが + adjective","V dictionary form のを忘れました","V plain form のを知っていますか; Plain form のはN2です"],
-    39:["〜て (で)、〜 (কারণ/পরিণতি)","Plain form ので、〜 (স্বাভাবিক/নরম কারণ)","途中で (পথিমধ্যে/মাঝপথে)"],
-    40:["Plain form か、〜 (প্রশ্নকে বাক্যের অংশ করা)","Plain form かどうか、〜 (কিনা তা)","Vて-form みます (চেষ্টা করে দেখা)","い-adj 〜さ; 〜でしょうか (বিনীত প্রশ্ন)"],
-    41:["Giving／receiving expressions ও actions (いただきます／くださいます ইত্যাদি)","Vて-form くださいませんか (বিনীত অনুরোধ)","Nに V (প্রাপক/লক্ষ্য চিহ্নিত করা)"],
-    42:["V dictionary form／Nの ために、〜 (উদ্দেশ্যে)","V dictionary form のに 〜 (ব্যবহার/কাজে লাগে)","Quantifier は／も; 〜によって (মাধ্যম/নির্ভরতা)"],
-    43:["〜そうです (দেখে মনে হওয়া / appearance)","Vて-form 来ます (করে আসা/পরিবর্তন)","Vて-form くれませんか (অনুরোধ)"],
-    44:["Vます-stem／い-adj／な-adj すぎます (অতিরিক্ত)","Vます-stem やすいです／にくいです (সহজ/কঠিন)","N1を 〜く／〜に／N2に します; Nにします (পরিবর্তন/পছন্দ নির্ধারণ)"],
-    45:["V／ない／た／Adj／Nの 場合は、〜 (ক্ষেত্রে)","Plain form なのに、〜 (সত্ত্বেও/অথচ)"],
-    46:["V dictionary／ている／た-form ところです (কাজের পর্যায়/ঠিক এখন)","Vた-form ばかりです (এইমাত্র ঘটেছে)","Plain form／Nの はずです (যুক্তিসঙ্গত প্রত্যাশা)"],
-    47:["Plain form そうです (শুনেছি / hearsay)","Plain form ようです (মনে হয় / অনুমান)","声／音／におい／味がします (ইন্দ্রিয়লব্ধ অনুভূতি)"],
-    48:["Causative verbs গঠন ও ব্যবহার (করানো/করতে দেওয়া)","Causative verb て-form いただけませんか (অনুমতিসহ বিনীত অনুরোধ)"],
-    49:["敬語 (Keigo) — সম্মানসূচক ভাষা","尊敬語 (Sonkeigo) — অন্যের কাজ/অবস্থানকে সম্মান দেখানো","সম্মানসূচক verb ও sentence style; 〜まして／〜ますので ব্যবহারের প্রসঙ্গ"],
-    50:["謙譲語 I & II (Kenjougo) — নিজের/নিজ দলের কাজ বিনয়ের সঙ্গে বলা","Humble verbs ও আনুষ্ঠানিক কথোপকথনে ব্যবহার"]
-  };
-  const sectors = [
-    {id:1,title:"Foundation & Everyday Basics",bn:"মৌলিক ভিত্তি ও দৈনন্দিন কথাবার্তা",range:"Lesson 1–12",level:"N5",desc:"মৌলিক বাক্য, পরিচয়, সংখ্যা, সময়, স্থান, দৈনন্দিন কাজ, adjective, অবস্থান ও তুলনা।",groups:["Lesson 1–5: পরিচিতি, সংখ্যা, সময়, স্থান ও যাতায়াত (〜は、〜も、〜の、〜ます)","Lesson 6–8: প্রস্তাব ও আমন্ত্রণ (〜ませんか、〜ましょう), অ্যাডভার্ব (いつも、ときどき、とても), な-adjective ও い-adjective","Lesson 9–10: পছন্দ-অপছন্দ, দক্ষতা, পরিমাণ (たくさん、すこし) ও অবস্থানের Noun","Lesson 11–12: Counter/পরিমাণ (みんな、ぜんぶで), অতীতের তুলনা (いちばん、ずっと、はじめて)"],start:1,end:12},
-    {id:2,title:"Core Verb Forms & Conditions",bn:"মূল Verb Form, কাজের ধারা ও শর্ত",range:"Lesson 13–25",level:"N5",desc:"ইচ্ছা, て-form, ない-form, Plain form, অভিজ্ঞতা, উদ্ধৃতি, দেওয়া-নেওয়া ও conditional pattern।",groups:["Lesson 13–14: ইচ্ছা ও উদ্দেশ্য (〜たいです、〜にいきます), সাহায্য ও অনুরোধ (〜ましょうか、〜てください、〜ています)","Lesson 15–16: অনুমতি ও নিষেধ (〜てもいいです、〜てはいけません), কাজের ধারাবাহিকতা (〜てから、〜て〜て)","Lesson 17–19: ない-form (〜ないでください、〜なければなりません、〜なくてもいいです), সামর্থ্য/শখ (〜ことができます、〜ことです、〜まえに), অভিজ্ঞতা (〜たことがあります、〜たり〜たり)","Lesson 20–25: Plain form, মতামত ও উদ্ধৃতি (〜とおもいます、〜といいます、〜でしょう), Noun modification, 〜とき, 〜と, দেওয়া-নেওয়া (〜てあげます／もらいます／くれます), শর্ত (〜たら、〜ても)"],start:13,end:25},
-    {id:3,title:"Nuance, Ability & Reporting",bn:"অর্থের সূক্ষ্মতা, সামর্থ্য ও অন্যের কথা বলা",range:"Lesson 26–33",level:"N4",desc:"ব্যাখ্যা, সম্ভাবনা, perception, একসঙ্গে কাজ, অবস্থা, প্রস্তুতি, পরিকল্পনা, উপদেশ ও indirect speech।",start:26,end:33},
-    {id:4,title:"Clauses, Purpose & Giving/Receiving",bn:"উপবাক্য, উদ্দেশ্য এবং দেওয়া-নেওয়া",range:"Lesson 34–42",level:"N4",desc:"Manner/sequence clause, conditional, পরিবর্তন, passive, nominalization, কারণ, embedded question ও purpose।",start:34,end:42},
-    {id:5,title:"Modality, Causative & Keigo",bn:"অনুমান, করানো এবং সম্মানসূচক ভাষা",range:"Lesson 43–50",level:"N4",desc:"দেখে অনুমান, অতিরিক্ততা, পরিস্থিতি, সময়ের পর্যায়, hearsay, causative এবং Keigo।",start:43,end:50}
-  ];
-  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const allLessons = () => window.TNA_GRAMMAR?.lessonMap || [];
-  function render() {
-    const host = document.getElementById("grammarCenterContent");
-    if (!host) return;
-    const q = (document.getElementById("grammarCenterSearch")?.value || "").trim().toLocaleLowerCase();
-    const map = allLessons();
-    host.innerHTML = sectors.map(sec => {
-      const lessons = map.filter(x => x.lesson >= sec.start && x.lesson <= sec.end);
-      const sectorText = [sec.title,sec.bn,sec.desc,sec.groups?.join(" ")].join(" ").toLocaleLowerCase();
-      const cards = lessons.map(item => {
-        const extra = detailed[item.lesson] || [];
-        const points = extra.length ? extra : item.points;
-        const text = ("Lesson "+item.lesson+" "+points.join(" ")).toLocaleLowerCase();
-        if (q && !sectorText.includes(q) && !text.includes(q)) return "";
-        return '<article class="tna-gc-lesson"><div class="tna-gc-lesson-head"><span class="tna-gc-number">LESSON '+String(item.lesson).padStart(2,"0")+'</span><span class="tna-gc-level">'+esc(item.level)+'</span></div><h4>Lesson '+item.lesson+' Grammar Key Points</h4><ol>'+points.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ol><button type="button" class="btn secondary tna-gc-open" onclick="switchView(\'lessons\');goToLesson('+(item.lesson-1)+')">এই Lesson-এর পূর্ণ Grammar Unit খোলো →</button></article>';
-      }).join("");
-      if (q && !sectorText.includes(q) && !cards) return "";
-      return '<section class="tna-gc-sector"><div class="tna-gc-sector-top"><div><span class="tna-gc-kicker">SECTOR '+sec.id+' · '+esc(sec.range)+' · '+sec.level+'</span><h3>'+esc(sec.title)+'</h3><p class="tna-gc-bn">'+esc(sec.bn)+'</p><p>'+esc(sec.desc)+'</p></div><span class="tna-gc-count">'+lessons.length+' Lessons</span></div>'+(sec.groups?'<div class="tna-gc-groups">'+sec.groups.map(g=>'<p>'+esc(g)+'</p>').join("")+'</div>':'')+'<div class="tna-gc-grid">'+(cards || (q && sectorText.includes(q) ? lessons.map(item=>'<article class="tna-gc-lesson"><span class="tna-gc-number">LESSON '+String(item.lesson).padStart(2,"0")+'</span><h4>Lesson '+item.lesson+'</h4><ol>'+((detailed[item.lesson]||item.points).map(p=>'<li>'+esc(p)+'</li>').join(""))+'</ol><button type="button" class="btn secondary tna-gc-open" onclick="switchView(\'lessons\');goToLesson('+(item.lesson-1)+')">এই Lesson খোলো →</button></article>').join("") : cards))+'</div></section>';
-    }).filter(Boolean).join("");
-    if (!host.innerHTML) host.innerHTML = '<div class="empty">এই শব্দে কোনো Grammar Point পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজে দেখো।</div>';
-  }
-  window.renderGrammarCenter = render;
-  window.TNA_GRAMMAR_SECTORS = sectors;
-  const style = document.createElement("style");
-  style.textContent = `
-  .tna-gc-hero{padding:25px;border-radius:20px;background:radial-gradient(circle at 90% 10%,#c9a96b55,transparent 30%),linear-gradient(125deg,#111d3d,#203d70);color:#fff;margin-bottom:18px}
-  .tna-gc-hero small{letter-spacing:2px;color:#e7ce9e;font-weight:700}.tna-gc-hero h2{font-size:clamp(25px,3vw,34px);margin:7px 0}.tna-gc-hero p{line-height:1.8;color:#edf2ff;margin:0}
-  .tna-gc-search{display:flex;gap:10px;margin:14px 0 20px}.tna-gc-search input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font:16px 'Hind Siliguri'}
-  .tna-gc-sector{border:1px solid #e5e9f0;border-radius:18px;background:#fff;margin:18px 0;padding:18px;box-shadow:0 7px 24px #16254a0a}
-  .tna-gc-sector-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.tna-gc-kicker{font:800 10px Arial,sans-serif;letter-spacing:1.3px;color:#96733b}.tna-gc-sector h3{font-size:23px;margin:6px 0;color:#20345e}.tna-gc-sector-top p{margin:4px 0;color:#59677e;line-height:1.7}.tna-gc-sector-top .tna-gc-bn{font-weight:700;color:#263b68}
-  .tna-gc-count{white-space:nowrap;padding:7px 11px;border-radius:30px;background:#f7f0e2;color:#705526;font-size:12px;font-weight:700}
-  .tna-gc-groups{margin:13px 0;padding:12px 14px;background:#fbf8f1;border:1px solid #f0e7d5;border-radius:12px}.tna-gc-groups p{margin:5px 0;color:#594b32;line-height:1.7;font-size:14px}
-  .tna-gc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.tna-gc-lesson{border:1px solid #e8ecf3;border-radius:14px;padding:14px;min-width:0;background:linear-gradient(155deg,#fff,#fbfcff)}.tna-gc-lesson-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.tna-gc-number{font:800 10px Arial,sans-serif;letter-spacing:1px;color:#8a6a32}.tna-gc-level{font-size:11px;border-radius:20px;padding:3px 8px;background:#edf2ff;color:#3150a0;font-weight:700}.tna-gc-lesson h4{margin:8px 0;color:#20345e;font-size:17px}.tna-gc-lesson ol{padding-left:20px;margin:8px 0 14px}.tna-gc-lesson li{line-height:1.7;margin:5px 0;color:#46536b;font-size:14px}.tna-gc-open{font-size:13px;padding:8px 11px}
-  @media(max-width:650px){.tna-gc-grid{grid-template-columns:1fr}.tna-gc-sector{padding:13px}.tna-gc-sector-top{display:block}.tna-gc-count{display:inline-block;margin-top:8px}.tna-gc-hero{padding:18px}}
-  body.dark-mode .tna-gc-sector,body.dark-mode .tna-gc-lesson{background:#1b2741;border-color:#344565;color:#e8edfa}body.dark-mode .tna-gc-sector h3,body.dark-mode .tna-gc-lesson h4{color:#e8edfa}body.dark-mode .tna-gc-sector-top p,body.dark-mode .tna-gc-lesson li{color:#c4cfe4}body.dark-mode .tna-gc-groups{background:#26334d;border-color:#3a4a67}body.dark-mode .tna-gc-groups p{color:#e0d2b4}
-  `;
-  document.head.appendChild(style);
+/* TUSHER NIHONGO ACADEMY — Premium Bengali Grammar Studio */
+(function(){
+"use strict";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sectors=[
+{id:1,title:"Foundation & Everyday Basics",bn:"মৌলিক ভিত্তি ও দৈনন্দিন কথাবার্তা",range:"LESSON 01–12",level:"N5",desc:"পরিচয়, সময়, স্থান, দৈনন্দিন কাজ, adjective, অবস্থান ও তুলনা।",start:1,end:12,groups:["পরিচয় ও নির্দেশক শব্দ","সময়, স্থান ও যাতায়াত","Adjective, পছন্দ ও অবস্থান","Counter, অতীত ও তুলনা"]},
+{id:2,title:"Core Verb Forms & Conditions",bn:"মূল Verb Form, কাজের ধারা ও শর্ত",range:"LESSON 13–25",level:"N5",desc:"ইচ্ছা, て-form, ない-form, Plain form, অভিজ্ঞতা, উদ্ধৃতি, দেওয়া-নেওয়া ও শর্ত।",start:13,end:25,groups:["ইচ্ছা, অনুরোধ ও অনুমতি","Verb conjugation ও কাজের ক্রম","অভিজ্ঞতা ও Plain form","উদ্ধৃতি, দেওয়া-নেওয়া ও শর্ত"]},
+{id:3,title:"Nuance, Ability & Reporting",bn:"অর্থের সূক্ষ্মতা, সামর্থ্য ও অন্যের কথা বলা",range:"LESSON 26–33",level:"N4",desc:"ব্যাখ্যা, সম্ভাবনা, perception, অভ্যাস, অবস্থা, প্রস্তুতি, পরিকল্পনা ও indirect speech।",start:26,end:33,groups:["ব্যাখ্যা ও বিনীত অনুরোধ","সামর্থ্য ও perception","অভ্যাস, অবস্থা ও প্রস্তুতি","ইচ্ছা, উপদেশ ও উদ্ধৃতি"]},
+{id:4,title:"Clauses, Purpose & Giving/Receiving",bn:"উপবাক্য, উদ্দেশ্য এবং দেওয়া-নেওয়া",range:"LESSON 34–42",level:"N4",desc:"Manner clause, conditional, পরিবর্তন, passive, nominalization, কারণ, embedded question ও purpose।",start:34,end:42,groups:["কাজের ক্রম ও conditional","অভ্যাস/অবস্থার পরিবর্তন","Passive ও nominalizer","কারণ, প্রশ্ন ও উদ্দেশ্য"]},
+{id:5,title:"Modality, Causative & Keigo",bn:"অনুমান, করানো এবং সম্মানসূচক ভাষা",range:"LESSON 43–50",level:"N4",desc:"দেখে অনুমান, অতিরিক্ততা, পরিস্থিতি, সময়ের পর্যায়, hearsay, causative এবং Keigo।",start:43,end:50,groups:["অনুমান ও অনুরোধ","মাত্রা ও পরিস্থিতি","সময়, hearsay ও sensory expression","Causative, Sonkeigo ও Kenjougo"]}
+];
+const legacy={
+26:["～んです／～んですか","Vていただけませんか","Vたらいいですか","Nは好き／嫌い／上手／下手／あります"],
+27:["Potential verbs","見えます／聞こえます","できます／しか／Nは"],
+28:["Vます-stem ながら","Vています (habit)","～し、～し"],
+29:["Intransitive Vています","Vてしまいます"],
+30:["Vてあります","Vておきます"],
+31:["Volitional form","～つもりです","～予定です","まだVていません"],
+32:["～ほうがいいです","～でしょう","～かもしれません"],
+33:["Imperative／Prohibitive","～と書いてあります／と読みます","～と言っていました"],
+34:["～とおりに","～あとで","～ないで"],
+35:["ば conditional","～ばいいですか","Nなら"],
+36:["～ように","～ようになります","～ようにします"],
+37:["Passive form","Indirect／suffering passive","～から／～で作られます"],
+38:["Vるのは／のが","Vるのを忘れました","Plain form のはNです"],
+39:["Vて／Adjくて (reason)","～ので","途中で"],
+40:["Embedded question ～か","～かどうか","Vてみます"],
+41:["いただきます／くださいます","Vてくださいませんか","NにV"],
+42:["～ために","Vるのに","Quantifier は／も"],
+43:["～そうです (appearance)","Vて来ます","Vてくれませんか"],
+44:["～すぎます","～やすい／～にくい","～く／～にします"],
+45:["～場合は","～なのに"],
+46:["～ところです","～たばかりです","～はずです"],
+47:["～そうです (hearsay)","～ようです","Nがします"],
+48:["Causative form","Causative + ていただけませんか"],
+49:["尊敬語 Sonkeigo","Respectful special verbs","Formal expressions"],
+50:["謙譲語 I","謙譲語 II","Humble verbs"]
+};
+function lessons(){
+ const raw=window.TNA_GRAMMAR?.lessonMap||[];
+ return raw.map((entry,i)=>({lesson:i+1,level:i<25?"N5":"N4",points:Array.isArray(entry)?entry:(entry?.points||[])}));
+}
+function progress(){try{return JSON.parse(localStorage.getItem("tna_gc_completed_v2")||"{}")}catch(e){return {}}}
+function saveProgress(obj){try{localStorage.setItem("tna_gc_completed_v2",JSON.stringify(obj))}catch(e){}}
+window.tnaGcToggle=function(id){const el=document.getElementById(id);if(!el)return;el.classList.toggle("is-open");const b=document.querySelector('[data-gc-toggle="'+id+'"]');if(b)b.setAttribute("aria-expanded",el.classList.contains("is-open")?"true":"false")};
+window.tnaGcMark=function(n){const p=progress();p[n]=!p[n];saveProgress(p);render()};
+window.tnaGcSector=function(n){const input=document.getElementById("grammarCenterSearch");if(input)input.value="";window.__tnaGcSector=n;render()};
+function pointHTML(p,i){
+ return '<article class="tna-gc-point"><div class="tna-gc-point-top"><span class="tna-gc-point-no">GRAMMAR '+String(i+1).padStart(2,"0")+'</span><span class="tna-gc-point-tag">KEY PATTERN</span></div><h5>'+esc(p.pattern)+'</h5><p class="tna-gc-meaning">'+esc(p.meaning)+'</p><div class="tna-gc-formula"><small>গঠন / FORMULA</small><code>'+esc(p.formula)+'</code></div><div class="tna-gc-example"><div class="tna-gc-example-label">EXAMPLE SENTENCE</div><div class="tna-gc-jp">'+esc(p.kanji||p.kana)+'</div><div class="tna-gc-kana">'+esc(p.kana)+'</div><div class="tna-gc-romaji">'+esc(p.romaji)+'</div><div class="tna-gc-translation">'+esc(p.bn)+'</div></div><div class="tna-gc-breakdown"><b>🔍 বাক্য ভেঙে বোঝো</b><p>'+esc(p.breakdown)+'</p></div><div class="tna-gc-tip"><b>💡 Sensei Tip</b><p>'+esc(p.tip)+'</p></div></article>';
+}
+function render(){
+ const host=document.getElementById("grammarCenterContent");if(!host)return;
+ const map=lessons(),library=window.TNA_PREMIUM_GRAMMAR?.lessons||{},q=(document.getElementById("grammarCenterSearch")?.value||"").trim().toLocaleLowerCase(),done=progress(),completed=Object.values(done).filter(Boolean).length;
+ const selected=window.__tnaGcSector||0;
+ const totalPoints=Object.values(library).reduce((a,x)=>a+(x.points?.length||0),0);
+ const stats='<div class="tna-gc-stats"><div><strong>50</strong><span>CURRICULUM LESSONS</span></div><div><strong>5</strong><span>LEARNING SECTORS</span></div><div><strong>'+totalPoints+'</strong><span>EXPLAINED PATTERNS</span></div><div><strong>'+completed+'/50</strong><span>LESSONS COMPLETED</span></div></div>';
+ const sectorTabs='<div class="tna-gc-tabs"><button class="'+(!selected?"active":"")+'" onclick="tnaGcSector(0)">সব Lesson <span>50</span></button>'+sectors.map(s=>'<button class="'+(selected===s.id?"active":"")+'" onclick="tnaGcSector('+s.id+')">Sector 0'+s.id+' <span>'+ (s.end-s.start+1)+'</span></button>').join("")+'</div>';
+ const blocks=sectors.filter(s=>!selected||s.id===selected).map(sec=>{
+  const items=map.filter(x=>x.lesson>=sec.start&&x.lesson<=sec.end);
+  const visible=items.map(item=>{
+   const n=item.lesson,pack=library[n],points=pack?.points||[],keypoints=legacy[n]||item.points||[];
+   const searchText=["lesson "+n,"lesson "+String(n).padStart(2,"0"),sec.title,sec.bn,sec.desc,sec.level,pack?.intro,keypoints.join(" "),points.map(p=>[p.pattern,p.meaning,p.formula,p.kana,p.kanji,p.romaji,p.bn,p.breakdown,p.tip].join(" ")).join(" ")].join(" ").toLocaleLowerCase();
+   if(q&&!searchText.includes(q))return "";
+   const cardId="tnaGcLesson"+n;
+   const expanded=points.length?'<div class="tna-gc-classroom"><div class="tna-gc-classroom-intro"><span>বাংলা Grammar Class · '+String(n).padStart(2,"0")+'</span><p>'+esc(pack?.intro||"এই Lesson-এর Grammar Point উদাহরণসহ শিখে নাও।")+'</p></div>'+points.map(pointHTML).join("")+'</div>':'<div class="tna-gc-no-detail">এই Lesson-এর বিস্তারিত বাংলা ব্যাখ্যা প্রস্তুত হচ্ছে।</div>';
+   return '<article class="tna-gc-lesson '+(done[n]?"is-done":"")+'"><div class="tna-gc-lesson-head"><div><span class="tna-gc-number">LESSON '+String(n).padStart(2,"0")+'</span><span class="tna-gc-level">'+item.level+'</span></div><button class="tna-gc-complete" onclick="tnaGcMark('+n+')" title="পড়া শেষ চিহ্নিত করো">'+(done[n]?"✓ সম্পন্ন":"○ Mark complete")+'</button></div><h4>'+esc(keypoints[0]||("Lesson "+n))+'</h4><div class="tna-gc-keypoints">'+keypoints.map((x,i)=>'<div><span>'+(i+1)+'</span>'+esc(x)+'</div>').join("")+'</div><button class="tna-gc-expand" data-gc-toggle="'+cardId+'" aria-expanded="false" onclick="tnaGcToggle(\''+cardId+'\')"><span>বাংলা ব্যাখ্যা ও Example শিখি</span><b>＋</b></button><div id="'+cardId+'" class="tna-gc-expanded">'+expanded+'</div><button type="button" class="tna-gc-full" onclick="switchView(\'lessons\');goToLesson('+(n-1)+')">পূর্ণ Grammar Unit ও Quiz খোলো <span>→</span></button></article>';
+  }).filter(Boolean).join("");
+  if(q&&!visible)return "";
+  return '<section class="tna-gc-sector"><div class="tna-gc-sector-top"><div><span class="tna-gc-kicker">SECTOR 0'+sec.id+' · '+sec.range+' · '+sec.level+'</span><h3>'+esc(sec.title)+'</h3><p class="tna-gc-bn">'+esc(sec.bn)+'</p><p>'+esc(sec.desc)+'</p></div><div class="tna-gc-sector-count">'+(sec.end-sec.start+1)+'<small>LESSONS</small></div></div><div class="tna-gc-sector-pills">'+sec.groups.map((g,i)=>'<span><i>0'+(i+1)+'</i>'+esc(g)+'</span>').join("")+'</div><div class="tna-gc-grid">'+visible+'</div></section>';
+ }).join("");
+ host.innerHTML=stats+sectorTabs+(blocks||'<div class="tna-gc-empty"><strong>কোনো Grammar Point পাওয়া যায়নি</strong><p>অন্য শব্দ, Japanese pattern অথবা Lesson number দিয়ে খুঁজে দেখো।</p></div>')+'<section class="tna-gc-sources"><h4>📚 শেখার সূত্র ও Reference</h4><p>Grammar sequencing ও ব্যবহার যাচাইয়ে Japan Foundation-এর learning materials, বিশ্ববিদ্যালয়ের Minna no Nihongo syllabus এবং reference grammar index অনুসরণ করা হয়েছে। উদাহরণ বাক্যগুলো একাডেমির নিজস্ব অনুশীলনের জন্য লেখা।</p><div>'+((window.TNA_PREMIUM_GRAMMAR?.sourceNotes)||[]).map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.label)+' ↗</a>').join("")+'</div></section>';
+ const meter=document.getElementById("tnaGcProgress");if(meter)meter.textContent=completed+" / 50 Lesson";
+}
+window.renderGrammarCenter=render;window.TNA_GRAMMAR_SECTORS=sectors;
+const style=document.createElement("style");style.textContent=`
+#grammarView{--gc-ink:#172544;--gc-muted:#69758b;--gc-gold:#bd9858;--gc-line:#e9e3d8}
+.tna-gc-hero{position:relative;overflow:hidden;padding:clamp(22px,4vw,42px);border-radius:24px;background:radial-gradient(circle at 82% 15%,#d5b87955,transparent 27%),radial-gradient(circle at 5% 110%,#3b568f88,transparent 38%),linear-gradient(125deg,#101a36 0%,#1b315b 58%,#273f6b 100%);color:#fff;box-shadow:0 18px 48px #14264a24;margin-bottom:17px}
+.tna-gc-hero:after{content:"文法";position:absolute;right:5%;bottom:-35px;font:700 clamp(90px,17vw,190px)/1 "Noto Sans JP",sans-serif;color:#fff;opacity:.055;pointer-events:none}
+.tna-gc-hero small{letter-spacing:2.5px;color:#e6c98f;font:700 10px Arial,sans-serif}.tna-gc-hero h2{font-size:clamp(27px,4vw,40px);line-height:1.15;margin:11px 0 10px;letter-spacing:-.5px}.tna-gc-hero p{line-height:1.85;color:#e8edf8;margin:0;max-width:760px;font-size:15px}
+.tna-gc-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 18px}.tna-gc-stats>div{border:1px solid #e8e4dc;background:linear-gradient(145deg,#fff,#faf8f3);border-radius:15px;padding:13px 15px;box-shadow:0 5px 20px #15254a08}.tna-gc-stats strong{display:block;font:700 25px/1.1 Arial,sans-serif;color:#20375f}.tna-gc-stats span{display:block;margin-top:7px;font:700 9px Arial,sans-serif;letter-spacing:1px;color:#9a7946}
+.tna-gc-search{display:flex;gap:10px;margin:14px 0 12px}.tna-gc-search input{width:100%;min-height:52px;border:1px solid #e1e5ec;border-radius:15px;padding:12px 16px;background:#fff;color:#1b2540;font:16px 'Hind Siliguri';box-shadow:0 5px 20px #15254a08;outline:none;transition:border .2s,box-shadow .2s}.tna-gc-search input:focus{border-color:#b99559;box-shadow:0 0 0 4px #c8a86b20}
+.tna-gc-tabs{display:flex;gap:8px;overflow-x:auto;padding:3px 1px 12px;scrollbar-width:thin}.tna-gc-tabs button{flex:0 0 auto;border:1px solid #e7e1d6;background:#fff;color:#4c5870;border-radius:999px;padding:9px 13px;font:600 13px 'Hind Siliguri';cursor:pointer;transition:.2s}.tna-gc-tabs button span{margin-left:5px;color:#9a7946;font:700 10px Arial}.tna-gc-tabs button.active,.tna-gc-tabs button:hover{background:#18294b;color:#fff;border-color:#18294b;box-shadow:0 5px 14px #18294b24}
+.tna-gc-sector{border:1px solid #e7e5df;border-radius:22px;background:linear-gradient(150deg,#fff,#fcfbf8);margin:16px 0 22px;padding:clamp(14px,2.5vw,22px);box-shadow:0 9px 28px #1b2b4c0a;scroll-margin-top:20px}.tna-gc-sector-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.tna-gc-kicker{font:800 10px Arial,sans-serif;letter-spacing:1.5px;color:#a17b3e}.tna-gc-sector h3{font-size:clamp(20px,2.7vw,26px);margin:7px 0 2px;color:#1d3155;line-height:1.3}.tna-gc-sector-top p{margin:4px 0;color:#667188;line-height:1.7;font-size:14px}.tna-gc-sector-top .tna-gc-bn{font-weight:700;color:#384b6c}.tna-gc-sector-count{flex:0 0 auto;min-width:67px;text-align:center;padding:10px;border-radius:15px;background:#f6f0e5;color:#8b6832;font:700 24px Arial}.tna-gc-sector-count small{display:block;font:700 8px Arial;letter-spacing:1px;margin-top:4px}
+.tna-gc-sector-pills{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 16px}.tna-gc-sector-pills span{display:flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid #eee7da;border-radius:9px;background:#fbf8f2;color:#6c5a3e;font-size:11px}.tna-gc-sector-pills i{font:700 9px Arial;color:#ad8b52}
+.tna-gc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.tna-gc-lesson{border:1px solid #e7eaf0;border-radius:17px;padding:15px;min-width:0;background:#fff;transition:transform .2s,box-shadow .2s,border-color .2s}.tna-gc-lesson:hover{transform:translateY(-2px);border-color:#d6c39e;box-shadow:0 10px 26px #1725440d}.tna-gc-lesson.is-done{border-color:#a9cbbd;background:linear-gradient(150deg,#fff,#f6fbf8)}.tna-gc-lesson-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.tna-gc-number{font:800 10px Arial,sans-serif;letter-spacing:1.2px;color:#9b7841}.tna-gc-level{display:inline-block;margin-left:8px;border-radius:20px;padding:3px 8px;background:#edf2fa;color:#36527c;font:700 10px Arial}.tna-gc-complete{border:0;background:transparent;color:#768197;font:600 11px 'Hind Siliguri';cursor:pointer;padding:4px}.tna-gc-lesson.is-done .tna-gc-complete{color:#187b59}.tna-gc-lesson h4{margin:9px 0 10px;color:#20365d;font-size:17px;line-height:1.4}.tna-gc-keypoints{display:grid;gap:6px}.tna-gc-keypoints>div{display:flex;align-items:flex-start;gap:8px;color:#59667c;font-size:13px;line-height:1.6}.tna-gc-keypoints>div span{flex:0 0 18px;height:18px;border-radius:6px;background:#f6f0e5;color:#9a7844;text-align:center;font:700 10px/18px Arial;margin-top:2px}
+.tna-gc-expand{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:13px;padding:10px 12px;border:1px solid #e8dfce;border-radius:11px;background:linear-gradient(100deg,#fbf7ef,#fff);color:#765a2e;font:700 13px 'Hind Siliguri';cursor:pointer;transition:.2s}.tna-gc-expand:hover{border-color:#c8a86b;background:#f8f1e4}.tna-gc-expand b{font:700 18px Arial}.tna-gc-expanded{display:none;padding-top:10px}.tna-gc-expanded.is-open{display:block;animation:gcIn .25s ease}@keyframes gcIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}.tna-gc-classroom-intro{padding:12px 13px;border-radius:12px;background:#f5f7fb;border:1px solid #e8edf5;margin-bottom:11px}.tna-gc-classroom-intro span{font:800 9px Arial;letter-spacing:1.2px;color:#9a7844}.tna-gc-classroom-intro p{margin:5px 0 0;color:#53617a;font-size:13px;line-height:1.7}
+.tna-gc-point{border:1px solid #e8eaf0;border-radius:14px;padding:13px;margin:10px 0;background:#fff}.tna-gc-point-top{display:flex;justify-content:space-between;gap:8px}.tna-gc-point-no{font:800 9px Arial;letter-spacing:1px;color:#a17c43}.tna-gc-point-tag{font:700 8px Arial;letter-spacing:1px;color:#8491a6}.tna-gc-point h5{font:700 16px 'Noto Sans JP','Hind Siliguri',sans-serif;color:#20365d;margin:8px 0 2px;overflow-wrap:anywhere}.tna-gc-meaning{margin:0 0 10px;color:#6d778b;font-size:12px}.tna-gc-formula{padding:9px 10px;border-radius:9px;background:#f6f7fa;border:1px solid #eceef3}.tna-gc-formula small{display:block;color:#8993a4;font:700 8px Arial;letter-spacing:1px;margin-bottom:5px}.tna-gc-formula code{white-space:normal;color:#293e65;font:600 12px 'Noto Sans JP',monospace}.tna-gc-example{margin-top:10px;padding:12px;border-radius:11px;background:linear-gradient(140deg,#182b50,#253e68);color:#fff}.tna-gc-example-label{font:700 8px Arial;letter-spacing:1.4px;color:#e2c48b}.tna-gc-jp{font:600 20px/1.7 'Noto Sans JP',sans-serif;margin-top:7px;overflow-wrap:anywhere}.tna-gc-kana{font:500 12px 'Noto Sans JP',sans-serif;color:#d8e2f2}.tna-gc-romaji{font:italic 11px Arial,sans-serif;color:#d7c49d;margin-top:5px}.tna-gc-translation{font:600 14px 'Hind Siliguri';margin-top:6px;color:#fff}.tna-gc-breakdown,.tna-gc-tip{margin-top:9px;padding:10px 11px;border-radius:10px;background:#f7f8fb}.tna-gc-breakdown b,.tna-gc-tip b{font-size:12px;color:#34496c}.tna-gc-breakdown p,.tna-gc-tip p{margin:4px 0 0;color:#5d6980;font-size:12px;line-height:1.7}.tna-gc-tip{background:#fbf7ef}.tna-gc-tip b{color:#8b6832}
+.tna-gc-full{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:10px;border:0;border-radius:10px;padding:10px 12px;background:#1b3157;color:#fff;font:600 12px 'Hind Siliguri';cursor:pointer;transition:background .2s}.tna-gc-full:hover{background:#294a7e}.tna-gc-full span{font:18px Arial}.tna-gc-empty{padding:35px 15px;text-align:center;border:1px dashed #d7dce6;border-radius:16px;background:#fff;color:#475875}.tna-gc-empty p{color:#7b8799}.tna-gc-sources{padding:17px;border:1px solid #e9e5dc;border-radius:16px;background:#fff;margin:20px 0}.tna-gc-sources h4{margin:0 0 7px;color:#263b60}.tna-gc-sources p{margin:0 0 12px;color:#68758b;font-size:12px;line-height:1.8}.tna-gc-sources>div{display:flex;flex-wrap:wrap;gap:8px}.tna-gc-sources a{font-size:11px;color:#80602d;text-decoration:none;border:1px solid #eee5d5;padding:7px 9px;border-radius:8px;background:#fcfaf5}.tna-gc-sources a:hover{text-decoration:underline;border-color:#c7a86c}
+@media(max-width:720px){.tna-gc-grid{grid-template-columns:1fr}.tna-gc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tna-gc-sector-top{gap:8px}.tna-gc-sector h3{font-size:20px}.tna-gc-sector-count{min-width:58px;font-size:21px}.tna-gc-lesson{padding:13px}.tna-gc-jp{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.tna-gc-lesson,.tna-gc-expand,.tna-gc-full{transition:none}.tna-gc-expanded.is-open{animation:none}}
+body.dark-mode .tna-gc-sector,body.dark-mode .tna-gc-lesson,body.dark-mode .tna-gc-sources{background:#1a2741;border-color:#354764;color:#e7edf9}body.dark-mode .tna-gc-sector h3,body.dark-mode .tna-gc-lesson h4,body.dark-mode .tna-gc-sources h4{color:#edf2ff}body.dark-mode .tna-gc-sector-top p,body.dark-mode .tna-gc-keypoints>div,body.dark-mode .tna-gc-sources p{color:#c3cde0}body.dark-mode .tna-gc-point{background:#202f4d;border-color:#3a4b6a}body.dark-mode .tna-gc-point h5{color:#f2f5fb}body.dark-mode .tna-gc-formula,body.dark-mode .tna-gc-breakdown{background:#273754;border-color:#3a4b6a}body.dark-mode .tna-gc-breakdown p,body.dark-mode .tna-gc-tip p{color:#d1daeb}body.dark-mode .tna-gc-classroom-intro{background:#263653;border-color:#3a4b6a}body.dark-mode .tna-gc-classroom-intro p{color:#d1daeb}body.dark-mode .tna-gc-expand{background:#2b3b57;border-color:#5a4b31;color:#f1d9ac}body.dark-mode .tna-gc-stats>div{background:#202f4d;border-color:#3a4b6a}body.dark-mode .tna-gc-stats strong{color:#f1f4fa}body.dark-mode .tna-gc-tabs button{background:#202f4d;border-color:#3a4b6a;color:#e4eaf5}body.dark-mode .tna-gc-tabs button.active{background:#d1b177;color:#1c2a47}
+`;
+document.head.appendChild(style);
 })();

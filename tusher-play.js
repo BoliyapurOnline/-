@@ -47,12 +47,15 @@ function ensureMusicDock(){
  dock=document.createElement('aside');dock.id='tpMusicDock';dock.className='tp-music-dock';
  dock.innerHTML='<div class="tp-music-dock-head" id="tpMusicDragHandle"><span class="tp-music-live">⠿ ♫ BACKGROUND MUSIC · DRAG</span><button type="button" id="tpMusicClose" class="tp-music-close" aria-label="Close music player" title="Close">×</button></div><div class="tp-music-dock-title" id="tpMusicDockTitle">কোনো গান চলছে না</div><div class="tp-music-track-count" id="tpMusicTrackCount">Japanese Music Playlist</div><audio id="tpMusicAudio" controls preload="none" playsinline></audio><iframe id="tpMusicDrivePreview" title="Google Drive music player" allow="autoplay" referrerpolicy="no-referrer" style="display:none;width:100%;height:132px;border:0;border-radius:10px;background:#111"></iframe><div class="tp-music-controls"><button type="button" id="tpMusicPrev" class="tp-music-nav" aria-label="Play previous song" title="Play previous song">⏮ আগের</button><button type="button" id="tpMusicPause" class="tp-music-pause" aria-label="Pause music" title="Pause">Ⅱ</button><button type="button" id="tpMusicStop" class="tp-music-stop" aria-label="Stop music" title="Stop">■</button><button type="button" id="tpMusicNext" class="tp-music-nav" aria-label="Play next song" title="Play next song">পরের ⏭</button></div><p class="tp-music-hint" id="tpMusicHint">উপরের অংশ ধরে টেনে যেকোনো জায়গায় রাখো। নিচের ডান কোণ ধরে আকার ছোট-বড় করো।</p><div class="tp-music-resize" id="tpMusicResize" role="separator" aria-label="Resize music player" title="টেনে প্লেয়ারের আকার পরিবর্তন করো"><span>⤢</span></div>';
  document.body.appendChild(dock);
+ var bubble=document.createElement('button');bubble.type='button';bubble.id='tpMusicBubble';bubble.className='tp-music-bubble';bubble.setAttribute('aria-label','Open background music player');bubble.innerHTML='<span class="tp-bubble-note">♫</span><span class="tp-bubble-bars"><i></i><i></i><i></i></span><span class="tp-bubble-pulse"></span>';document.body.appendChild(bubble);
+ bubble.addEventListener('click',function(){if(bubble.dataset.dragged==='1'){bubble.dataset.dragged='0';return;}expandMusicDock();});
+ setupMusicBubbleDrag(bubble);
  var audio=dock.querySelector('#tpMusicAudio');
  dock.querySelector('#tpMusicPause').addEventListener('click',toggleMusicPause);
  dock.querySelector('#tpMusicStop').addEventListener('click',stopBackgroundMusic);
  dock.querySelector('#tpMusicPrev').addEventListener('click',function(){stepBackgroundMusic(-1)});
  dock.querySelector('#tpMusicNext').addEventListener('click',function(){stepBackgroundMusic(1)});
- dock.querySelector('#tpMusicClose').addEventListener('click',closeMusicDock);
+ dock.querySelector('#tpMusicClose').addEventListener('click',minimizeMusicDock);
  audio.addEventListener('play',updateMusicPauseButton);
  audio.addEventListener('pause',updateMusicPauseButton);
  audio.addEventListener('ended',function(){stepBackgroundMusic(1)});
@@ -95,6 +98,29 @@ function setupMusicDockGeometry(dock){
  window.addEventListener('resize',clamp);
  if(!saved){dock.style.left='auto';dock.style.top='auto';dock.style.right='18px';dock.style.bottom='18px';}
 }
+function minimizeMusicDock(){
+ var dock=el('tpMusicDock'),bubble=el('tpMusicBubble');if(!dock||!bubble)return;
+ var r=dock.getBoundingClientRect();bubble.style.left=Math.max(6,Math.min(r.left,window.innerWidth-66))+'px';bubble.style.top=Math.max(6,Math.min(r.top,window.innerHeight-66))+'px';bubble.style.right='auto';bubble.style.bottom='auto';
+ dock.classList.remove('is-visible');dock.classList.add('is-minimized');bubble.classList.add('is-visible');saveMusicBubblePosition(bubble);
+}
+function expandMusicDock(){
+ var dock=el('tpMusicDock'),bubble=el('tpMusicBubble');if(!dock||!bubble)return;
+ var r=bubble.getBoundingClientRect();dock.style.left=Math.max(6,Math.min(r.left,window.innerWidth-dock.offsetWidth-6))+'px';dock.style.top=Math.max(6,Math.min(r.top,window.innerHeight-dock.offsetHeight-6))+'px';dock.style.right='auto';dock.style.bottom='auto';
+ dock.classList.remove('is-minimized');dock.classList.add('is-playing','is-visible');bubble.classList.remove('is-visible');
+}
+function saveMusicBubblePosition(bubble){var r=bubble.getBoundingClientRect();try{localStorage.setItem('tplay_music_bubble_position_v1',JSON.stringify({left:Math.round(r.left),top:Math.round(r.top)}))}catch(e){}}
+function setupMusicBubbleDrag(bubble){
+ var saved=null;try{saved=JSON.parse(localStorage.getItem('tplay_music_bubble_position_v1')||'null')}catch(e){}
+ if(saved&&Number.isFinite(saved.left)&&Number.isFinite(saved.top)){bubble.style.left=saved.left+'px';bubble.style.top=saved.top+'px';bubble.style.right='auto';bubble.style.bottom='auto';}
+ bubble.addEventListener('pointerdown',function(e){
+  if(e.button!==undefined&&e.button!==0)return;
+  var sx=e.clientX,sy=e.clientY,r=bubble.getBoundingClientRect(),ox=r.left,oy=r.top,moved=false;
+  function move(ev){var dx=ev.clientX-sx,dy=ev.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;bubble.style.left=Math.max(6,Math.min(ox+dx,window.innerWidth-bubble.offsetWidth-6))+'px';bubble.style.top=Math.max(6,Math.min(oy+dy,window.innerHeight-bubble.offsetHeight-6))+'px';bubble.style.right='auto';bubble.style.bottom='auto';}
+  function up(){document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);if(moved){bubble.dataset.dragged='1';saveMusicBubblePosition(bubble);}else bubble.dataset.dragged='0';}
+  document.addEventListener('pointermove',move);document.addEventListener('pointerup',up,{once:true});
+ });
+ window.addEventListener('resize',function(){var r=bubble.getBoundingClientRect();bubble.style.left=Math.max(6,Math.min(r.left,window.innerWidth-66))+'px';bubble.style.top=Math.max(6,Math.min(r.top,window.innerHeight-66))+'px';});
+}
 function updateMusicPauseButton(){
  var dock=el('tpMusicDock');if(!dock)return;var audio=dock.querySelector('#tpMusicAudio'),btn=dock.querySelector('#tpMusicPause'),paused=!audio||audio.paused;
  btn.textContent=paused?'▶':'Ⅱ';btn.title=paused?'Play':'Pause';btn.setAttribute('aria-label',paused?'Play music':'Pause music');btn.classList.toggle('is-paused',paused);
@@ -115,11 +141,11 @@ function toggleMusicPause(){
  updateMusicPauseButton();
 }
 function musicItems(){return items().filter(function(v){if(v.category!=='music')return false;try{var u=new URL(v.url);return u.hostname==='drive.google.com'&&u.pathname.indexOf('/file/d/')===0}catch(e){return false}})}
-function updateMusicDock(){var dock=ensureMusicDock(),list=musicItems(),x=items().find(function(v){return v.id===activeMusicId}),index=list.findIndex(function(v){return v.id===activeMusicId});dock.classList.toggle('is-playing',!!x);dock.querySelector('#tpMusicDockTitle').textContent=x?x.title+' · '+(x.badge||'Japanese Music'):'কোনো গান চলছে না';dock.querySelector('#tpMusicTrackCount').textContent=x?'গান '+(index+1)+' / '+list.length:'Japanese Music Playlist · '+list.length+' গান';dock.querySelector('#tpMusicHint').textContent=x?'গান চলছে। Pause দিয়ে থামাও; প্লেয়ার সরানো বা ছোট-বড় করলেও গান চলবে।':'একটি গান নির্বাচন করো।';dock.querySelector('#tpMusicPrev').disabled=list.length<2;dock.querySelector('#tpMusicNext').disabled=list.length<2;updateMusicPauseButton()}
+function updateMusicDock(){var dock=ensureMusicDock(),list=musicItems(),x=items().find(function(v){return v.id===activeMusicId}),index=list.findIndex(function(v){return v.id===activeMusicId});dock.classList.toggle('is-playing',!!x&&!dock.classList.contains('is-minimized'));if(x&&dock.classList.contains('is-minimized')){var bubble=el('tpMusicBubble');if(bubble)bubble.classList.add('is-visible');}dock.querySelector('#tpMusicDockTitle').textContent=x?x.title+' · '+(x.badge||'Japanese Music'):'কোনো গান চলছে না';dock.querySelector('#tpMusicTrackCount').textContent=x?'গান '+(index+1)+' / '+list.length:'Japanese Music Playlist · '+list.length+' গান';dock.querySelector('#tpMusicHint').textContent=x?'গান চলছে। Pause দিয়ে থামাও; প্লেয়ার সরানো বা ছোট-বড় করলেও গান চলবে।':'একটি গান নির্বাচন করো।';dock.querySelector('#tpMusicPrev').disabled=list.length<2;dock.querySelector('#tpMusicNext').disabled=list.length<2;updateMusicPauseButton()}
 function loadBackgroundMusic(id){var x=items().find(function(v){return v.id===id&&v.category==='music'});if(!x)return;activeMusicId=id;var audio=ensureMusicDock().querySelector('#tpMusicAudio'),m=String(x.url||'').match(/\/file\/d\/([^/]+)/);if(!m){el('tpMusicHint').textContent='এই গানটির Google Drive file ID পাওয়া যায়নি।';return;}var frame=el('tpMusicDrivePreview'),pauseBtn=el('tpMusicPause');if(frame){frame.src='about:blank';frame.style.display='none';}audio.style.display='block';audio.controls=true;pauseBtn.disabled=false;pauseBtn.style.display='grid';var src='https://docs.google.com/uc?export=open&id='+encodeURIComponent(m[1]);if(audio.dataset.trackId!==m[1]||audio.src!==src){audio.pause();audio.dataset.trackId=m[1];audio.src=src;audio.load();}updateMusicDock();var promise=audio.play();if(promise&&promise.catch)promise.catch(function(){fallbackToDrivePreview()});render()}
 function stepBackgroundMusic(direction){var list=musicItems();if(!list.length)return;var index=list.findIndex(function(v){return v.id===activeMusicId});if(index<0){index=direction>0?-1:0}var next=(index+direction+list.length)%list.length;loadBackgroundMusic(list[next].id)}
 function stopBackgroundMusic(){activeMusicId=null;var audio=el('tpMusicAudio');if(audio){audio.pause();audio.currentTime=0;}var dock=el('tpMusicDock');if(dock){dock.classList.remove('is-playing');dock.querySelector('#tpMusicDockTitle').textContent='মিউজিক বন্ধ';updateMusicPauseButton();}if(el('tusherPlayRoot'))render()}
-function closeMusicDock(){stopBackgroundMusic();var dock=el('tpMusicDock');if(dock)dock.classList.remove('is-playing','is-visible')}
+function closeMusicDock(){minimizeMusicDock()}
 function toggleBackgroundMusic(id){if(activeMusicId===id){stopBackgroundMusic();return}loadBackgroundMusic(id)}
 function showDetail(id){var x=items().find(function(v){return v.id===id});if(!x)return;detailId=id;el('tpDetailCategory').textContent=catName(x.category)+' · '+(x.language||'Japanese');el('tpDetailTitle').textContent=x.title;el('tpDetailMeta').textContent=[x.year,x.genre,x.duration].filter(Boolean).join(' · ');el('tpDetailDescription').textContent=x.description||'এই শিরোনামের বিস্তারিত তথ্য এখনো যোগ করা হয়নি।';var b=el('tpDetailBackdrop');b.style.backgroundImage=x.backdrop?'linear-gradient(0deg,#101722,transparent),url("'+x.backdrop.replace(/"/g,'')+'")':'';var fav=store('favorites',[]).indexOf(id)>=0;el('tpDetailFav').textContent=fav?'♥ Added to My List':'＋ Add to My List';el('tpDetailModal').classList.add('open')}
 function play(id){var x=items().find(function(v){return v.id===id});if(!x)return;var url=embed(x.url);if(!url){alert('এই লিংকের প্লেয়ার URL তৈরি করা যায়নি।');return}var r=store('recent',[]).filter(function(v){return v!==id});r.unshift(id);save('recent',r.slice(0,40));el('tpModalTitle').textContent=x.title;el('tpModalDetail').innerHTML='<small>'+esc(catName(x.category))+(x.language?' · '+esc(x.language):'')+'</small><p>'+esc(x.description||'')+'</p>';el('tpFrame').src=url;el('tpModal').classList.add('open');document.body.style.overflow='hidden'}

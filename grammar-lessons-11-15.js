@@ -3,7 +3,7 @@
 "use strict";
 const D=window.TNA_GRAMMAR;if(!D)return;
 const q=(id,question,options,answer,explanation)=>{const n=Number(String(id).match(/Q(\d+)$/)?.[1]||1),shift=(n-1)%4;return {id,question,options:options.slice(shift).concat(options.slice(0,shift)),answer:(answer-shift+4)%4,explanation,type:"mcq"};};
-const p=(id,pattern,reading,meaning,formation,explanation,usage,examples,caution,compare,highlight)=>({id,pattern,reading,meaning,formation,explanation,usage,examples,caution,compare,highlight});
+const p=(id,pattern,reading,meaning,formation,explanation,usage,examples,caution,compare,highlight)=>({id,pattern,reading,meaning,formation:Array.isArray(formation)?formation:[formation],explanation,usage:Array.isArray(usage)?usage:[usage],examples,caution,compare,highlight});
 D.lessonDetails[11]={
  title:"সংখ্যা গণনা, সময়ের দৈর্ঘ্য ও কত ঘন ঘন কাজ হয়",
  outcomes:["বিভিন্ন বস্তু গণনার counter চিনতে পারবে","সময়কাল বোঝাতে duration counter ব্যবহার করতে পারবে","প্রতি সপ্তাহ/মাসে কতবার কাজ হয় বলতে পারবে","なん／いくつ দিয়ে সংখ্যা জানতে পারবে"],

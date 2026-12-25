@@ -1,7 +1,7 @@
 /* Supplemental detailed grammar lessons 03–05. Original Bengali teaching content. */
 (function(){
 const D=window.TNA_GRAMMAR;if(!D)return;
-const q=(id,question,options,answer,explanation)=>{const n=Number(String(id).match(/Q(\\d+)$/)?.[1]||1),shift=(n-1)%4;return {id,question,options:options.slice(shift).concat(options.slice(0,shift)),answer:(answer-shift+4)%4,explanation,type:"mcq"};};
+const q=(id,question,options,answer,explanation)=>{const n=Number(String(id).match(/Q(\d+)$/)?.[1]||1),shift=(n-1)%4;return {id,question,options:options.slice(shift).concat(options.slice(0,shift)),answer:(answer-shift+4)%4,explanation,type:"mcq"};};
 D.lessonDetails[3]={
  title:"স্থান, দিক ও অবস্থান জানতে চাওয়া",
  outcomes:["কোনো জায়গা কোথায় তা বলতে পারবে","কাছের/দূরের স্থান নির্দেশ করতে পারবে","ভদ্রভাবে স্থান ও দিক জানতে পারবে","তলা ও দাম জিজ্ঞেস করতে পারবে"],

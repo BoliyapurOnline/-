@@ -24,6 +24,7 @@
    '<button type="button" class="tna-entry-skip" id="tnaEntrySkip">প্রবেশ করুন · Enter Academy ↗</button>'+
    '<div class="tna-entry-progress" aria-hidden="true"></div>';
   document.body.insertBefore(overlay,document.body.firstChild);
+  document.documentElement.classList.remove("tna-entry-pending");
   document.body.classList.add('tna-entry-lock');
   let closed=false, portalTimer, closeTimer;
   function onKey(e){if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();finish()}}
@@ -93,7 +94,7 @@
    search.setAttribute('aria-label','মেনুর ভেতরে বিভাগ খুঁজুন');
    const toggle=sidebar.querySelector('.tna-mobile-nav-toggle');
    toggle.insertAdjacentElement('afterend',search);
-   search.addEventListener('input',()=>filterNavigation(sidebar,search.value));
+   search.addEventListener('input',()=>{filterNavigation(sidebar,search.value);if(mq.matches&&search.value.trim()){sidebar.classList.remove('tna-mobile-nav-closed');sidebar.classList.add('tna-mobile-nav-open');const t=sidebar.querySelector('.tna-mobile-nav-toggle');t.setAttribute('aria-expanded','true');t.textContent='✕  মেনু বন্ধ করুন';}});
   }
   const mq=window.matchMedia('(max-width: 800px)');
   function applyViewport(){

@@ -88,8 +88,24 @@ function setupMusicDockGeometry(dock){
   document.addEventListener('pointermove',move);document.addEventListener('pointerup',up,{once:true});
  }
  function resizeStart(e){
-  e.preventDefault();e.stopPropagation();var r=dock.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,ow=r.width,oh=r.height;
-  function move(ev){var maxW=window.innerWidth-r.left-6,maxH=window.innerHeight-r.top-6;dock.style.width=Math.max(280,Math.min(maxW,ow+ev.clientX-sx))+'px';dock.style.height=Math.max(230,Math.min(maxH,oh+ev.clientY-sy))+'px';}
+  e.preventDefault();e.stopPropagation();
+  var r=dock.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;
+  var ow=r.width,oh=r.height,ol=r.left,ot=r.top;
+  var anchorRight=(ol+ow/2)>window.innerWidth/2;
+  var anchorBottom=(ot+oh/2)>window.innerHeight/2;
+  function move(ev){
+   var maxW=Math.max(220,window.innerWidth-12),maxH=Math.max(190,window.innerHeight-12);
+   var wantedW=ow+ev.clientX-sx,wantedH=oh+ev.clientY-sy;
+   var nw=Math.max(Math.min(280,maxW),Math.min(maxW,wantedW));
+   var nh=Math.max(Math.min(230,maxH),Math.min(maxH,wantedH));
+   var nl=anchorRight?ol+ow-nw:ol;
+   var nt=anchorBottom?ot+oh-nh:ot;
+   nl=Math.max(6,Math.min(nl,window.innerWidth-nw-6));
+   nt=Math.max(6,Math.min(nt,window.innerHeight-nh-6));
+   dock.style.width=nw+'px';dock.style.height=nh+'px';
+   dock.style.left=nl+'px';dock.style.top=nt+'px';
+   dock.style.right='auto';dock.style.bottom='auto';
+  }
   function up(){document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);save();}
   document.addEventListener('pointermove',move);document.addEventListener('pointerup',up,{once:true});
  }

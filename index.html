@@ -1324,6 +1324,7 @@ function init(){renderRadicals();refreshKanjiFlashStats();document.getElementByI
 let nav=document.getElementById('lessonNav');nav.innerHTML='';lessons.forEach((l,i)=>{let b=document.createElement('button');b.className='nav';b.textContent=`${l.level} · Lesson ${l.number}`;b.onclick=()=>{stopLessonVideoPlayback();activeIndex=i;const group=b.closest('.lesson-nav-disclosure');if(group)group.open=true;switchView('lessons',document.getElementById('navLessons'));document.getElementById('search').value='';document.getElementById('levelFilter').value='all';renderLessons();document.querySelectorAll('#lessonNav .nav').forEach(x=>x.classList.remove('active'));b.classList.add('active')};nav.appendChild(b)});renderLessons();renderProgressDashboard()}
 function goToStatsSection(view,target){switchView(view);requestAnimationFrame(()=>{const el=document.getElementById(target);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})})}
 function stopLessonVideoPlayback(){const body=document.getElementById('lessonBody');if(body)body.querySelectorAll('.n5-video-frame iframe').forEach(frame=>{frame.src='about:blank'});if('speechSynthesis'in window)window.speechSynthesis.cancel()}
+function stopN3VideoPlayback(){const player=document.getElementById('n3Player');if(player)player.querySelectorAll('iframe').forEach(frame=>{frame.src='about:blank'})}
 function stopN4ListeningPlayback(){clearListeningVideoDock('n4');if(listeningN4ExamTicker){clearInterval(listeningN4ExamTicker);listeningN4ExamTicker=null}if(listeningN4ExamState){listeningN4ExamState=null}const p=document.getElementById('listeningN4Player');if(p){const frame=p.querySelector('iframe');if(frame)frame.src='about:blank';p.innerHTML='<p>তালিকা থেকে একটি ভিডিও বেছে নিয়ে Start Exam চাপো।</p>'}}
 function stopN5ListeningPlayback(){clearListeningVideoDock('n5');if(listeningExamTicker){clearInterval(listeningExamTicker);listeningExamTicker=null}if(listeningExamState){listeningExamState=null}const p=document.getElementById('listeningPlayer');if(p){const frame=p.querySelector('iframe');if(frame)frame.src='about:blank';p.innerHTML='<p>তালিকা থেকে একটি ভিডিও বেছে নিয়ে Start Exam চাপো।</p>'}}
 
@@ -1353,6 +1354,7 @@ function filterJapanNews(){const q=String(document.getElementById('jnewsSearch')
 function filterJapanHistory(query){const q=String(query||'').trim().toLocaleLowerCase();document.querySelectorAll('#jhistTimeline .jhist-era').forEach(card=>{const text=(card.innerText+' '+(card.dataset.search||'')).toLocaleLowerCase();card.classList.toggle('jhist-filter-hidden',!!q&&!text.includes(q))})}
 function switchView(view,btn){
  if(view!=='lessons')stopLessonVideoPlayback();
+ if(view!=='n3')stopN3VideoPlayback();
  if(view!=='listeningN4')stopN4ListeningPlayback();
  if(view!=='listening')stopN5ListeningPlayback();
  const views=['lessons','n3','kanji','radical','quiz','mockCenter','review','progress','notes','savedWords','settings','listening','listeningN4','reference','japanHistory','japanNews'];
@@ -1387,6 +1389,7 @@ function getN3Done(){try{return JSON.parse(localStorage.getItem('tna_n3_weekly_d
 function setN3Done(key,done){const all=getN3Done();if(done)all[key]=true;else delete all[key];localStorage.setItem('tna_n3_weekly_done_v1',JSON.stringify(all));renderN3Classroom()}
 function renderN3Classroom(){
  const weeks=document.getElementById('n3WeekList'),days=document.getElementById('n3DayGrid'),player=document.getElementById('n3Player');if(!weeks||!days||!player)return;
+ stopN3VideoPlayback();
  const done=getN3Done(),total=Object.values(N3_WEEKLY_VIDEOS).reduce((n,w)=>n+Object.keys(w).length,0),doneCount=Object.keys(done).length;
  document.getElementById('n3VideoCount').textContent=total+'টি ভিডিও যুক্ত';document.getElementById('n3ProgressCount').textContent=doneCount+' / 36 দিন সম্পন্ন';
  weeks.innerHTML=Array.from({length:6},(_,i)=>{const w=i+1,available=Object.keys(N3_WEEKLY_VIDEOS[w]||{}).length;return '<button class="n3-week-btn '+(n3SelectedWeek===w?'active':'')+'" onclick="selectN3Week('+w+')">WEEK '+w+'<small>'+available+'/6 videos</small></button>'}).join('');

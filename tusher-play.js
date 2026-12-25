@@ -47,7 +47,7 @@ function ensureMusicDock(){
  dock=document.createElement('aside');dock.id='tpMusicDock';dock.className='tp-music-dock';
  dock.innerHTML='<div class="tp-music-dock-head" id="tpMusicDragHandle"><span class="tp-music-live">⠿ ♫ BACKGROUND MUSIC · DRAG</span><button type="button" id="tpMusicClose" class="tp-music-close" aria-label="Close music player" title="Close">×</button></div><div class="tp-music-dock-title" id="tpMusicDockTitle">কোনো গান চলছে না</div><div class="tp-music-track-count" id="tpMusicTrackCount">Japanese Music Playlist</div><audio id="tpMusicAudio" controls preload="none" playsinline></audio><iframe id="tpMusicDrivePreview" title="Google Drive music player" allow="autoplay" referrerpolicy="no-referrer" style="display:none;width:100%;height:132px;border:0;border-radius:10px;background:#111"></iframe><div class="tp-music-controls"><button type="button" id="tpMusicPrev" class="tp-music-nav" aria-label="Play previous song" title="Play previous song">⏮ আগের</button><button type="button" id="tpMusicPause" class="tp-music-pause" aria-label="Pause music" title="Pause">Ⅱ</button><button type="button" id="tpMusicStop" class="tp-music-stop" aria-label="Stop music" title="Stop">■</button><button type="button" id="tpMusicNext" class="tp-music-nav" aria-label="Play next song" title="Play next song">পরের ⏭</button></div><p class="tp-music-hint" id="tpMusicHint">উপরের অংশ ধরে টেনে যেকোনো জায়গায় রাখো। নিচের ডান কোণ ধরে আকার ছোট-বড় করো।</p><div class="tp-music-resize" id="tpMusicResize" role="separator" aria-label="Resize music player" title="টেনে প্লেয়ারের আকার পরিবর্তন করো"><span>⤢</span></div>';
  document.body.appendChild(dock);
- var bubble=document.createElement('button');bubble.type='button';bubble.id='tpMusicBubble';bubble.className='tp-music-bubble';bubble.setAttribute('aria-label','Open background music player');bubble.innerHTML='<span class="tp-bubble-note">♫</span><span class="tp-bubble-bars"><i></i><i></i><i></i></span><span class="tp-bubble-pulse"></span>';document.body.appendChild(bubble);
+ var bubble=document.createElement('button');bubble.type='button';bubble.id='tpMusicBubble';bubble.className='tp-music-bubble';bubble.setAttribute('aria-label','Open background music player');bubble.innerHTML='<span class="tp-bubble-avatar"><span class="tp-bubble-note">♫</span><span class="tp-bubble-bars"><i></i><i></i><i></i></span></span><span class="tp-bubble-status"></span><span class="tp-bubble-pulse"></span>';document.body.appendChild(bubble);
  bubble.addEventListener('click',function(){if(bubble.dataset.dragged==='1'){bubble.dataset.dragged='0';return;}expandMusicDock();});
  setupMusicBubbleDrag(bubble);
  var audio=dock.querySelector('#tpMusicAudio');
@@ -105,21 +105,47 @@ function minimizeMusicDock(){
 }
 function expandMusicDock(){
  var dock=el('tpMusicDock'),bubble=el('tpMusicBubble');if(!dock||!bubble)return;
- var r=bubble.getBoundingClientRect();dock.style.left=Math.max(6,Math.min(r.left,window.innerWidth-dock.offsetWidth-6))+'px';dock.style.top=Math.max(6,Math.min(r.top,window.innerHeight-dock.offsetHeight-6))+'px';dock.style.right='auto';dock.style.bottom='auto';
+ var r=bubble.getBoundingClientRect(),rightSide=r.left+ r.width/2>window.innerWidth/2;
+ var left=rightSide?r.right-dock.offsetWidth:r.left;
+ dock.style.left=Math.max(6,Math.min(left,window.innerWidth-dock.offsetWidth-6))+'px';
+ dock.style.top=Math.max(6,Math.min(r.top-12,window.innerHeight-dock.offsetHeight-6))+'px';
+ dock.style.right='auto';dock.style.bottom='auto';
  dock.classList.remove('is-minimized');dock.classList.add('is-playing','is-visible');bubble.classList.remove('is-visible');
 }
 function saveMusicBubblePosition(bubble){var r=bubble.getBoundingClientRect();try{localStorage.setItem('tplay_music_bubble_position_v1',JSON.stringify({left:Math.round(r.left),top:Math.round(r.top)}))}catch(e){}}
 function setupMusicBubbleDrag(bubble){
  var saved=null;try{saved=JSON.parse(localStorage.getItem('tplay_music_bubble_position_v1')||'null')}catch(e){}
  if(saved&&Number.isFinite(saved.left)&&Number.isFinite(saved.top)){bubble.style.left=saved.left+'px';bubble.style.top=saved.top+'px';bubble.style.right='auto';bubble.style.bottom='auto';}
+ function clampToScreen(){
+  var r=bubble.getBoundingClientRect(),size=bubble.offsetWidth||62;
+  bubble.style.left=Math.max(6,Math.min(r.left,window.innerWidth-size-6))+'px';
+  bubble.style.top=Math.max(6,Math.min(r.top,window.innerHeight-size-6))+'px';
+  bubble.style.right='auto';bubble.style.bottom='auto';
+ }
  bubble.addEventListener('pointerdown',function(e){
   if(e.button!==undefined&&e.button!==0)return;
+  e.preventDefault();
   var sx=e.clientX,sy=e.clientY,r=bubble.getBoundingClientRect(),ox=r.left,oy=r.top,moved=false;
-  function move(ev){var dx=ev.clientX-sx,dy=ev.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;bubble.style.left=Math.max(6,Math.min(ox+dx,window.innerWidth-bubble.offsetWidth-6))+'px';bubble.style.top=Math.max(6,Math.min(oy+dy,window.innerHeight-bubble.offsetHeight-6))+'px';bubble.style.right='auto';bubble.style.bottom='auto';}
-  function up(){document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);if(moved){bubble.dataset.dragged='1';saveMusicBubblePosition(bubble);}else bubble.dataset.dragged='0';}
+  function move(ev){
+   var dx=ev.clientX-sx,dy=ev.clientY-sy;
+   if(Math.abs(dx)+Math.abs(dy)>5)moved=true;
+   bubble.style.left=Math.max(6,Math.min(ox+dx,window.innerWidth-bubble.offsetWidth-6))+'px';
+   bubble.style.top=Math.max(6,Math.min(oy+dy,window.innerHeight-bubble.offsetHeight-6))+'px';
+   bubble.style.right='auto';bubble.style.bottom='auto';
+  }
+  function up(){
+   document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);
+   if(moved){
+    var r=bubble.getBoundingClientRect(),mid=r.left+r.width/2;
+    var left=mid<window.innerWidth/2?6:window.innerWidth-r.width-6;
+    bubble.style.left=left+'px';
+    bubble.dataset.dragged='1';
+    saveMusicBubblePosition(bubble);
+   }else bubble.dataset.dragged='0';
+  }
   document.addEventListener('pointermove',move);document.addEventListener('pointerup',up,{once:true});
  });
- window.addEventListener('resize',function(){var r=bubble.getBoundingClientRect();bubble.style.left=Math.max(6,Math.min(r.left,window.innerWidth-66))+'px';bubble.style.top=Math.max(6,Math.min(r.top,window.innerHeight-66))+'px';});
+ window.addEventListener('resize',function(){clampToScreen();saveMusicBubblePosition(bubble);});
 }
 function updateMusicPauseButton(){
  var dock=el('tpMusicDock');if(!dock)return;var audio=dock.querySelector('#tpMusicAudio'),btn=dock.querySelector('#tpMusicPause'),paused=!audio||audio.paused;

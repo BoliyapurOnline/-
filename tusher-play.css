@@ -68,3 +68,9 @@
 .tp-volume-row input{flex:1;min-width:0;accent-color:#d5b574;cursor:pointer}
 .tp-volume-row output{min-width:36px;text-align:right;color:#e4ca93;font:700 11px Arial,sans-serif}
 .tp-music-dock audio{display:none}
+
+/* Immediate pause/resume control for the native music player */
+.tp-music-controls{grid-template-columns:minmax(0,1fr) 42px 42px minmax(0,1fr)}
+.tp-music-controls .tp-music-pause{width:38px;height:38px;padding:0;border:1px solid #b99354;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f0d49d,#b88b4c);color:#17120a;font:800 17px Arial,sans-serif;cursor:pointer;box-shadow:0 3px 12px #0005}
+.tp-music-controls .tp-music-pause:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.tp-music-controls .tp-music-pause.is-paused{background:linear-gradient(145deg,#34483d,#172720);color:#f8e8c8;border-color:#756344}

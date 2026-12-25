@@ -1,0 +1,56 @@
+/* Tusher Nihongo Academy — premium entry + effortless navigation */
+:root{--tna-entry-gold:#d8bb78;--tna-entry-gold-light:#f4e4b7;--tna-entry-ink:#17191d;--tna-entry-red:#bc1730}
+body.tna-entry-lock{overflow:hidden}
+#tnaWelcome{position:fixed;inset:0;z-index:1000000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,rgba(197,161,91,.15),transparent 38%),linear-gradient(145deg,#101318 0%,#191d23 52%,#101216 100%);color:#fff8e9;opacity:1;visibility:visible;transition:opacity .85s ease,visibility .85s ease}
+#tnaWelcome:before,#tnaWelcome:after{content:"";position:absolute;width:min(72vw,680px);aspect-ratio:1;border:1px solid rgba(216,187,120,.16);border-radius:50%;pointer-events:none}
+#tnaWelcome:after{width:min(92vw,900px);border-color:rgba(216,187,120,.08)}
+#tnaWelcome.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.tna-entry-stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 17% 24%,#f4e4b7aa 45%,transparent 70%),radial-gradient(1px 1px at 78% 19%,#f4e4b766 45%,transparent 70%),radial-gradient(2px 2px at 85% 72%,#f4e4b766 45%,transparent 70%),radial-gradient(1px 1px at 24% 81%,#f4e4b755 45%,transparent 70%);opacity:.7}
+.tna-entry-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(92vw,620px);padding:28px 18px;text-align:center;animation:tnaEntryRise 1s both}
+.tna-entry-kicker{font:800 10px/1.5 Arial,sans-serif;letter-spacing:3.6px;color:#d9c18d;text-transform:uppercase;margin-bottom:23px}
+.tna-entry-flag-stage{position:relative;display:grid;place-items:center;width:min(76vw,340px);height:min(48vw,220px);perspective:900px;margin:0 auto 25px}
+.tna-entry-halo{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(188,23,48,.2),rgba(216,187,120,.08) 48%,transparent 70%);filter:blur(5px);animation:tnaHaloPulse 2.8s ease-in-out infinite}
+.tna-entry-flag{position:relative;width:min(68vw,270px);aspect-ratio:3/2;background:linear-gradient(110deg,#fff 0%,#fff 34%,#f7f5ef 50%,#fff 67%,#f6f4ed 100%);border-radius:4px;box-shadow:0 20px 48px #0008,0 0 0 1px #ffffff55;transform-style:preserve-3d;transform-origin:left center;animation:tnaFlagWave 2.7s ease-in-out infinite}
+.tna-entry-flag:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 13%,rgba(30,35,44,.045) 15%,transparent 19%);mix-blend-mode:multiply;opacity:.5}
+.tna-entry-flag:after{content:"";position:absolute;left:50%;top:50%;width:60%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 38% 35%,#d92c43 0%,#c71932 62%,#a70f27 100%);box-shadow:0 0 25px rgba(188,23,48,.28),0 0 60px rgba(188,23,48,.12);animation:tnaSunPulse 2.7s ease-in-out infinite}
+.tna-entry-flag-pole{position:absolute;left:calc(50% - min(34vw,135px) - 8px);top:8%;height:84%;width:4px;border-radius:4px;background:linear-gradient(90deg,#7c6540,#ead49b,#9a7b49);box-shadow:2px 0 7px #0006}
+.tna-entry-brand{margin:4px 0 0;font:700 clamp(24px,5vw,36px)/1.25 'Hind Siliguri',sans-serif;letter-spacing:.2px;color:#f8edcf;text-shadow:0 0 7px #d8bb78,0 0 18px #d8bb7877,0 2px 12px #000}
+.tna-entry-brand span{color:#e6c984}
+.tna-entry-subtitle{margin:9px 0 0;color:#d1c8b5;font:500 14px/1.7 'Hind Siliguri',sans-serif;letter-spacing:.3px}
+.tna-entry-rule{width:112px;height:1px;margin:20px auto 0;background:linear-gradient(90deg,transparent,#d8bb78,transparent)}
+.tna-entry-skip{position:absolute;z-index:2;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:1px solid #d8bb7866;border-radius:999px;padding:9px 19px;background:#ffffff0b;color:#f2e5c5;font:600 13px 'Hind Siliguri',sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.tna-entry-skip:hover{background:#d8bb7822;border-color:#e7cd91}
+.tna-entry-progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:#ffffff12}
+.tna-entry-progress:after{content:"";display:block;width:0;height:100%;background:linear-gradient(90deg,#9b783f,#f1d89e);animation:tnaEntryProgress 4.15s linear forwards}
+#tnaWelcome.is-portal .tna-entry-flag{animation:tnaFlagPortal .95s cubic-bezier(.2,.75,.2,1) forwards}
+#tnaWelcome.is-portal .tna-entry-flag:after{animation:tnaSunPortal .95s cubic-bezier(.2,.75,.2,1) forwards}
+#tnaWelcome.is-portal .tna-entry-brand{animation:tnaGoldFlash .9s ease-in-out}
+@keyframes tnaEntryRise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes tnaFlagWave{0%,100%{transform:rotateY(-7deg) rotateZ(-.5deg) skewY(.4deg)}50%{transform:rotateY(8deg) rotateZ(.5deg) skewY(-.4deg)}}
+@keyframes tnaHaloPulse{0%,100%{transform:scale(.88);opacity:.62}50%{transform:scale(1.12);opacity:1}}
+@keyframes tnaSunPulse{0%,100%{box-shadow:0 0 20px rgba(188,23,48,.24),0 0 42px rgba(188,23,48,.1)}50%{box-shadow:0 0 34px rgba(188,23,48,.52),0 0 76px rgba(188,23,48,.24)}}
+@keyframes tnaFlagPortal{to{transform:scale(2.7);opacity:0;filter:blur(7px)}}
+@keyframes tnaSunPortal{to{transform:translate(-50%,-50%) scale(2.4);opacity:.15;filter:blur(16px)}}
+@keyframes tnaGoldFlash{50%{text-shadow:0 0 14px #f4e4b7,0 0 34px #d8bb78,0 0 62px #d8bb7888}}
+@keyframes tnaEntryProgress{to{width:100%}}
+/* Clear, searchable navigation */
+.tna-nav-search{display:block;width:100%;margin:0 0 10px;padding:10px 12px;border:1px solid rgba(226,201,142,.28);border-radius:11px;background:rgba(255,255,255,.07);color:#fff8e9;font:14px 'Hind Siliguri',sans-serif;outline:none}
+.tna-nav-search::placeholder{color:#c9c1b2}
+.tna-nav-search:focus{border-color:#e2c98e;box-shadow:0 0 0 3px rgba(226,201,142,.13)}
+.tna-mobile-nav-toggle{display:none;width:100%;min-height:44px;margin:0 0 9px;padding:9px 12px;border:1px solid rgba(226,201,142,.35);border-radius:11px;background:linear-gradient(105deg,#d8bb78,#f0dfb5);color:#25231e;font:700 14px 'Hind Siliguri',sans-serif;text-align:left;cursor:pointer}
+.sidebar .nav[hidden],.sidebar .nav-section-label[hidden],.sidebar .lesson-nav-disclosure[hidden]{display:none!important}
+@media(max-width:800px){
+ .tna-mobile-nav-toggle{display:block}
+ .sidebar.tna-mobile-nav-closed{display:block;max-height:none}
+ .sidebar.tna-mobile-nav-closed>:not(.learning-menu-title):not(.tna-mobile-nav-toggle):not(.tna-nav-search){display:none!important}
+ .sidebar.tna-mobile-nav-open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+ .sidebar.tna-mobile-nav-open>.learning-menu-title,.sidebar.tna-mobile-nav-open>.tna-mobile-nav-toggle,.sidebar.tna-mobile-nav-open>.tna-nav-search,.sidebar.tna-mobile-nav-open>.nav-section-label,.sidebar.tna-mobile-nav-open>.lesson-nav-disclosure,.sidebar.tna-mobile-nav-open>.sidebar-course-note{grid-column:1/-1}
+ .sidebar.tna-mobile-nav-open>.nav-section-label{margin:9px 6px 3px}
+ .sidebar.tna-mobile-nav-open>.nav{min-height:43px;padding:8px 7px;font-size:12px}
+ .sidebar.tna-mobile-nav-open .lesson-nav-disclosure{max-height:240px;overflow:auto}
+}
+@media(max-width:420px){.tna-entry-kicker{letter-spacing:2.5px;font-size:9px}.tna-entry-subtitle{font-size:13px}.tna-entry-skip{bottom:max(18px,env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){
+ #tnaWelcome,#tnaWelcome *{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+ #tnaWelcome{transition:opacity .2s ease,visibility .2s ease}
+}

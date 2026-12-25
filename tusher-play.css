@@ -53,14 +53,16 @@
 /* Messenger-style persistent mini music bubble */
 .tp-music-dock.is-minimized{display:none!important}
 .tp-music-dock.is-visible{display:flex}
-.tp-music-bubble{position:fixed;left:auto;top:auto;right:22px;bottom:22px;z-index:100002;width:62px;height:62px;padding:0;border:2px solid #e3c58a;border-radius:50%;display:none;align-items:center;justify-content:center;gap:2px;background:radial-gradient(circle at 32% 25%,#496c5b,#132a22 68%,#09140f);color:#f9e6bf;box-shadow:0 8px 28px #0008,0 0 0 5px #d7b87820;cursor:grab;touch-action:none;user-select:none}
+.tp-music-bubble{position:fixed;left:auto;top:auto;right:22px;bottom:22px;z-index:100002;width:66px;height:66px;padding:0;border:2px solid #e3c58a;border-radius:50%;display:none;align-items:center;justify-content:center;background:linear-gradient(145deg,#17251e,#080f0c);color:#f9e6bf;box-shadow:0 7px 24px #0009,0 0 0 4px #d7b87824;cursor:grab;touch-action:none;user-select:none;transition:box-shadow .18s ease}
 .tp-music-bubble.is-visible{display:flex}
 .tp-music-bubble:active{cursor:grabbing}
-.tp-bubble-note{font:900 27px/1 Arial,sans-serif;transform:translateY(-1px)}
-.tp-bubble-bars{height:21px;display:flex;align-items:center;gap:2px}
-.tp-bubble-bars i{display:block;width:3px;border-radius:3px;background:#e9c987;height:7px;animation:tpBubbleWave .8s ease-in-out infinite alternate}
+.tp-bubble-avatar{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:2px;background:radial-gradient(circle at 35% 25%,#557763,#1b392b 72%,#0b1710);border:1px solid #d9bd83;box-shadow:inset 0 1px 5px #ffffff30}
+.tp-bubble-note{font:900 25px/1 Arial,sans-serif;transform:translateY(-1px)}
+.tp-bubble-bars{height:20px;display:flex;align-items:center;gap:2px}
+.tp-bubble-bars i{display:block;width:3px;border-radius:3px;background:#f1d69c;height:7px;animation:tpBubbleWave .8s ease-in-out infinite alternate}
 .tp-bubble-bars i:nth-child(2){height:16px;animation-delay:.2s}
 .tp-bubble-bars i:nth-child(3){height:10px;animation-delay:.4s}
+.tp-bubble-status{position:absolute;right:1px;bottom:2px;width:14px;height:14px;border:2px solid #101a13;border-radius:50%;background:#43c879;box-shadow:0 0 0 1px #ffffff30}
 .tp-bubble-pulse{position:absolute;inset:-5px;border:1px solid #e2c18780;border-radius:50%;pointer-events:none}
 @keyframes tpBubbleWave{from{transform:scaleY(.45);opacity:.65}to{transform:scaleY(1);opacity:1}}
-@media(max-width:520px){.tp-music-bubble{width:58px;height:58px}}
+@media(max-width:520px){.tp-music-bubble{width:60px;height:60px}.tp-bubble-avatar{width:50px;height:50px}}

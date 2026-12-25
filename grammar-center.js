@@ -46,7 +46,7 @@ window.tnaGcToggle=function(id){const el=document.getElementById(id);if(!el)retu
 window.tnaGcMark=function(n){const p=progress();p[n]=!p[n];saveProgress(p);render()};
 window.tnaGcSector=function(n){const input=document.getElementById("grammarCenterSearch");if(input)input.value="";window.__tnaGcSector=n;render()};
 function pointHTML(p,i){
- return '<article class="tna-gc-point"><div class="tna-gc-point-top"><span class="tna-gc-point-no">GRAMMAR '+String(i+1).padStart(2,"0")+'</span><span class="tna-gc-point-tag">KEY PATTERN</span></div><h5>'+esc(p.pattern)+'</h5><p class="tna-gc-meaning">'+esc(p.meaning)+'</p><div class="tna-gc-formula"><small>গঠন / FORMULA</small><code>'+esc(p.formula)+'</code></div><div class="tna-gc-example"><div class="tna-gc-example-label">EXAMPLE SENTENCE</div><div class="tna-gc-jp">'+esc(p.kanji||p.kana)+'</div><div class="tna-gc-kana">'+esc(p.kana)+'</div><div class="tna-gc-romaji">'+esc(p.romaji)+'</div><div class="tna-gc-translation">'+esc(p.bn)+'</div></div><div class="tna-gc-breakdown"><b>🔍 বাক্য ভেঙে বোঝো</b><p>'+esc(p.breakdown)+'</p></div><div class="tna-gc-tip"><b>💡 Sensei Tip</b><p>'+esc(p.tip)+'</p></div></article>';
+ return '<article class="tna-gc-point"><div class="tna-gc-point-top"><span class="tna-gc-point-no">GRAMMAR '+String(i+1).padStart(2,"0")+'</span><span class="tna-gc-point-tag">KEY PATTERN</span></div><h5>'+esc(p.pattern)+'</h5><p class="tna-gc-meaning">'+esc(p.meaning)+'</p><div class="tna-gc-formula"><small>গঠন / FORMULA</small><code>'+esc(p.formula)+'</code></div><div class="tna-gc-example"><div class="tna-gc-example-label">JAPANESE EXAMPLE · 日本語</div><div class="tna-gc-jp">'+esc(p.kanji||p.kana)+'</div><div class="tna-gc-kana">'+esc(p.kana)+'</div><div class="tna-gc-romaji">'+esc(p.romaji)+'</div><div class="tna-gc-english"><span>ENGLISH EXAMPLE</span><p>'+esc(p.english||"English example is being prepared.")+'</p></div><div class="tna-gc-translation"><span>বাংলা অর্থ</span><p>'+esc(p.bn)+'</p></div></div><div class="tna-gc-breakdown"><b>🔍 বাক্য ভেঙে বোঝো</b><p>'+esc(p.breakdown)+'</p></div><div class="tna-gc-tip"><b>💡 Sensei Tip</b><p>'+esc(p.tip)+'</p></div></article>';
 }
 function render(){
  const host=document.getElementById("grammarCenterContent");if(!host)return;
@@ -59,7 +59,7 @@ function render(){
   const items=map.filter(x=>x.lesson>=sec.start&&x.lesson<=sec.end);
   const visible=items.map(item=>{
    const n=item.lesson,pack=library[n],points=pack?.points||[],keypoints=legacy[n]||item.points||[];
-   const searchText=["lesson "+n,"lesson "+String(n).padStart(2,"0"),sec.title,sec.bn,sec.desc,sec.level,pack?.intro,keypoints.join(" "),points.map(p=>[p.pattern,p.meaning,p.formula,p.kana,p.kanji,p.romaji,p.bn,p.breakdown,p.tip].join(" ")).join(" ")].join(" ").toLocaleLowerCase();
+   const searchText=["lesson "+n,"lesson "+String(n).padStart(2,"0"),sec.title,sec.bn,sec.desc,sec.level,pack?.intro,keypoints.join(" "),points.map(p=>[p.pattern,p.meaning,p.formula,p.kana,p.kanji,p.romaji,p.english,p.bn,p.breakdown,p.tip].join(" ")).join(" ")].join(" ").toLocaleLowerCase();
    if(q&&!searchText.includes(q))return "";
    const cardId="tnaGcLesson"+n;
    const expanded=points.length?'<div class="tna-gc-classroom"><div class="tna-gc-classroom-intro"><span>বাংলা Grammar Class · '+String(n).padStart(2,"0")+'</span><p>'+esc(pack?.intro||"এই Lesson-এর Grammar Point উদাহরণসহ শিখে নাও।")+'</p></div>'+points.map(pointHTML).join("")+'</div>':'<div class="tna-gc-no-detail">এই Lesson-এর বিস্তারিত বাংলা ব্যাখ্যা প্রস্তুত হচ্ছে।</div>';
@@ -73,6 +73,14 @@ function render(){
 }
 window.renderGrammarCenter=render;window.TNA_GRAMMAR_SECTORS=sectors;
 const style=document.createElement("style");style.textContent=`
+.tna-gc-english{margin:13px 0 0;padding:13px 14px;border:1px solid #e6d8b8;border-left:3px solid #bd9858;border-radius:11px;background:linear-gradient(110deg,#fffaf0,#fff 72%);color:#263653}
+.tna-gc-english>span,.tna-gc-translation>span{display:block;margin-bottom:5px;font:800 9px/1.4 Arial,sans-serif;letter-spacing:1.5px;color:#9a7538}
+.tna-gc-english p,.tna-gc-translation p{margin:0;font:600 15px/1.6 Georgia,'Times New Roman',serif;color:#23314c}
+.tna-gc-translation{margin-top:9px}
+.tna-gc-translation>span{font-family:'Hind Siliguri',sans-serif;font-size:11px;letter-spacing:.2px;color:#66758e}
+.tna-gc-translation p{font:500 14px/1.65 'Hind Siliguri',sans-serif;color:#46536a}
+@media(prefers-color-scheme:dark){.tna-gc-english{background:#202a3b;border-color:#62543b;color:#f3e7cd}.tna-gc-english p{color:#f5e9cf}.tna-gc-translation p{color:#d9e0ec}}
+
 #grammarView{--gc-ink:#172544;--gc-muted:#69758b;--gc-gold:#bd9858;--gc-line:#e9e3d8}
 .tna-gc-hero{position:relative;overflow:hidden;padding:clamp(22px,4vw,42px);border-radius:24px;background:radial-gradient(circle at 82% 15%,#d5b87955,transparent 27%),radial-gradient(circle at 5% 110%,#3b568f88,transparent 38%),linear-gradient(125deg,#101a36 0%,#1b315b 58%,#273f6b 100%);color:#fff;box-shadow:0 18px 48px #14264a24;margin-bottom:17px}
 .tna-gc-hero:after{content:"文法";position:absolute;right:5%;bottom:-35px;font:700 clamp(90px,17vw,190px)/1 "Noto Sans JP",sans-serif;color:#fff;opacity:.055;pointer-events:none}

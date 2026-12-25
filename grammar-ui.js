@@ -44,6 +44,9 @@
     }else{
       body='<div class="tna-grammar-roadmap"><h4>এই Lesson-এর Grammar Syllabus</h4><p>নিচের বিষয়গুলো Minna no Nihongo-এর প্রচলিত Lesson sequence অনুযায়ী সাজানো। পূর্ণ ব্যাখ্যা, উদাহরণ ও যাচাইকৃত প্রশ্ন ধাপে ধাপে যুক্ত হবে—অসম্পূর্ণ ব্যাখ্যাকে সম্পূর্ণ বলে দেখানো হচ্ছে না।</p><ol>'+((map?.points)||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>';
     }
+    if(num===50){
+      body+='<section class="tna-grammar-exam tna-n3-library"><div class="tna-grammar-exam-head"><div><span class="tna-grammar-eyebrow">JLPT N3 · GRAMMAR LIBRARY</span><h4>N3 Grammar Library</h4><p>'+esc(DATA.n3.note)+'</p></div></div>'+DATA.n3.groups.map((g,i)=>'<div class="tna-n3-group"><h5>'+(i+1)+'. '+esc(g.name)+'</h5><div class="tna-n3-patterns">'+g.patterns.map(p=>'<span>'+esc(p)+'</span>').join('')+'</div></div>').join('')+'</section>';
+    }
     return '<section class="tna-grammar-unit"><button class="tna-grammar-toggle" onclick="tnaGrammarToggle(\'tnaGrammarBody'+index+'\')"><span><small>文法 · GRAMMAR UNIT</small><b>এই Lesson-এর Grammar শিখি</b><em>সূত্র · বাংলা ব্যাখ্যা · উদাহরণ · ভুল সংশোধন · Exam</em></span><strong>＋</strong></button><div id="tnaGrammarBody'+index+'" class="tna-grammar-body">'+(detail?'<div class="tna-grammar-hero"><span>'+level+' · LESSON '+num+'</span><h3>'+esc(detail.title)+'</h3><p>বইয়ের মতো ধাপে ধাপে Grammar শেখো, উদাহরণ বিশ্লেষণ করো এবং শেষে পরীক্ষা দাও।</p></div>':'')+body+'</div></section>';
   };
 })();

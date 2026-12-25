@@ -1272,6 +1272,58 @@ body.dark-mode .ref-intro,body.dark-mode .ref-voice-bar{background:#253a2a;borde
 .kanji-radical-info small{display:block;color:#71809b;font-size:10px;font-weight:800;letter-spacing:.6px}
 .kanji-radical-info strong{display:block;color:#243b70}
 .kanji-radical-info p{margin:2px 0 0;font-size:12px;color:#65718a}
+
+/* Large visual-learning treatment: Kanji + matching radical illustration */
+.radical-grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+.radical-card{min-height:188px;padding:16px;border-radius:16px}
+.radical-glyph-row{gap:14px;align-items:center;min-height:82px}
+.radical-glyph{font-size:66px;line-height:1.12;min-width:78px;text-align:center}
+.radical-emoji{min-width:64px;height:64px;padding:4px 8px;font-size:42px;border-radius:15px;box-shadow:0 2px 8px rgba(20,45,90,.09)}
+.radical-card strong{font-size:16px;line-height:1.45}
+.radical-card .radical-kana{font-size:18px}
+.radical-card small{font-size:13px;line-height:1.5}
+.radical-level-tags{font-size:12px}
+.radical-detail{padding:22px}
+.radical-detail-head{gap:22px;align-items:center}
+.radical-detail-glyph{font-size:112px;min-width:130px;text-align:center}
+.radical-detail-head>.radical-emoji{min-width:86px;height:86px;font-size:58px}
+.radical-detail h2{font-size:27px}
+.radical-meaning>div{padding:15px;font-size:16px}
+.radical-example{min-width:170px;padding:14px}
+.radical-example strong{font-size:42px!important}
+.kanji-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:13px}
+.kanji-card{min-height:205px;padding:16px}
+.kanji-char{font-size:66px}
+.kanji-radical-mini{gap:9px;padding:7px 10px;font-size:14px}
+.kanji-radical-mini b{font-size:31px}
+.kanji-radical-mini span{font-size:15px}
+.kanji-radical-info{gap:18px;padding:17px}
+.kanji-radical-info .radical-symbol{font-size:66px;min-width:72px;text-align:center}
+.kanji-radical-info .radical-emoji{min-width:62px;height:62px;font-size:42px}
+.kanji-radical-info strong{font-size:18px}
+.kanji-radical-info p{font-size:14px}
+.kanji-detail-char{font-size:118px}
+@media(max-width:600px){
+ .radical-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .radical-card{padding:10px;min-height:165px}
+ .radical-glyph-row{gap:6px;min-height:64px}
+ .radical-glyph{font-size:48px;min-width:48px}
+ .radical-card .radical-emoji{min-width:46px;height:46px;font-size:31px}
+ .radical-card strong{font-size:13px}
+ .radical-card .radical-kana{font-size:15px}
+ .radical-card small{font-size:11px}
+ .radical-detail-head{flex-wrap:wrap;gap:10px}
+ .radical-detail-glyph{font-size:82px;min-width:86px}
+ .radical-detail-head>.radical-emoji{min-width:62px;height:62px;font-size:42px}
+ .kanji-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kanji-char{font-size:54px}
+ .kanji-radical-info{gap:9px;padding:11px}
+ .kanji-radical-info .radical-symbol{font-size:48px;min-width:48px}
+ .kanji-radical-info .radical-emoji{min-width:44px;height:44px;font-size:30px}
+ .kanji-detail-head{grid-template-columns:95px 1fr;gap:10px}
+ .kanji-detail-char{font-size:78px}
+}
+
 </style><script>
 
 const RADICAL_DATA=[

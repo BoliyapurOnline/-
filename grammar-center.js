@@ -53,7 +53,7 @@ function lessonVocabulary(n){
   const lines=(entry?.lines||[]).map(x=>String(x||"").trim()).filter(Boolean);
   const v=entry?.vocab||{};
   const first=lines[0]||"";
-  if(!v.japanese&&!/^\s*[0-9০-৯]+[.)।]/.test(first))return null;
+  if(!v.japanese&&(!/^\s*[0-9০-৯]+[.)।]/.test(first)||!/[—–]/.test(first)))return null;
   let japanese=v.japanese||"",reading=v.reading||"",romaji=v.romaji||"",english=v.english||"",bangla=v.bangla||"";
   if(!japanese){
    const raw=first.replace(/^\s*[0-9০-৯]+[.)।]\s*/,"").trim();

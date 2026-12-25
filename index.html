@@ -835,6 +835,10 @@ body.dark-mode .jhist-photo,body.dark-mode .jhist-fact-card{background:#20232a;b
 body.dark-mode .jhist-photo figcaption{color:#b6b4ac}
 body.dark-mode .jhist-jp-terms span,body.dark-mode .jhist-caution{background:#302b20;border-color:#625334;color:#ead8b1}
 
+
+/* N3 weekly video classroom */
+.n3-hero{padding:22px;border:1px solid #d9c99a;border-radius:18px;background:linear-gradient(130deg,#fffaf0,#f0f5ed);color:#314638;margin-bottom:18px}.n3-kicker{font-size:11px;letter-spacing:2px;font-weight:800;color:#9b7b35}.n3-hero h2{margin:7px 0;font-size:25px}.n3-hero p{margin:0;line-height:1.7}.n3-summary{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.n3-summary span{border:1px solid #dfd2ad;border-radius:30px;padding:6px 11px;font-size:12px;font-weight:700;background:#fff9e9}.n3-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:15px}.n3-week-list{display:grid;align-content:start;gap:8px}.n3-week-btn,.n3-day-btn{border:1px solid var(--line);border-radius:12px;background:var(--panel,#fff);color:var(--text);padding:11px;text-align:left;cursor:pointer;font-weight:700}.n3-week-btn.active,.n3-day-btn.active{border-color:#b99a50;background:linear-gradient(135deg,#fff8e6,#edf4eb);color:#43533d}.n3-week-btn small,.n3-day-btn small{display:block;font-weight:500;color:var(--muted);margin-top:3px}.n3-day-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}.n3-player{border:1px solid var(--line);border-radius:16px;padding:15px;background:var(--panel,#fff)}.n3-player-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}.n3-player-head h3{margin:0 0 4px}.n3-video-frame{width:100%;aspect-ratio:16/9;background:#111;border-radius:12px;overflow:hidden}.n3-video-frame iframe{width:100%;height:100%;border:0}.n3-video-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.n3-empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.n3-day-btn:disabled{opacity:.65;cursor:default;border-style:dashed}.n3-complete{color:#23834c;font-size:12px;font-weight:800}@media(max-width:700px){.n3-layout{grid-template-columns:1fr}.n3-week-list{grid-template-columns:repeat(3,minmax(0,1fr))}.n3-week-btn{text-align:center;padding:9px 5px}.n3-day-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.n3-hero{padding:16px}.n3-hero h2{font-size:21px}}body.dark-mode .n3-hero{background:linear-gradient(130deg,#2a3023,#1e3328);color:#e7eee2;border-color:#625637}body.dark-mode .n3-week-btn.active,body.dark-mode .n3-day-btn.active{background:#314532;color:#e5f0df;border-color:#9b8651}
+
 </style><style id="reference-library-styles">
 #referenceView{--ref-ink:#23382c;--ref-muted:#718276;--ref-line:#e2e9e1;--ref-green:#28583e;--ref-gold:#b38a4c;color:var(--ref-ink)}
 .ref-module-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(20px,3vw,32px);border-radius:24px;background:radial-gradient(circle at 88% 8%,#ffffff35 0 2px,transparent 3px),linear-gradient(120deg,#163b2c 0%,#286044 60%,#8a7148 100%);color:#fff;margin:5px 0 18px;box-shadow:0 16px 36px #173f3120;overflow:hidden}
@@ -921,10 +925,14 @@ body.dark-mode .ref-intro,body.dark-mode .ref-voice-bar{background:#253a2a;borde
 <button class="nav" id="navReference" data-view="reference" onclick="switchView('reference',this)">📚 Japanese Reference · 7 Sectors</button>
 <div class="nav-section-label">SETTINGS &amp; DATA</div>
 <button class="nav" id="navSettings" data-view="settings" onclick="switchView('settings',this)">⚙️ Settings &amp; Backup</button>
-<details class="lesson-nav-disclosure"><summary><span>Course Lessons</span><small>N5 01–25 · N4 26–50</small></summary><div id="lessonNav"></div></details>
+<button class="nav" id="navN3" data-view="n3" onclick="switchView('n3',this)">🎬 N3 Weekly Video Class</button><details class="lesson-nav-disclosure"><summary><span>Course Lessons</span><small>N5 01–25 · N4 26–50</small></summary><div id="lessonNav"></div></details>
 <p class="notice sidebar-course-note">৫০টি Lesson · N5 + N4</p></aside>
 <main class="main"><nav class="breadcrumbs" aria-label="Breadcrumb"><span>Academy</span><span aria-hidden="true">/</span><strong id="pageBreadcrumb">Learning Dashboard</strong></nav><div class="stats"><button type="button" class="stat stat-link" onclick="goToStatsSection('lessons','lessonBody')" aria-label="৫০টি Lesson দেখুন"><strong id="lessonCount">0</strong><span>Lessons <small>↗ দেখুন</small></span></button><button type="button" class="stat stat-link" onclick="goToStatsSection('lessons','lessonBody')" aria-label="Vocabulary entries দেখুন"><strong id="wordCount">0</strong><span>Vocabulary entries <small>↗ দেখুন</small></span></button><button type="button" class="stat stat-link" onclick="goToStatsSection('kanji','kanjiGrid')" aria-label="Kanji characters দেখুন"><strong id="kanjiCount">0</strong><span>Kanji characters <small>↗ দেখুন</small></span></button></div>
 <section class="panel hidden" id="lessonsView"><div class="toolbar"><input id="search" placeholder="জাপানি / বাংলা / English দিয়ে খুঁজুন..." oninput="renderLessons()"><select id="levelFilter" onchange="renderLessons()"><option value="all">N5 + N4</option><option value="N5">N5 only</option><option value="N4">N4 only</option></select></div><div id="lessonBody"></div></section>
+<section class="panel hidden" id="n3View">
+ <div class="n3-hero"><div class="n3-kicker">JLPT N3 · INTERMEDIATE</div><h2>🎬 N3 Weekly Video Classroom</h2><p>সপ্তাহ অনুযায়ী Day বেছে ভিডিও দেখো। প্রতিটি সপ্তাহে ৬টি Study Day রাখা হয়েছে।</p><div class="n3-summary"><span id="n3VideoCount">34টি ভিডিও যুক্ত</span><span id="n3ProgressCount">0 / 36 দিন সম্পন্ন</span></div></div>
+ <div class="n3-layout"><aside class="n3-week-list" id="n3WeekList"></aside><div class="n3-main"><div class="n3-day-grid" id="n3DayGrid"></div><div id="n3Player" class="n3-player"><div class="n3-empty">একটি Week ও Day নির্বাচন করো।</div></div></div></div>
+</section>
 <section class="panel hidden" id="kanjiView"><div class="kanji-intro"><div style="font-size:13px;opacity:.85">漢字 MASTER CLASS · JLPT N5 → N1</div><h2 style="margin:4px 0;font-size:27px">N5 থেকে N1 পর্যন্ত Kanji শিখুন ✨</h2><p>বাংলা ও English meaning, Onyomi, Kunyomi, উচ্চারণ এবং example word—সব এক জায়গায়। সম্পূর্ণ Library-তে পাঁচটি JLPT study level-এর Kanji রয়েছে।</p></div><div class="toolbar kanji-filter-row"><input id="kanjiSearch" type="search" placeholder="একটি Kanji লিখো: 学 / বাংলা বা English meaning / reading..." oninput="renderKanji()"><select id="kanjiLevel" onchange="renderKanji()"><option value="all">সব Level · N5–N1</option><option value="N1">N1 · Advanced</option><option value="N2">N2 · Upper Intermediate</option><option value="N3">N3 · Intermediate</option><option value="N4">N4 · Elementary</option><option value="N5">N5 · Beginner</option></select><button class="btn secondary" onclick="resetKanjiFilters()">Reset</button></div><div class="kanji-level-chips"><button class="kanji-level-chip" data-level="all" onclick="setKanjiLevel('all')">ALL</button><button class="kanji-level-chip" data-level="N1" onclick="setKanjiLevel('N1')">N1</button><button class="kanji-level-chip" data-level="N2" onclick="setKanjiLevel('N2')">N2</button><button class="kanji-level-chip" data-level="N3" onclick="setKanjiLevel('N3')">N3</button><button class="kanji-level-chip" data-level="N4" onclick="setKanjiLevel('N4')">N4</button><button class="kanji-level-chip" data-level="N5" onclick="setKanjiLevel('N5')">N5</button></div><p class="notice" id="kanjiResultCount"></p><div class="kanji-progress-line" id="kanjiProgressLine"></div>
 <div class="kanji-flash-wrap" id="kanjiFlashWrap">
  <div class="kanji-flash-head"><div><h3>🃏 Kanji Flashcards</h3><div class="kanji-flash-level-note">বর্তমান Level ও Search অনুযায়ী সব Kanji দিয়ে Practice</div></div><span class="tag" id="kanjiFlashLevel">ALL LEVELS</span></div>
@@ -1346,15 +1354,16 @@ function switchView(view,btn){
  if(view!=='lessons')stopLessonVideoPlayback();
  if(view!=='listeningN4')stopN4ListeningPlayback();
  if(view!=='listening')stopN5ListeningPlayback();
- const views=['lessons','kanji','radical','quiz','mockCenter','review','progress','notes','savedWords','settings','listening','listeningN4','reference','japanHistory','japanNews'];
+ const views=['lessons','n3','kanji','radical','quiz','mockCenter','review','progress','notes','savedWords','settings','listening','listeningN4','reference','japanHistory','japanNews'];
  views.forEach(v=>{const el=document.getElementById(v+'View');if(el)el.classList.toggle('hidden',v!==view)});
  document.querySelectorAll('.sidebar>.nav').forEach(x=>x.classList.remove('active'));
  if(!btn)btn=document.querySelector('.sidebar>.nav[data-view="'+view+'"]');
  if(btn)btn.classList.add('active');
- const labels={progress:'Learning Dashboard',lessons:'Lessons & Vocabulary',kanji:'Kanji Master N5–N1',radical:'Radical Guide',listening:'N5 Listening Center',listeningN4:'N4 Listening Center',mockCenter:'JLPT Mock Test Center',quiz:'Quiz Arena',review:'Smart Vocabulary Review',savedWords:'Saved Vocabulary',notes:'Personal Study Notes',reference:'Japanese Reference Library',japanHistory:'Japan History · 日本の歴史',japanNews:'Japan Student Visa & News',settings:'Settings & Data'};
+ const labels={progress:'Learning Dashboard',lessons:'Lessons & Vocabulary',n3:'N3 Weekly Video Classroom',kanji:'Kanji Master N5–N1',radical:'Radical Guide',listening:'N5 Listening Center',listeningN4:'N4 Listening Center',mockCenter:'JLPT Mock Test Center',quiz:'Quiz Arena',review:'Smart Vocabulary Review',savedWords:'Saved Vocabulary',notes:'Personal Study Notes',reference:'Japanese Reference Library',japanHistory:'Japan History · 日本の歴史',japanNews:'Japan Student Visa & News',settings:'Settings & Data'};
  const crumb=document.getElementById('pageBreadcrumb');if(crumb)crumb.textContent=labels[view]||'Academy';
  if(view==='reference'&&!window.__referenceSectorsRendered){renderReferenceSectors();window.__referenceSectorsRendered=true}
  if(view==='mockCenter')renderMockCenter();
+ if(view==='n3')renderN3Classroom();
  if(view==='kanji'){if(kanjiLoadState==='ready')renderKanji();else{const grid=document.getElementById('kanjiGrid');if(grid)grid.innerHTML='<div class="empty">⏳ প্রথমবার Kanji Library লোড হচ্ছে…</div>';ensureKanjiData(renderKanji)}}
  if(view==='notes')renderStudyNotes();
  if(view==='savedWords')renderSavedVocabulary();
@@ -1363,6 +1372,31 @@ function switchView(view,btn){
  if(view==='listening')initListening();
  if(view==='listeningN4')initN4Listening();
 }
+
+const N3_WEEKLY_VIDEOS={
+1:{2:'1mlYbDulLGkOe7EYmmh9o3XLya1TkdHLB',3:'1wS9E_t0qoEFgB7Hs3kw_Mw2wjLKUTN86',4:'1C7-h3w3yuTlVWn6BPusnIjcUZ6IsAdsU',5:'1J_9tVrKGPY19HvG6dlNFPhefVe9t52hm',6:'1et__iQeo79ZEEFVGmWx7r0YxfLwlu2dG'},
+2:{1:'1Sc6GCrYL0sliCKX7jRwFGjwj1C9MoPPO',2:'1Dj7RW71piNiRcXBwUbJ7FTS45CasVpol',3:'13ro_Z10gPb_YyZZLtmDYJrs6T812gi1S',4:'18Gm8O5TVodQg0BiHDerX-slhFIGM5qnb',5:'12FWhsbC5l9Vn_FHrv3k5vhTN0jh3jUnE'},
+3:{1:'1C1mwSzzQPNQBqVNNyPiUszSm-1NwdI7Z',2:'14eXk-Y_1kRA53f06K92KnDKb8xPZHlUP',3:'1WP9fN7EFI2Jeg1briF83mRg1onX1gbjq',4:'1EinNTws2UWuIeEWYbtoljdeaDFjQISRM',5:'1X0lvWyzgtRYpUkxI2snde2ioUPKNyXAl',6:'1RI_SHdDDicMVSkvSf-YSOiKXw7OhWkEe'},
+4:{1:'1sx2QNmqcuwjkhS1Rz-TcVoHdq6T16P-A',2:'1esHdSAfwlfBMkZKRxG3fmevBiACBEA07',3:'1C4DpdZU7Uq5OeSqTlBJJz5-_xGTADUMH',4:'1tUAJGv3dsoqVRO3UAxpyqih4R2HEIxsq',5:'1P3e54QGxd2ntPM6ddtMnV_znclsipc6r',6:'1VgnlPPNoP44v602PrQExMN3wDFtOASt4'},
+5:{1:'12x3Nm2JuKXCMeIpFxfsz23FmA4RjoLYe',2:'1pD8DBRawMbSsvQtDLAr8f8uPvy-w8z7U',3:'1co0AyHZEpO0HksHCw0ghaUs6_jK1Ie55',4:'1QOGvu74orirC4HMEwQNY9Ffq3CUdEuVM',5:'17EbMgMhlNoYQnGf6DvhsvUmUoHBhqlfV',6:'1D0hi5jvLHD4-jk3kS_qU2lt7RyTUh_0E'},
+6:{1:'1zHX1exqgxxXgpE2KjOtgU_xAfZcpt7HQ',2:'162P5TyDWs_kW9zMk7MuwJ3QFsMutbDL6',3:'1dvI76sNAgbzVucoKbg7JhElrhyVH38J9',4:'1Mc9phs9CCdzrD70AWJdk1dSfkpOEjO7h',5:'1aA1IBMz_oYzpEpwlt_1px0uZCP4c3iEU',6:'1JZDxiSqsdK55JI06V7UFbtUP-HEJ-Ob8'}
+};
+let n3SelectedWeek=1,n3SelectedDay=1;
+function getN3Done(){try{return JSON.parse(localStorage.getItem('tna_n3_weekly_done_v1')||'{}')}catch(e){return {}}}
+function setN3Done(key,done){const all=getN3Done();if(done)all[key]=true;else delete all[key];localStorage.setItem('tna_n3_weekly_done_v1',JSON.stringify(all));renderN3Classroom()}
+function renderN3Classroom(){
+ const weeks=document.getElementById('n3WeekList'),days=document.getElementById('n3DayGrid'),player=document.getElementById('n3Player');if(!weeks||!days||!player)return;
+ const done=getN3Done(),total=Object.values(N3_WEEKLY_VIDEOS).reduce((n,w)=>n+Object.keys(w).length,0),doneCount=Object.keys(done).length;
+ document.getElementById('n3VideoCount').textContent=total+'টি ভিডিও যুক্ত';document.getElementById('n3ProgressCount').textContent=doneCount+' / 36 দিন সম্পন্ন';
+ weeks.innerHTML=Array.from({length:6},(_,i)=>{const w=i+1,available=Object.keys(N3_WEEKLY_VIDEOS[w]||{}).length;return '<button class="n3-week-btn '+(n3SelectedWeek===w?'active':'')+'" onclick="selectN3Week('+w+')">WEEK '+w+'<small>'+available+'/6 videos</small></button>'}).join('');
+ days.innerHTML=Array.from({length:6},(_,i)=>{const d=i+1,key=n3SelectedWeek+'-'+d,id=N3_WEEKLY_VIDEOS[n3SelectedWeek]?.[d],isDone=!!done[key];return '<button class="n3-day-btn '+(n3SelectedDay===d?'active':'')+'" '+(id?'':'disabled')+' onclick="selectN3Day('+d+')">DAY '+d+'<small>'+(isDone?'✓ Completed':id?'Video available':'Video not added yet')+'</small></button>'}).join('');
+ const id=N3_WEEKLY_VIDEOS[n3SelectedWeek]?.[n3SelectedDay],key=n3SelectedWeek+'-'+n3SelectedDay;
+ if(!id){player.innerHTML='<div class="n3-empty"><h3>Week '+n3SelectedWeek+' · Day '+n3SelectedDay+'</h3><p>এই Slot এখনো খালি। ভিডিও লিংক পেলে এখানে যুক্ত করা হবে।</p></div>';return}
+ player.innerHTML='<div class="n3-player-head"><div><span class="n3-kicker">JLPT N3 · WEEK '+n3SelectedWeek+'</span><h3>Week '+n3SelectedWeek+' · Day '+n3SelectedDay+'</h3><small>Intermediate Japanese Video Session</small></div><span class="n3-complete">'+(done[key]?'✓ Completed':'VIDEO CLASS')+'</span></div><div class="n3-video-frame"><iframe src="https://drive.google.com/file/d/'+id+'/preview" title="N3 Week '+n3SelectedWeek+' Day '+n3SelectedDay+'" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="n3-video-actions"><a class="btn" href="https://drive.google.com/file/d/'+id+'/view" target="_blank" rel="noopener">▶ Open in Google Drive</a><button class="btn secondary" onclick="setN3Done(\''+key+'\','+(!done[key])+')">'+(done[key]?'↺ Mark incomplete':'✓ Mark completed')+'</button></div>';
+}
+function selectN3Week(week){n3SelectedWeek=week;n3SelectedDay=Object.keys(N3_WEEKLY_VIDEOS[week]||{}).map(Number)[0]||1;renderN3Classroom()}
+function selectN3Day(day){n3SelectedDay=day;renderN3Classroom()}
+
 const N5_PLAYLIST_ID='PLTrM8J8tibH8NTS509qQ_8cl-OpU9v80Q';
 const N4_PLAYLIST_ID='PLTrM8J8tibH_PubAITVz5RPHy-RRqkfqK';
 const N5_LESSON_VIDEOS={

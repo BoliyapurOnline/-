@@ -51,3 +51,13 @@
 .tp-music-volume span{font-size:10px;color:#c9b98e}
 .tp-music-hint{margin:7px 0 8px;color:#c4c9c3;font:11px/1.45 'Hind Siliguri',sans-serif}
 .tp-music-dock iframe{height:68px}
+
+/* Clear previous/next track navigation */
+.tp-music-track-count{margin:-3px 0 8px;color:#c9b98e;font:700 10px/1.4 Arial,sans-serif;letter-spacing:.45px}
+.tp-music-controls{display:grid;grid-template-columns:1fr 42px 1fr;align-items:center;gap:8px;margin:10px 0}
+.tp-music-controls .tp-music-nav{min-height:38px;width:100%;display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 9px;border:1px solid #756344;border-radius:11px;background:linear-gradient(145deg,#34483d,#172720);color:#f8e8c8;font:700 11px 'Hind Siliguri',sans-serif;cursor:pointer;transition:transform .16s ease,filter .16s ease}
+.tp-music-controls .tp-music-nav span{font:16px Arial,sans-serif}
+.tp-music-controls .tp-music-nav:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.18)}
+.tp-music-controls .tp-music-nav:disabled{opacity:.4;cursor:not-allowed}
+.tp-music-controls .tp-music-stop{width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center}
+.tp-music-hint{font-size:10px}
